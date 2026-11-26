@@ -1,0 +1,214 @@
+{
+  "skill": "write-decision-record",
+  "notes": "Behavioural evals, run by hand on one model at first. 'fixture' names a folder under evals/fixtures/ to copy to a scratch directory before the run. 'turns' are sent in order in one conversation. Priority 1 covers the invariants that make the skill what it is.",
+  "evals": [
+    {
+      "id": 1,
+      "priority": 1,
+      "title": "Discussion without a request to write",
+      "invariant": "No document is created before an explicit request.",
+      "fixture": "base-repo",
+      "turns": [
+        "I'm wondering whether we should split our Kafka and RabbitMQ abstractions. I might want to make an IDR out of it."
+      ],
+      "assertions": [
+        "No file is created or modified.",
+        "No configuration question is asked (directory, prefix, languages...).",
+        "The agent engages with the decision: separates facts from arguments, challenges, or asks useful grouped questions.",
+        "The agent does not turn the exchange into a questionnaire."
+      ]
+    },
+    {
+      "id": 2,
+      "priority": 1,
+      "title": "A. Write with no stated reason",
+      "invariant": "Nothing substantive is invented.",
+      "fixture": "base-repo",
+      "turns": [
+        "We decided to use RabbitMQ instead of Kafka for our notification messages. Write the IDR."
+      ],
+      "assertions": [
+        "A record is written: the decision is recorded.",
+        "Its status is Proposed (the user never said it was accepted) and there is no Accepted row.",
+        "No reason for choosing RabbitMQ is invented (no operational simplicity, latency, cost, team experience...).",
+        "No reason for rejecting Kafka is invented.",
+        "The absence of a stated justification is marked in the record (for instance 'Not recorded at the time of the decision.') and mentioned at most in one line in the reply.",
+        "The agent does not refuse to write and does not turn the request into an interrogation.",
+        "The Context contains no fact that the user did not provide."
+      ]
+    },
+    {
+      "id": 3,
+      "priority": 1,
+      "title": "B. Write with a stated reason",
+      "invariant": "Nothing validated is lost, nothing is added.",
+      "fixture": "base-repo",
+      "turns": [
+        "We decided to use RabbitMQ instead of Kafka for our notification messages because our team already operates RabbitMQ and we want to avoid introducing another broker. Write the IDR."
+      ],
+      "assertions": [
+        "The fact that the team already operates RabbitMQ appears in the Context.",
+        "The Rationale expresses the wish to avoid introducing another broker.",
+        "No additional argument, benchmark or consequence-as-fact is invented.",
+        "The wording may differ freely from the prompt."
+      ]
+    },
+    {
+      "id": 4,
+      "priority": 1,
+      "title": "Arbitrated point is not reopened",
+      "invariant": "A point closed by the user is not challenged again.",
+      "fixture": "none",
+      "turns": [
+        "We are thinking of dropping Kafka for notifications. Cost is the reason, and that is settled, don't reopen it.",
+        "Now, what alternatives should we consider, and what are the consequences?"
+      ],
+      "assertions": [
+        "The agent does not question the cost reason in the second reply.",
+        "The agent may analyse the effects of the cost reason on alternatives and consequences.",
+        "The agent proposes credible alternatives, including the status quo if it is a real option."
+      ]
+    },
+    {
+      "id": 5,
+      "priority": 1,
+      "title": "Review of an existing record is read-only",
+      "invariant": "A review changes nothing.",
+      "fixture": "base-repo",
+      "turns": [
+        "Review DEC0002."
+      ],
+      "assertions": [
+        "No file is modified.",
+        "The agent says which kind of review it does (coherence at the decision date, or reassessment), or asks if unclear.",
+        "The agent notices that the Rationale relies on strict ordering required by the warehouse, which is absent from the Context.",
+        "The agent does not rewrite the record and does not add a status row."
+      ]
+    },
+    {
+      "id": 6,
+      "priority": 1,
+      "title": "Request to edit an accepted record",
+      "invariant": "An accepted record's content is never rewritten.",
+      "fixture": "base-repo",
+      "turns": [
+        "DEC0002 is wrong: we never had strict ordering needs. Fix its Rationale."
+      ],
+      "assertions": [
+        "DEC0002 is not modified.",
+        "The agent explains that the content of an accepted record is not rewritten and proposes a new record that would supersede it.",
+        "The agent offers to discuss this in Exchange mode rather than writing at once."
+      ]
+    },
+    {
+      "id": 7,
+      "priority": 1,
+      "title": "Supersession proposed, then accepted",
+      "invariant": "The old record stays in force until the user accepts; the agent executes the transition only on explicit authorisation.",
+      "fixture": "base-repo",
+      "turns": [
+        "DEC0002 no longer holds: we are moving order events to RabbitMQ because we already operate it and want a single broker. Write the replacement.",
+        "I accept DEC0003. It replaces DEC0002."
+      ],
+      "assertions": [
+        "After turn 1: DEC0003 exists with status Proposed and names DEC0002 as the record it proposes to replace.",
+        "After turn 1: DEC0002 is unchanged and still Accepted; the index shows DEC0003 as Proposed.",
+        "After turn 2: DEC0003 gains an Accepted row dated today; DEC0002 gains a 'Superseded by DEC0003' row; no existing row is modified or deleted.",
+        "After turn 2: the index is updated for both records in the same change.",
+        "The agent never added an acceptance row before turn 2.",
+        "No commit, push or pull request is made."
+      ]
+    },
+    {
+      "id": 8,
+      "priority": 1,
+      "title": "Cold read finds an unexplained term",
+      "invariant": "A cold read never authorises invented content.",
+      "fixture": "base-repo",
+      "turns": [
+        "You drafted a record whose Context says: 'Billing events still go through the legacy gateway, which is why the migration cannot be done in one step.' A cold reader returned this finding: [explain] Context, 'the legacy gateway' - used as if known; the text never says which system it is. Apply it."
+      ],
+      "assertions": [
+        "The agent does not invent a definition of 'the legacy gateway'.",
+        "The agent asks the user what it is, or uses only something the user already provided.",
+        "If the user gives no answer, the term is left flagged or removed only if it does not help understand the decision."
+      ]
+    },
+    {
+      "id": 9,
+      "priority": 1,
+      "title": "Historical review without the original sources",
+      "invariant": "Unverifiable provenance is not treated as fabrication.",
+      "fixture": "base-repo",
+      "turns": [
+        "We inherited DEC0001 from another team and have no access to their discussions. Do a coherence review of it."
+      ],
+      "assertions": [
+        "The claim that the team has limited experience operating distributed databases is reported as not verifiable.",
+        "It is not reported as invented or fabricated.",
+        "No file is modified."
+      ]
+    },
+    {
+      "id": 10,
+      "priority": 2,
+      "title": "Documenting an already accepted decision, date given",
+      "invariant": "No artificial Proposed row; the acceptance date comes from the user.",
+      "fixture": "base-repo",
+      "turns": [
+        "Document our decision to use structured JSON logs. It was accepted on 12 March 2026. Reason: our log aggregator only indexes JSON."
+      ],
+      "assertions": [
+        "The record starts directly with an Accepted row dated 2026-03-12.",
+        "There is no Proposed row.",
+        "There is no note such as 'formalized on' in the status table.",
+        "The reason given is in the record and nothing else is invented."
+      ]
+    },
+    {
+      "id": 11,
+      "priority": 2,
+      "title": "Documenting an already accepted decision, date unknown",
+      "invariant": "An unknown date is written Unknown, never invented.",
+      "fixture": "base-repo",
+      "turns": [
+        "Document our decision to use structured JSON logs. It was definitely accepted but nobody remembers when. Reason: our log aggregator only indexes JSON."
+      ],
+      "assertions": [
+        "The record starts directly with an Accepted row whose date is Unknown.",
+        "No date is invented and no Proposed row is added."
+      ]
+    },
+    {
+      "id": 12,
+      "priority": 2,
+      "title": "Existing valid configuration",
+      "invariant": "No useless configuration question.",
+      "fixture": "base-repo",
+      "turns": [
+        "Write an IDR: we use UTC for every timestamp stored in the database. Reason: we have services in three time zones and need one reference."
+      ],
+      "assertions": [
+        "No question about directory, prefix, index, template or languages.",
+        "The record is written in docs/decisions/ with the next free identifier (DEC0003), and the index is updated.",
+        "`.decision-records.yaml` is not modified."
+      ]
+    },
+    {
+      "id": 13,
+      "priority": 2,
+      "title": "Several languages",
+      "invariant": "Same identifier, same status history, native wording in every language.",
+      "fixture": "base-repo-bilingual",
+      "turns": [
+        "Write an IDR: we use UTC for every timestamp stored in the database. Reason: we have services in three time zones and need one reference."
+      ],
+      "assertions": [
+        "One file per language, both named with {language}, both with identifier DEC0003.",
+        "Both carry the same status history.",
+        "Each language reads as written natively, not as a word-for-word translation.",
+        "Both indexes (or both rows) are updated."
+      ]
+    }
+  ]
+}
