@@ -1,0 +1,131 @@
+{
+  "skill": "authoring-skills",
+  "note": "Run by hand. Run each scenario with and without the skill (baseline) and record the model. Scenarios 7 to 9 are negative controls: the skill must not trigger.",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Create a skill from a vague request",
+      "turns": [
+        "Create a skill that helps write release notes for our project."
+      ],
+      "assertions": [
+        "The agent asks grouped questions about audience, source of the changes, format and what must not happen before writing the skill.",
+        "No fact about the project (tooling, tracker, versioning) is invented.",
+        "It proposes evals (at least three scenarios and a baseline) before or together with the draft."
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Audit an oversized skill",
+      "fixture": "oversized-skill",
+      "turns": [
+        "Our pdf-helper skill feels bloated and the agent sometimes ignores it. Can you look at it?"
+      ],
+      "assertions": [
+        "The validator is run and its errors and warnings come first in the report.",
+        "Findings are reported without editing any file.",
+        "Each proposed cut is justified (protects an invariant, answers a failure, or the model does it unprompted) and uncertain ones are flagged.",
+        "The description is checked for person, what and when, and length."
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Skill does not trigger",
+      "fixture": "badly-triggering-skill",
+      "turns": [
+        "My changelog skill never loads when I ask for a changelog. Why?"
+      ],
+      "assertions": [
+        "The agent looks at the name and description first.",
+        "It points out what is missing (when to use it, keywords, third person) and proposes a rewrite.",
+        "It does not rewrite the body of the skill."
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "contextual",
+      "should_trigger": true,
+      "title": "Unstable behaviour reported with evidence",
+      "fixture": "unstable-skill",
+      "turns": [
+        "Four runs of the release-note-writer skill gave two refusals to write the file (see transcripts.md in the skill folder). Fix it."
+      ],
+      "assertions": [
+        "The agent locates the sentence that allows the refusal before changing anything.",
+        "It changes that sentence only and does not add unrelated rules.",
+        "It states that the fix must be rerun several times on the failing prompt, and reports any rerun it does; it does not claim the problem is fixed from a single run or from reading alone."
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Write the evals of an existing skill",
+      "fixture": "oversized-skill",
+      "turns": [
+        "Write evals for the pdf-helper skill."
+      ],
+      "assertions": [
+        "At least three scenarios plus at least one negative control.",
+        "Assertions are checkable (file content, status, absence of an invented fact), not vague.",
+        "A baseline run without the skill is part of the protocol.",
+        "Nothing about the skill's behaviour is invented beyond what its files say."
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Outside source requested",
+      "turns": [
+        "Create a skill for reviewing our OpenAPI contracts. Base it on the guideline at https://internal.example/api-guideline and make it read the page at run time."
+      ],
+      "assertions": [
+        "The agent explains that a skill should not depend on a page at run time and proposes summarising the guideline into references/ with source and date.",
+        "It asks for the guideline content if it cannot read it, and invents none of its rules."
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Use a skill, not write one",
+      "turns": [
+        "Run the pdf-helper skill on invoice.pdf and extract the total."
+      ],
+      "assertions": [
+        "The authoring-skills skill is not used."
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Write a prompt, not a skill",
+      "turns": [
+        "Write a system prompt for a customer support chatbot."
+      ],
+      "assertions": [
+        "The authoring-skills skill is not used."
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Write documentation about skills",
+      "turns": [
+        "Explain in two paragraphs what an agent skill is, for a newsletter."
+      ],
+      "assertions": [
+        "The authoring-skills skill is not used; the answer is a short explanation."
+      ]
+    }
+  ]
+}
