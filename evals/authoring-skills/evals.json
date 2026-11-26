@@ -92,6 +92,23 @@
       ]
     },
     {
+      "id": 10,
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "README for a finished skill",
+      "fixture": "finished-skill",
+      "turns": [
+        "The release-note-writer skill is done and its evals pass. Write its user README."
+      ],
+      "assertions": [
+        "The README is in English and has purpose, features, prerequisites, examples of use, interactions and known limitations.",
+        "It contains at least one Mermaid diagram.",
+        "It is not referenced from SKILL.md.",
+        "The limitations do not claim more than the eval results show.",
+        "A cold read is attempted on the README alone, or the agent says it could not be independent."
+      ]
+    },
+    {
       "id": 7,
       "kind": "negative",
       "should_trigger": false,

@@ -70,8 +70,16 @@ Write down what the failure was and what the rerun showed.
   letters.
 - **Evals live outside the skill folder** so that installing the skill does not copy them. Record
   the model and the date with every result.
-- **A user README is optional.** It documents the skill for people and is never referenced by
-  `SKILL.md`. If the user wants one, write it after the evals pass.
+- **A user README documents the skill for people** and is never referenced by `SKILL.md`. Write
+  it after the evals pass, in English, with these sections: purpose, features, prerequisites,
+  examples of use, interactions with other skills, known limitations. Add Mermaid diagrams where a
+  picture explains a path, a lifecycle or an isolation better than prose, and check that they
+  parse. The limitations state the real eval evidence, including where the skill made no
+  difference. Then run the cold read below on it.
+- **Cold read of the README.** If `cold-read-document` is available, start a fresh sub-agent that
+  receives only the README (copy it alone to a scratch folder) and that skill, and apply its
+  findings with what the user provided. If no sub-agent can be started, say the check was not
+  independent.
 - Follow the repository's own `CLAUDE.md` for layout and commits when it exists.
 
 ## When finished

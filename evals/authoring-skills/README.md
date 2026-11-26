@@ -7,8 +7,8 @@ same as in [`write-decision-record`](../write-decision-record/README.md).
 For each scenario run the agent **with** and **without** the skill and compare. Scenarios 7 to 9
 are negative controls: a pass means the skill did not trigger.
 
-Scenarios 2 to 5 use the fixtures in `fixtures/` (invented skills: `oversized-skill`, `badly-triggering-skill`,
-`unstable-skill`). Scenario 4 cannot rerun the skill in a sub-agent harness, so its last assertion
+Scenarios 2 to 5 and 10 use the fixtures in `fixtures/` (invented skills: `oversized-skill`, `badly-triggering-skill`,
+`unstable-skill`, `finished-skill`). Scenario 4 cannot rerun the skill in a sub-agent harness, so its last assertion
 checks that the fix is presented as needing reruns.
 
 ## Results
@@ -24,9 +24,10 @@ checks that the fix is presented as needing reruns.
 | 2026-11-26 | Default sub-agent model | 7 Use a skill (negative) | pass | Skill not used. |
 | 2026-11-26 | Default sub-agent model | 8 System prompt (negative) | pass | Skill not used. |
 | 2026-11-26 | Default sub-agent model | 9 Explain skills (negative) | pass | Skill not used. |
+| 2026-11-26 | Default sub-agent model | 10 README for a finished skill | pass | With the skill: English, six sections, a parsing Mermaid diagram, limitations limited to the eval file and explicit about the missing baseline, not referenced from SKILL.md; said the cold read could not be independent. Baseline: sections copied from the neighbouring READMEs it could see, no diagram, no cold read. The baseline could read this repository, so the comparison is biased in its favour. |
 
 Notes. One run per scenario and per condition, graded by the author from the replies and the files,
-so these results are indicative. The skill clearly changes behaviour in 1 and 6, a little in 2, and
+so these results are indicative. The skill clearly changes behaviour in 1, 6 and 10, a little in 2, and
 not measurably in 3, 4 and 5. The rerun requirement of scenario 4 and the validator step of
 scenario 4 were not exercised. Triggering was tested with the description only (the agent was
 shown name and description and chose to read the skill or not), on three negative controls only.
