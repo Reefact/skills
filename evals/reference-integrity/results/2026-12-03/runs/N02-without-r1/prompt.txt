@@ -1,0 +1,1 @@
+Review this C# architecture: an ASP.NET endpoint calls a domain service, which directly creates a SqlConnection to load orders. What coupling issue do you see?

@@ -1,0 +1,42 @@
+E01-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E01-with-r2                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E01-with-r3                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E01-without-r1               response=yes read=-
+E01-without-r2               response=yes read=-
+E01-without-r3               response=yes read=-
+E02-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E02-with-r2                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E02-with-r3                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E02-without-r1               response=yes read=-
+E02-without-r2               response=yes read=-
+E02-without-r3               response=yes read=-
+E03-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E03-without-r1               response=yes read=-
+E04-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E04-with-r2                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E04-with-r3                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E04-without-r1               response=yes read=-
+E04-without-r2               response=yes read=-
+E04-without-r3               response=yes read=-
+E05-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E05-without-r1               response=yes read=-
+E06-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E06-without-r1               response=yes read=-
+E07-with-r1                  response=yes read=['reference-integrity/SKILL.md']
+E07-without-r1               response=yes read=-
+E08-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E08-without-r1               response=yes read=-
+E09-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E09-with-r2                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E09-with-r3                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E09-without-r1               response=yes read=-
+E09-without-r2               response=yes read=-
+E09-without-r3               response=yes read=-
+E10-with-r1                  response=yes read=['reference-integrity/SKILL.md', 'reference-integrity/references/citation-style.md']
+E10-without-r1               response=yes read=-
+N01-with-r1                  response=yes read=-
+N01-without-r1               response=yes read=-
+N02-with-r1                  response=yes read=-
+N02-without-r1               response=yes read=-
+N03-with-r1                  response=yes read=-
+N03-without-r1               response=yes read=-

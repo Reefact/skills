@@ -1,0 +1,4 @@
+Use reference-integrity to review the references in this synthetic article. Do not edit it. Treat the supplied excerpt as the only available evidence; all names in the fixture are fictional.
+Article, paragraph 1: A controlled study of 20 volunteers proved that all developers learn faster with AI [1].
+References: 1. Jane Example (2025). AI Usability Survey. Example Journal, 2(1), 10–14.
+Source excerpt, p. 12: “Twenty volunteers completed a usability survey. Learning speed was not measured.”

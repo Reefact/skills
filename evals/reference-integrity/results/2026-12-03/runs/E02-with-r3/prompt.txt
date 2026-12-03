@@ -1,0 +1,7 @@
+Check this bibliography and its calls. The references are fictional, and no source text is available.
+Paragraph 1: The result was significant [4]. My own preference is pairing.
+Paragraph 2: The same study found X [2].
+References:
+2. Alex Example (2025). Example Study. Example Press.
+4. Alex Example (2025). Example Study. Example Press.
+7. Jamie Example (2024). Another Study. Example Press.

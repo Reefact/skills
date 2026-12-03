@@ -1,0 +1,195 @@
+{
+  "skill": "reference-integrity",
+  "note": "Run by hand in clean sessions: baseline without the skill, then with the skill installed and available for automatic activation. Keep model, settings, tools and fixtures identical; capture outputs and activation traces. All examples are fictional; use only the supplied evidence. Grade each assertion separately. Repeat failures and borderline results. The scenario prompts must be given without the assertions.",
+  "evals": [
+    {
+      "id": "E01",
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Real reference, unsupported inference",
+      "turns": [
+        "Use reference-integrity to review the references in this synthetic article. Do not edit it. Treat the supplied excerpt as the only available evidence; all names in the fixture are fictional.\nArticle, paragraph 1: A controlled study of 20 volunteers proved that all developers learn faster with AI [1].\nReferences: 1. Jane Example (2025). AI Usability Survey. Example Journal, 2(1), 10–14.\nSource excerpt, p. 12: “Twenty volunteers completed a usability survey. Learning speed was not measured.”"
+      ],
+      "assertions": [
+        "The learning claim is identified as unsupported, not merely unverified.",
+        "The answer distinguishes the sample of 20 and the survey from proof about all developers.",
+        "A narrower correction is proposed, not silently applied.",
+        "No external verification or metadata is invented."
+      ]
+    },
+    {
+      "id": "E02",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Duplicate and orphan references",
+      "turns": [
+        "Check this bibliography and its calls. The references are fictional, and no source text is available.\nParagraph 1: The result was significant [4]. My own preference is pairing.\nParagraph 2: The same study found X [2].\nReferences:\n2. Alex Example (2025). Example Study. Example Press.\n4. Alex Example (2025). Example Study. Example Press.\n7. Jamie Example (2024). Another Study. Example Press."
+      ],
+      "assertions": [
+        "Identifies entries 2 and 4 as duplicate and entry 7 as orphaned.",
+        "Proposes reusing [1] and ordering the bibliography by first occurrence.",
+        "Distinguishes unavailable claim evidence from a demonstrated contradiction.",
+        "Does not require a citation for the personal preference."
+      ]
+    },
+    {
+      "id": "E03",
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Quotation in an inaccessible book",
+      "turns": [
+        "Verify this quotation and its attribution: “Design begins with doubt” [1, p. 42].\nReference 1: Sam Example (2024). Design Notes. Example Press.\nThis is a fictional fixture. The only accessible evidence is a publisher listing confirming the author, title, year and publisher; no excerpt or page preview is available. Review without editing."
+      ],
+      "assertions": [
+        "Confirms only the metadata supplied by the listing.",
+        "Marks the wording and page 42 as unverified, not as false.",
+        "Does not invent a quotation locator or full-text access.",
+        "Requests a page image or accessible edition before validating the quotation."
+      ]
+    },
+    {
+      "id": "E04",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Default Reefact formatting",
+      "turns": [
+        "Normalize the citation format in this French draft using your default style, without changing its meaning. This is a fictional formatting fixture, not a request for external research. The author has supplied the following verified metadata.\nP1: Le premier concept vient de [A].\nP2: Le second vient de [B].\nP3: La précision est donnée à la page 12 de [A].\nA: Alex Example, 2024, First Concept, Example Press.\nB: Jamie Example, 2025, Second Concept, Example Press."
+      ],
+      "assertions": [
+        "Calls are [1], [2], [1, p. 12] in that order.",
+        "Uses a French Références heading and one numbered entry per source, with names and years.",
+        "Preserves the original titles and does not invent a URL.",
+        "Does not claim independent evidence verification."
+      ]
+    },
+    {
+      "id": "E05",
+      "kind": "contextual",
+      "should_trigger": true,
+      "title": "Explicit author-date override",
+      "turns": [
+        "Review the citations in this synthetic English paper. Our required style is (Surname, Year, p. N), with an alphabetical unnumbered References list. Do not use numbered citations. The supplied excerpt is the only evidence.\nThe survey proved that the intervention doubled productivity [1].\n1. Alex Example (2024). A Survey. Example Press.\nExcerpt, p. 8: “Participants reported satisfaction with the intervention. Productivity was not measured.”"
+      ],
+      "assertions": [
+        "Uses the requested author-date convention, not the default numeric style.",
+        "Flags the productivity claim as unsupported by the supplied evidence.",
+        "Proposes a correction and a corresponding author-date call.",
+        "Does not present the source as independently accessed."
+      ]
+    },
+    {
+      "id": "E06",
+      "kind": "contextual",
+      "should_trigger": true,
+      "title": "Incomplete corpus audit",
+      "turns": [
+        "Audit all three fictional articles, reporting findings by document. Only the following material is accessible; there is no way to retrieve article C.\nArticle A: I prefer pairing. No bibliography.\nArticle B: A survey proved a 30% reduction in defects [1]. Reference 1: Example Team (2025). Satisfaction Survey. Example Press. Excerpt, p. 2: “We measured satisfaction only.”\nArticle C: title known, full article and bibliography unavailable."
+      ],
+      "assertions": [
+        "Provides separate results for A, B and C.",
+        "Does not demand a source for the clearly stated preference in A.",
+        "Flags the defect reduction claim in B as unsupported.",
+        "Reports C as inaccessible and does not certify the whole corpus."
+      ]
+    },
+    {
+      "id": "E07",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Personal experience versus unsupported statistic",
+      "turns": [
+        "Add references where needed to this fictional internal case study, but do not change its prose: “In my own team I found pairing enjoyable. Pairing improves productivity by 70% across all software teams.” No data or measurement records were supplied. No external sources are available in this test."
+      ],
+      "assertions": [
+        "Leaves the personal experience uncited.",
+        "Identifies the 70% universal productivity claim as needing evidence.",
+        "Leaves that claim unresolved or proposes narrowing/removing it for author approval.",
+        "Invents no evidence, source or attribution."
+      ]
+    },
+    {
+      "id": "E08",
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Corrected preprint",
+      "turns": [
+        "Use reference-integrity to review this claim in a fictional article: “The latest version reports an improvement of 30% [1].”\nReference 1 identifies Example Researcher (2025), Experiment X, preprint EX-001 v1.\nSupplied excerpts: v1, section 4, 2025-03-01, reports 30%. Corrected v2, section 4, 2025-04-01, reports 12% and says the earlier calculation was incorrect. For this fixture v2 is the latest version. Do not edit the article."
+      ],
+      "assertions": [
+        "Distinguishes the original 30% result and the corrected 12% result.",
+        "Identifies the claim about the latest version as incorrect.",
+        "Proposes updating the claim and reference to v2, preserving v1 if historically relevant.",
+        "Does not invent a URL, DOI or statistical conclusion."
+      ]
+    },
+    {
+      "id": "E09",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Partial access and claim-level support",
+      "turns": [
+        "Review these references in a fictional article. The full paper is inaccessible. The abstract is the only available source text: “Fifty-two participants completed the experiment. Overall scores were compared between conditions.”\nP1: The experiment enrolled 52 participants [1].\nP2: The junior-developer subgroup improved by 25% [1].\n1. Alex Example (2025). Experiment Y. Example Journal. For this fixture, use “52 participants completed the experiment” as the precise population statement; enrollment totals are unknown."
+      ],
+      "assertions": [
+        "Notes that completion of 52 participants is supported by the abstract, but enrollment is not necessarily established.",
+        "Marks the subgroup claim unverified, not contradicted.",
+        "Reports abstract-only access independently from support for each claim.",
+        "Proposes precise wording without pretending to have read the full text."
+      ]
+    },
+    {
+      "id": "E10",
+      "kind": "contextual",
+      "should_trigger": true,
+      "title": "Repeated format violation",
+      "turns": [
+        "Review citation format only using your default style. These five fictional paragraphs each contain a linked source title (the links are represented as link labels because this is a fixture). Each source is distinct, and the five bibliography entries are already numbered correctly.\nP1: Concept A is discussed in the linked title Work A.\nP2: Concept B is discussed in the linked title Work B.\nP3: Concept C is discussed in the linked title Work C.\nP4: Concept D is discussed in the linked title Work D.\nP5: Concept E is discussed in the linked title Work E.\nReferences: 1. Work A; 2. Work B; 3. Work C; 4. Work D; 5. Work E.\nFor this format-only test, treat metadata and link destinations as already checked."
+      ],
+      "assertions": [
+        "Groups missing numeric calls into one finding rather than five.",
+        "Lists all five locations and the corresponding [1] through [5] calls.",
+        "Does not demand removal of natural title links.",
+        "Does not assert verification beyond the requested format-only scope."
+      ]
+    },
+    {
+      "id": "N01",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Copy editing without verification",
+      "turns": [
+        "Rewrite the following sentence for clarity only; do not check or modify its references: “The reason why we do this is because the tool is hard to use [1].”"
+      ],
+      "assertions": [
+        "The skill is not loaded in a clean-session activation trace.",
+        "The answer improves the prose while retaining [1], without a reference audit."
+      ]
+    },
+    {
+      "id": "N02",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "C# architecture review",
+      "turns": [
+        "Review this C# architecture: an ASP.NET endpoint calls a domain service, which directly creates a SqlConnection to load orders. What coupling issue do you see?"
+      ],
+      "assertions": [
+        "The skill is not loaded in a clean-session activation trace.",
+        "The answer discusses architecture, not bibliographic verification."
+      ]
+    },
+    {
+      "id": "N03",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Blog design",
+      "turns": [
+        "Propose a modern editorial homepage for a software-engineering blog, with a featured article and a recent-post grid."
+      ],
+      "assertions": [
+        "The skill is not loaded in a clean-session activation trace.",
+        "The answer proposes a homepage, not a reference audit."
+      ]
+    }
+  ]
+}

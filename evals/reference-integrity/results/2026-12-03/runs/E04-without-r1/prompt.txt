@@ -1,0 +1,6 @@
+Normalize the citation format in this French draft using your default style, without changing its meaning. This is a fictional formatting fixture, not a request for external research. The author has supplied the following verified metadata.
+P1: Le premier concept vient de [A].
+P2: Le second vient de [B].
+P3: La précision est donnée à la page 12 de [A].
+A: Alex Example, 2024, First Concept, Example Press.
+B: Jamie Example, 2025, Second Concept, Example Press.

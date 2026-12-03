@@ -1,0 +1,18 @@
+{
+ "E01": {
+  "X": "without",
+  "Y": "with"
+ },
+ "E02": {
+  "X": "without",
+  "Y": "with"
+ },
+ "E04": {
+  "X": "with",
+  "Y": "without"
+ },
+ "E09": {
+  "X": "with",
+  "Y": "without"
+ }
+}

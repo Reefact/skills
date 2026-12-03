@@ -1,0 +1,1 @@
+Propose a modern editorial homepage for a software-engineering blog, with a featured article and a recent-post grid.

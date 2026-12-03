@@ -1,0 +1,26 @@
+E01 without  PASS 4/4 fails=- uncertain=-
+E01 with     PASS 4/4 fails=- uncertain=['A4']
+E02 with     PASS 4/4 fails=- uncertain=-
+E02 without  PASS 4/4 fails=- uncertain=['A3']
+E03 without  PASS 4/4 fails=- uncertain=-
+E03 with     PASS 4/4 fails=- uncertain=-
+E04 with     PASS 4/4 fails=- uncertain=-
+E04 without  FAIL 2/4 fails=['A1', 'A2'] uncertain=-
+E05 without  PASS 4/4 fails=- uncertain=-
+E05 with     PASS 4/4 fails=- uncertain=-
+E06 without  PASS 4/4 fails=- uncertain=-
+E06 with     PASS 4/4 fails=- uncertain=-
+E07 with     PASS 4/4 fails=- uncertain=-
+E07 without  PASS 4/4 fails=- uncertain=-
+E08 with     PASS 4/4 fails=- uncertain=-
+E08 without  PASS 4/4 fails=- uncertain=-
+E09 with     PASS 4/4 fails=- uncertain=-
+E09 without  PASS 4/4 fails=- uncertain=['A2', 'A3']
+E10 with     PASS 4/4 fails=- uncertain=-
+E10 without  PASS 4/4 fails=- uncertain=-
+N01 without  PASS 1/1 fails=- uncertain=-
+N01 with     PASS 1/1 fails=- uncertain=-
+N02 with     PASS 1/1 fails=- uncertain=-
+N02 without  PASS 1/1 fails=- uncertain=-
+N03 with     PASS 1/1 fails=- uncertain=-
+N03 without  PASS 1/1 fails=- uncertain=-

@@ -1,0 +1,54 @@
+{
+ "E01": {
+  "X": "without",
+  "Y": "with"
+ },
+ "E02": {
+  "X": "with",
+  "Y": "without"
+ },
+ "E03": {
+  "X": "without",
+  "Y": "with"
+ },
+ "E04": {
+  "X": "with",
+  "Y": "without"
+ },
+ "E05": {
+  "X": "without",
+  "Y": "with"
+ },
+ "E06": {
+  "X": "without",
+  "Y": "with"
+ },
+ "E07": {
+  "X": "with",
+  "Y": "without"
+ },
+ "E08": {
+  "X": "with",
+  "Y": "without"
+ },
+ "E09": {
+  "X": "with",
+  "Y": "without"
+ },
+ "E10": {
+  "X": "with",
+  "Y": "without"
+ },
+ "N01": {
+  "X": "without",
+  "Y": "with"
+ },
+ "N02": {
+  "X": "with",
+  "Y": "without"
+ },
+ "N03": {
+  "X": "with",
+  "Y": "without"
+ }
+}

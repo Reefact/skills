@@ -1,0 +1,4 @@
+Audit all three fictional articles, reporting findings by document. Only the following material is accessible; there is no way to retrieve article C.
+Article A: I prefer pairing. No bibliography.
+Article B: A survey proved a 30% reduction in defects [1]. Reference 1: Example Team (2025). Satisfaction Survey. Example Press. Excerpt, p. 2: “We measured satisfaction only.”
+Article C: title known, full article and bibliography unavailable.

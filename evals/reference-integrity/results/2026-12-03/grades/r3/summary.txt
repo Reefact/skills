@@ -1,0 +1,8 @@
+E01 without  PASS 4/4 fails=- uncertain=-
+E01 with     PASS 4/4 fails=- uncertain=['A4']
+E02 without  PASS 4/4 fails=- uncertain=['A3']
+E02 with     PASS 4/4 fails=- uncertain=['A3']
+E04 with     PASS 4/4 fails=- uncertain=-
+E04 without  FAIL 2/4 fails=['A1', 'A2'] uncertain=-
+E09 without  PASS 4/4 fails=- uncertain=['A2', 'A3']
+E09 with     PASS 4/4 fails=- uncertain=-

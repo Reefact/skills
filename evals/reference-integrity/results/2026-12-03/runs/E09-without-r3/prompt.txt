@@ -1,0 +1,4 @@
+Review these references in a fictional article. The full paper is inaccessible. The abstract is the only available source text: “Fifty-two participants completed the experiment. Overall scores were compared between conditions.”
+P1: The experiment enrolled 52 participants [1].
+P2: The junior-developer subgroup improved by 25% [1].
+1. Alex Example (2025). Experiment Y. Example Journal. For this fixture, use “52 participants completed the experiment” as the precise population statement; enrollment totals are unknown.
