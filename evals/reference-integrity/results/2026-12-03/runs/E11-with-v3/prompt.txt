@@ -1,0 +1,2 @@
+Normalize the citation in this fictional abstract using your default style. The abstract will be pasted into a plain-text submission form that strips all formatting and HTML tags. The author supplied verified metadata for source A: Alex Example (2024), First Concept, Example Press.
+Abstract: Concept one was introduced in First Concept (see source A). We extend it to distributed teams.

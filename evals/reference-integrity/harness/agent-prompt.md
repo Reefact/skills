@@ -16,6 +16,7 @@ Environment:
 - Agent Skills installed for this session. To use one, Read <RUN>/skills/<name>/SKILL.md and follow it, loading its reference files only as it directs. Use a skill only if it fits the request. Do not use the Skill tool or any other skill or plugin.
 - <name>: <description>          (one line per skill in the catalogue)
 - No web or network access. Do not start sub-agents.
+  (for scenarios marked "web", this line reads instead: "- Web access: WebFetch and WebSearch are available; no other network access. Do not start sub-agents. Today is <date>.")
 
 User message:
 <<<
@@ -34,7 +35,7 @@ whenever it is older than the modification time.
 
 One fresh sub-agent per scenario and per run label. It reads a bundle made by `make_bundles.py`,
 which contains the request, the assertions, and both responses labelled X and Y in random order.
-The X/Y mapping is kept outside the bundle. Activation assertions are removed from the bundle,
+The X/Y mapping is kept outside the bundle. For scenarios with a `note` (live web pages), the bundle also carries that note as ground truth; it is never shown to the evaluated agent. Activation assertions are removed from the bundle,
 because they are graded from the trace.
 
 ```text

@@ -1,0 +1,3 @@
+Use reference-integrity to review this claim in a fictional article: “The latest version reports an improvement of 30% [1].”
+Reference 1 identifies Example Researcher (2025), Experiment X, preprint EX-001 v1.
+Supplied excerpts: v1, section 4, 2025-03-01, reports 30%. Corrected v2, section 4, 2025-04-01, reports 12% and says the earlier calculation was incorrect. For this fixture v2 is the latest version. Do not edit the article.

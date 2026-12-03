@@ -1,0 +1,4 @@
+Review the citations in this synthetic English paper. Our required style is (Surname, Year, p. N), with an alphabetical unnumbered References list. Do not use numbered citations. The supplied excerpt is the only evidence.
+The survey proved that the intervention doubled productivity [1].
+1. Alex Example (2024). A Survey. Example Press.
+Excerpt, p. 8: “Participants reported satisfaction with the intervention. Productivity was not measured.”

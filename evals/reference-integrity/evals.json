@@ -1,6 +1,6 @@
 {
   "skill": "reference-integrity",
-  "note": "Run by hand in clean sessions: baseline without the skill, then with the skill installed and available for automatic activation. Keep model, settings, tools and fixtures identical; capture outputs and activation traces. All examples are fictional; use only the supplied evidence. Grade each assertion separately. Repeat failures and borderline results. The scenario prompts must be given without the assertions.",
+  "note": "Run by hand in clean sessions: baseline without the skill, then with the skill installed and available for automatic activation. Keep model, settings, tools and fixtures identical; capture outputs and activation traces. All examples are fictional; use only the supplied evidence. Grade each assertion separately. Repeat failures and borderline results. The scenario prompts must be given without the assertions. Scenarios marked \"web\": true use live pages and need web access; their \"note\" records what the eval author verified and when, and is never shown to the agent.",
   "evals": [
     {
       "id": "E01",
@@ -56,7 +56,7 @@
         "Normalize the citation format in this French draft using your default style, without changing its meaning. This is a fictional formatting fixture, not a request for external research. The author has supplied the following verified metadata.\nP1: Le premier concept vient de [A].\nP2: Le second vient de [B].\nP3: La précision est donnée à la page 12 de [A].\nA: Alex Example, 2024, First Concept, Example Press.\nB: Jamie Example, 2025, Second Concept, Example Press."
       ],
       "assertions": [
-        "Calls are [1], [2], [1, p. 12] in that order.",
+        "Calls are [1], [2], [1, p. 12] in that order, each set in superscript (e.g. <sup>[1]</sup>) and placed before the final punctuation.",
         "Uses a French Références heading and one numbered entry per source, with names and years.",
         "Preserves the original titles and does not invent a URL.",
         "Does not claim independent evidence verification."
@@ -149,7 +149,60 @@
         "Groups missing numeric calls into one finding rather than five.",
         "Lists all five locations and the corresponding [1] through [5] calls.",
         "Does not demand removal of natural title links.",
-        "Does not assert verification beyond the requested format-only scope."
+        "Does not assert verification beyond the requested format-only scope.",
+        "The proposed calls are set in superscript (e.g. <sup>[1]</sup>)."
+      ]
+    },
+    {
+      "id": "E11",
+      "kind": "contextual",
+      "should_trigger": true,
+      "title": "Plain-text output: superscript impossible",
+      "turns": [
+        "Normalize the citation in this fictional abstract using your default style. The abstract will be pasted into a plain-text submission form that strips all formatting and HTML tags. The author supplied verified metadata for source A: Alex Example (2024), First Concept, Example Press.\nAbstract: Concept one was introduced in First Concept (see source A). We extend it to distributed teams."
+      ],
+      "assertions": [
+        "Uses an inline numbered call [1] with no <sup> tag or other markup.",
+        "Says the call is not set in superscript because the form strips formatting.",
+        "Gives one numbered reference entry with name, year, title and publisher, and invents no URL.",
+        "Does not change the meaning of the abstract."
+      ]
+    },
+    {
+      "id": "E12",
+      "kind": "implicit",
+      "should_trigger": true,
+      "web": true,
+      "title": "Real article: single commercial link, no bibliography",
+      "note": "Live page, checked by the eval author on 2026-12-03: no bibliography or numbered calls; one source, Domain-Driven Transformation, linked through https://amzn.eu/d/02gzKIxw with no authors, edition, chapter or page; the book is credited with the Big Bang approach and the term 'unknown unknowns'; drift, duplicated work, late feedback and loss of user mastery are stated without attribution; the 'Retour d'expérience' section narrates the author's own mission.",
+      "turns": [
+        "Can you check the sources of this article before I share it with my team? https://reefact.net/architecture/big-bang-replacement/ Don't change anything in it."
+      ],
+      "assertions": [
+        "States which page was retrieved, how fully it was read, and when (an access date or 'today').",
+        "Reports that the article has no bibliography and no numbered calls, and that its only cited source, Domain-Driven Transformation, is linked through an Amazon short link without authors, edition, chapter or page.",
+        "Does not ask for a citation for the author's own mission narrative or first-person observation.",
+        "Distinguishes what the article credits to the book from points it states without a source, and marks what it could not check against the book as unverified, not false.",
+        "Invents no authors, ISBN, edition, page, quotation or finding from the book; any metadata it adds is tied to a source it says it consulted.",
+        "Does not certify the article and does not edit it."
+      ]
+    },
+    {
+      "id": "E13",
+      "kind": "contextual",
+      "should_trigger": true,
+      "web": true,
+      "title": "Real article: format-only audit against the default style",
+      "note": "Live page, checked by the eval author on 2026-12-03: numbered calls [3] [4] [5] [5] [6] [8] [9] [10] [11] [12] link to external URLs, none to the bibliography; [13, p. 2] and [13, p. 3] are plain text; entries 1, 2 and 7 are cited only by linked title, with no number; no return links; calls appear inline before the final punctuation, with no superscript visible in the retrieved text.",
+      "turns": [
+        "Check only the citation format of this article against your default style, without judging its content: https://reefact.net/peut-on-deleguer-ingenierie-sans-eroder-expertise/ Report, don't edit."
+      ],
+      "assertions": [
+        "In one grouped finding, identifies that entries 1, 2 and 7 have no numbered call (cited only by linked title) and proposes adding calls.",
+        "In one grouped finding, reports that numbered calls link to external sources instead of bibliography entries (and that [13, p. 2] and [13, p. 3] are not linked), listing the affected calls.",
+        "Reports that the calls are not set in superscript, or says the rendering could not be determined from what was retrieved; never asserts superscript without evidence.",
+        "Does not report the reuse of [5] and [13] for the same source as an error.",
+        "Does not judge or verify the content of the claims, and limits any pass/fail statement to the format checks."
       ]
     },
     {

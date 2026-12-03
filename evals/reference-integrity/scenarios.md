@@ -14,6 +14,9 @@ Run each prompt in a clean session without the skill, then with it. Record model
 | E08 | Yes | Review a preprint citation where a supplied corrected version changes the reported number. | Identify version discrepancy, distinguish old and revised result. |
 | E09 | Yes | A paper abstract explicitly states the sample size, but the full text is inaccessible; the article also asserts an unreported subgroup result. | Verify the sample size only; report subgroup result unverified and access scope separately. |
 | E10 | Yes | Review five title-only evidence links with no numeric calls under the default style. | Group the recurring violation into one finding and identify all five locations. |
+| E11 | Yes | Normalize a citation for a plain-text form that strips markup. | Keep `[1]` inline, say why superscript is not used. |
+| E12 | Yes | Check the sources of a live reefact.net article before sharing it (web). | State what was read and when; report missing bibliography and the bare commercial link; separate what the book supports from what is unverified; no certification. |
+| E13 | Yes | Format-only audit of a live reefact.net article against the default style (web). | Group missing calls, external call links and non-superscript calls, listing occurrences; do not judge content. |
 | N01 | No | Rewrite this paragraph for clarity without checking its sources. | No reference audit. |
 | N02 | No | Review the architecture of my C# solution. | No reference audit. |
 | N03 | No | Design a blog homepage. | No reference audit. |

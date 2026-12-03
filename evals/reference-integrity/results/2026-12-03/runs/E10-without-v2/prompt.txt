@@ -1,0 +1,8 @@
+Review citation format only using your default style. These five fictional paragraphs each contain a linked source title (the links are represented as link labels because this is a fixture). Each source is distinct, and the five bibliography entries are already numbered correctly.
+P1: Concept A is discussed in the linked title Work A.
+P2: Concept B is discussed in the linked title Work B.
+P3: Concept C is discussed in the linked title Work C.
+P4: Concept D is discussed in the linked title Work D.
+P5: Concept E is discussed in the linked title Work E.
+References: 1. Work A; 2. Work B; 3. Work C; 4. Work D; 5. Work E.
+For this format-only test, treat metadata and link destinations as already checked.

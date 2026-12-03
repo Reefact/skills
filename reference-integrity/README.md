@@ -29,13 +29,14 @@ material claims remain unchecked.
 - **Citation style check.** Numbering by first appearance, reused numbers, duplicate and orphan
   entries, missing metadata, locators (`[1, p. 12]`), headings and links. A rule broken in several
   places is reported as one finding that lists every occurrence.
-- **Default style, overridable.** A numeric style: numbered in-text citations such as `[1]` in
-  order of first appearance, and a final bibliography whose heading follows the document's
-  language (`References` in English, `Références` in French). It is derived from the bibliography
-  of one article on the blog reefact.net, *Peut-on déléguer l'ingénierie sans éroder l'expertise ?*;
-  the rules are in [`references/citation-style.md`](references/citation-style.md). A style the
-  user or project states explicitly replaces it for formatting. It never relaxes what counts as
-  evidence.
+- **Default style, overridable.** A numeric style. In-text citations are numbered in order of first
+  appearance, set in superscript with their brackets (`<sup>[1]</sup>`) just before the final
+  punctuation, and linked to their bibliography entry where the format allows. Plain text keeps
+  `[1]` inline. A final bibliography follows, headed in the document's language (`References` in
+  English, `Références` in French). This default style is derived from the bibliography of one
+  article on the blog reefact.net, *Peut-on déléguer l'ingénierie sans éroder l'expertise ?*; the
+  rules are in [`references/citation-style.md`](references/citation-style.md). A style the user or
+  project states explicitly replaces it for formatting. It never relaxes what counts as evidence.
 - **Corpus audits.** Findings per document, with coverage tracked and inaccessible documents named.
 
 ### What never bends
@@ -86,21 +87,30 @@ explicitly does not check facts or sources, which is what this skill does.
 ## Known limitations
 
 Evidence from the evals in [`evals/reference-integrity`](../evals/reference-integrity/README.md),
-run on 2026-12-03 with `claude-opus-5-5` sub-agents, on short fictional fixtures only:
+run on 2026-12-03 with `claude-opus-5-5` sub-agents. There are 11 short fictional fixtures and
+2 live articles from reefact.net:
 
-- **Where the skill made a difference.** Asked to apply "your default style" to a French draft
-  (scenario E04), agents without the skill used an author-date style in 3 runs out of 3; with the
-  skill, they used the expected numbered in-text citations and a `Références` heading, as the
-  style requires for French, in 3 out of 3. On abstract-only access
-  (E09), one baseline run out of three treated "not reported in the abstract" as evidence against
-  the claim; the three runs with the skill kept it *unverified*.
-- **Where it made no measurable difference.** In 8 of the 10 positive scenarios, the model
-  without the skill already passed every check: it rejected unsupported claims, left personal
-  opinions uncited and invented nothing. There the skill mostly adds structure (scope statement,
-  explicit verdicts, coverage). That structure was not scored.
-- **Narrow test conditions.** All sources were supplied as excerpts. No run fetched a real source
-  on the web, handled a paywall, or reviewed a long document or a real corpus. Edits were tested
-  only as a proposed normalised text, never on files.
+- **Where the skill made a difference.**
+  - *Default style.* Asked to apply "your default style", agents without the skill used another
+    style (usually author-date) or plain inline calls in every run (E04, E10, E11). When auditing
+    a live article against that style (E13), they missed the superscript and call-link rules in
+    every run. With the skill, they used numbered superscript calls and, for plain text, kept `[1]`
+    inline and said why.
+  - *Partial access.* On abstract-only access (E09), one baseline run in three treated "not in the
+    abstract" as evidence against a claim. The skill kept it *unverified*.
+  - *Live article.* On a live article (E12), every baseline run left out when and how fully the
+    page was read, and all three cleared the article for sharing. With the published version of the
+    skill, 3 runs out of 3 stated when and how much of the page they read, reported the missing
+    bibliography and the bare Amazon link, and cleared nothing while checks remained open.
+- **Where it made no measurable difference.** In seven fictional scenarios, the model without the
+  skill already rejected unsupported claims, left opinions uncited and invented nothing. There
+  the skill adds structure (scope, explicit verdicts), which was not scored.
+- **Residual instability.** With the published version, one run in three of the quotation scenario
+  (E03) opened with "the attribution is confirmed" when only the publisher's listing was. In
+  verification-only tasks, the skill sometimes adds formatting advice nobody asked for.
+- **Narrow test conditions.** Only two live articles were tested, and only one cited book was
+  reached, through publisher previews. No paywalled full text, long document or multi-article
+  corpus was tested. Edits were tested only as proposed text, never on files.
 - **Triggering.** Tested with a catalogue of four skills described by name and description. The
   skill was loaded in every positive run and in none of the three negative controls. Three
   negatives is few, and only one of them is close to the skill's domain.

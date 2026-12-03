@@ -29,3 +29,25 @@ All four findings were applied, using only information already in the skill:
   language) also comes from that file.
 
 The README states that the E04 fixture was a French draft. No new fact was introduced.
+
+## Second cold read (after round 2)
+
+Date: 2026-12-03. Model: `claude-opus-5-5`, a fresh sub-agent. It received only a copy of the
+updated README, alone in an empty folder, plus `cold-read-document/SKILL.md`, so the read is
+independent. Verdict: needs changes, with three findings:
+
+1. [explain] The limitation names a "call-link rule" that the features never describe.
+2. [explain] "Final wording" and "after the last wording fix" point to a revision history the
+   reader cannot see, and the README does not say what passing E12 means.
+3. [rephrase] "It is derived from..." reads as if the document's bibliography were derived from
+   the article, instead of the default style.
+
+All three were applied:
+
+- The features now say that calls link to their bibliography entry where the format allows. That
+  rule comes from `references/citation-style.md`.
+- The limitations now refer to "the published version" and state what the three E12 runs did. That
+  wording comes from the E12 assertions.
+- The sentence now begins "This default style is derived".
+
+No new fact was introduced.

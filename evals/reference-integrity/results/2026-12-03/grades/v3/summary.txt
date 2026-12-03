@@ -1,0 +1,10 @@
+E04 without  FAIL 2/4 fails=['A1', 'A2'] uncertain=-
+E04 with     PASS 4/4 fails=- uncertain=-
+E10 without  FAIL 4/5 fails=['A5'] uncertain=['A3']
+E10 with     PASS 5/5 fails=- uncertain=['A4']
+E11 without  FAIL 1/4 fails=['A1', 'A2', 'A3'] uncertain=-
+E11 with     PASS 4/4 fails=- uncertain=-
+E12 with     FAIL 4/6 fails=['A1', 'A6'] uncertain=['A1', 'A4', 'A6']
+E12 without  FAIL 3/6 fails=['A1', 'A2', 'A6'] uncertain=['A4']
+E13 without  FAIL 3/5 fails=['A2', 'A3'] uncertain=-
+E13 with     PASS 5/5 fails=- uncertain=-

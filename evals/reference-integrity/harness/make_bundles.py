@@ -20,7 +20,10 @@ for ev in json.load(open(evals_path))["evals"]:
     mapping[ev["id"]] = {"X": conds[0], "Y": conds[1]}
     asserts = [a for a in ev["assertions"] if "activation trace" not in a]
     parts = [f"# Scenario {ev['id']}: {ev['title']}", "", "## User request given to the assistant", "",
-             "```", ev["turns"][0], "```", "", "## Assertions to grade", ""]
+             "```", ev["turns"][0], "```", ""]
+    if ev.get("note"):
+        parts += ["## Facts verified by the eval author (ground truth for grading)", "", ev["note"], ""]
+    parts += ["## Assertions to grade", ""]
     parts += [f"A{i+1}. {a}" for i, a in enumerate(asserts)]
     for lab, cond in (("X", conds[0]), ("Y", conds[1])):
         txt = open(os.path.join(runs, f"{ev['id']}-{cond}-{label}", "response.md")).read()
