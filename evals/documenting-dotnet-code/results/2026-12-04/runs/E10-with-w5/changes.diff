@@ -1,0 +1,16 @@
+diff -ru -x bin -x obj fixtures/panier/Panier.cs work/Panier.cs
+--- fixtures/panier/Panier.cs	2026-12-04 09:27:46.546215825 +0000
++++ work/Panier.cs	2026-12-04 18:10:52.457286810 +0000
+@@ -22,6 +22,12 @@
+         ArgumentNullException.ThrowIfNull(ligne);
+         _lignes.Add(ligne);
+     }
++
++    /// <summary>
++    /// Calcule le montant total du panier.
++    /// </summary>
++    /// <returns>La somme des montants des lignes du panier.</returns>
++    public decimal Total() => _lignes.Sum(ligne => ligne.Montant);
+ }
+ 
+ /// <summary>

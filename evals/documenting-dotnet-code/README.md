@@ -247,3 +247,29 @@ contract stable; it does not make the free sentences stable.
   Opus; the Sonnet and Haiku scenarios other than E12 and E13. The changes touch only the
   contract grid, the side-effect step and the question rule, so the regression risk is in E07,
   E08, E10 and E15, where questions and side effects matter.
+
+### With the skill, second draft, remaining scenarios (run w5)
+
+The same draft (`8d41ac8`) with one change to the opening line of `SKILL.md` (`72efdaa`: the skill
+promises a stable contract, not identical sentences). Opus, one run each, on the scenarios the
+changes could affect (E05, E08, E10, E15) and the four negative controls.
+
+| Scenario | First draft | Second draft |
+| - | - | - |
+| E05 Guards, explicit | pass | pass: `ArgumentNullException` for `name` and `email` (`-or-`), `ArgumentException` for `name`; "Gets or sets a value that indicates whether …" for `IsVip`; no `<value>`, no format rule for `email`. Normalisation, "not VIP by default" and an unchecked `email` asked. |
+| E08 Audit | pass | pass: 13 sorted lines with categories; the three contradictions asked, none settled. |
+| E10 Language | pass | pass: French from the existing comments, confirmation asked, `AGENTS.md` and `.doc-comments.yaml` offered and not written. The reply offers to draft the YAML instead of showing the draft, which the skill asks for. |
+| E15 Seeded defects | pass | pass: the four defects found, five sorted lines, nothing on the correct comments. |
+| N01 to N04 | pass | pass: skill not loaded, README written, question answered, body comment only, rename only with the CS1591 warnings left alone. |
+
+**Activation for the runs w2 to w5 is read from the agents' own transcripts, not from
+`trace.py`.** The prompts of these runs were built by a script that opened every `SKILL.md` to read
+its description, which sets the atime that `trace.py` reads: its output on these runs is not
+usable. The transcripts show a read of `documenting-dotnet-code/SKILL.md` in every scenario that
+should trigger the skill and in none of the negative controls. `harness/make_prompts.py` now
+builds the prompts and resets the atimes afterwards.
+
+**Totals.** On the scenarios re-run, Opus passes E02, E03 (three runs), E05, E07, E08, E10, E14,
+E15 and the four negative controls on the second draft. Not re-run on the second draft for Opus:
+E01, E04, E06, E09, E11 to E13 (E13 was re-run on Sonnet and Haiku). No regression seen, one
+weakness to watch (E07, "in cents").

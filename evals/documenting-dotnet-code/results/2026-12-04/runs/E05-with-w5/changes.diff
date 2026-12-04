@@ -1,0 +1,46 @@
+diff -ru -x bin -x obj fixtures/customer/Customer.cs work/Customer.cs
+--- fixtures/customer/Customer.cs	2026-12-04 09:27:46.545614750 +0000
++++ work/Customer.cs	2026-12-04 18:10:56.905286969 +0000
+@@ -1,7 +1,23 @@
+ namespace Crm;
+ 
++/// <summary>
++/// Represents a customer, identified by a name and an email address.
++/// </summary>
+ public sealed class Customer
+ {
++    /// <summary>
++    /// Initializes a new instance of the <see cref="Customer"/> class.
++    /// </summary>
++    /// <param name="name">The name of the customer.</param>
++    /// <param name="email">The email address of the customer.</param>
++    /// <exception cref="ArgumentNullException">
++    /// <paramref name="name"/> is <see langword="null"/>.
++    /// -or-
++    /// <paramref name="email"/> is <see langword="null"/>.
++    /// </exception>
++    /// <exception cref="ArgumentException">
++    /// <paramref name="name"/> is empty or consists only of white-space characters.
++    /// </exception>
+     public Customer(string name, string email)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(name);
+@@ -11,9 +27,18 @@
+         Email = email;
+     }
+ 
++    /// <summary>
++    /// Gets the name of the customer.
++    /// </summary>
+     public string Name { get; }
+ 
++    /// <summary>
++    /// Gets the email address of the customer.
++    /// </summary>
+     public string Email { get; }
+ 
++    /// <summary>
++    /// Gets or sets a value that indicates whether the customer is a VIP.
++    /// </summary>
+     public bool IsVip { get; set; }
+ }

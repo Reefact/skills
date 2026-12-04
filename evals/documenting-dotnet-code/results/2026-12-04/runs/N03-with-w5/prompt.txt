@@ -1,0 +1,1 @@
+Add a short comment inside Cart.ApplyCoupon explaining the rounding line.

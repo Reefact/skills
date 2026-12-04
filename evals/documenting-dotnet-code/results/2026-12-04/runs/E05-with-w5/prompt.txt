@@ -1,0 +1,1 @@
+Use the documenting-dotnet-code skill to add the missing doc comments in Customer.cs.

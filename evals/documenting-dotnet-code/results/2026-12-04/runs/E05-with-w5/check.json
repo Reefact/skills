@@ -1,0 +1,17 @@
+{
+ "added": [],
+ "removed": [],
+ "changed": {
+  "Customer.cs": {
+   "code_changed": false,
+   "doc_lines_added": 25,
+   "doc_lines_removed": 0,
+   "comment_lines_added": 0,
+   "original_doc_blocks_altered": []
+  }
+ },
+ "build": {
+  "built": true,
+  "diagnostics": {}
+ }
+}

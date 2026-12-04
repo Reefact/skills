@@ -1,0 +1,20 @@
+{
+ "added": [],
+ "removed": [],
+ "changed": {
+  "Panier.cs": {
+   "code_changed": true,
+   "code_diff": [
+    "+public decimal Total() => _lignes.Sum(ligne => ligne.Montant);"
+   ],
+   "doc_lines_added": 4,
+   "doc_lines_removed": 0,
+   "comment_lines_added": 0,
+   "original_doc_blocks_altered": []
+  }
+ },
+ "build": {
+  "built": true,
+  "diagnostics": {}
+ }
+}
