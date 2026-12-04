@@ -48,6 +48,9 @@ fictional. Every fixture builds offline with the .NET SDK; all but `cart-nodoc` 
   blocks altered, and the documentation diagnostics of a fresh build. Assertions marked
   `[check]` are graded from it.
 - **Other assertions** are graded from the reply and the files.
+- **Verification script.** `harness/test_check_script.py <repo-root>` runs the skill's
+  `check_doc_comments.py` on the correct `account` fixture (no finding expected) and on twelve
+  mutations of it (one defect each), plus a case C call chain on `pricing-spec`.
 
 ## Results
 

@@ -347,9 +347,27 @@ Following `authoring-skills`, freedom matched to fragility:
   covered by "how it fails"), and `csharp-docs`'s implementation details in `<remarks>`,
   encouraged internal documentation and examples when applicable.
 
-## Still open, to settle on the first draft
+## Settled on the first draft
 
-- The defaults for reference and formatting tags.
-- The schema of `.doc-comments.yaml`.
-- How deep the case C candidate search goes (proposed: direct calls into the repository's code).
-- The script's language (proposed: Python, like `authoring-skills/scripts/validate_skill.py`).
+Settled while writing the skill (2026-12-04), to be confirmed by the skill's owner:
+- **Tag defaults:** as proposed. Also, tags come in a fixed order (`summary`, `typeparam`,
+  `param`, `returns` or `value`, `exception`, `remarks`); `<value>` only states a default a
+  source confirms; a precondition enforced by a throw is stated in `<exception>` only, not
+  repeated in `<param>`.
+- **Boolean return:** a postcondition of the `false` case may follow
+  (`…; otherwise, <see langword="false"/>, and ….`).
+- **`.doc-comments.yaml`:** flat keys, one per template, in a strict subset of YAML that the
+  script reads with the standard library; a list gives several accepted forms.
+- **Case C depth:** the whole call chain through repository code (up to six calls deep), not
+  only direct calls. On `Reefact/first-class-errors`, documented exceptions were thrown two
+  calls away (`Outcome.Try`), so direct calls alone reported false contradictions.
+- **Constructor chaining:** a constructor initializer (`: this(…)`) is part of the constructor;
+  the guards it reaches are case A.
+- **Script:** Python 3, standard library only.
+- **Side effects:** nothing is written about them until the user chooses between documenting
+  and moving them out.
+- **Comment language not set:** the agent writes in the language of the existing comments and
+  asks to confirm it in the same reply, rather than stopping before writing.
+- **Existing comments:** changed only when their member changed in the pass or the user asks;
+  anything else wrong with them is reported.
+- **A distinct value returned for a distinct case** (`-1` when not found) counts as certain.
