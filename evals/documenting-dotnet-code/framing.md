@@ -1,8 +1,8 @@
-# Framing: write-doc-comments
+# Framing: documenting-dotnet-code
 
 Status: draft, agreed with the skill's owner in discussion on 2026-12-04, awaiting review.
 This is step 1 of `authoring-skills` ("Frame"); the evals come next, the skill after them.
-The skill name is provisional.
+The skill name is `documenting-dotnet-code` (gerund form, scoped to .NET).
 
 ## Problem
 
@@ -29,6 +29,18 @@ sources, gets the same comment, and that comment holds the member's contract and
 
 Automatic loading during coding is not reliable. The user README will advise adding one line to
 the repository's agent instructions so that the skill is always used.
+
+**Triggering risk.** "While the agent writes code" is broad: the skill must load when a member
+that needs a comment is added or its contract changes, and not on every C# edit. The negative
+controls measure this.
+
+**Draft description** (to tune with the evals):
+
+> Writes, updates and audits .NET XML documentation comments (`///` summary, param, returns,
+> exception) as contracts that state what a member promises rather than how it is implemented,
+> for the members the repository's analyzers require. Use when writing or changing C# members
+> that need doc comments, or when asked to document, update or audit them. Not for READMEs,
+> comments inside method bodies or architecture documents.
 
 ## Decisions
 
@@ -182,6 +194,16 @@ These alone deserve rigid wording:
 - Members outside the analyzers' scope documented without being asked.
 - Two passes over the same member and sources producing different comments.
 
+## What "done" means
+
+A pass is finished when:
+- every member in scope has a comment that answers the contract grid, or an `<inheritdoc/>`;
+- the verification script ran and reported no mismatch, its unresolved cases being listed;
+- the report to the user lists, in this order: what was written, what was left untouched, the
+  grouped intention questions, the side effects found, and the contradictions found.
+
+An audit is finished when the report is given; it changes nothing.
+
 ## Realistic requests
 
 1. *While coding:* "Add `Price.FromEuros(decimal amount)`; negative amounts must be rejected."
@@ -199,8 +221,23 @@ These alone deserve rigid wording:
   plus a few files copied from `Reefact/first-class-errors` (Apache 2.0). That repository is a
   realistic corpus, not a reference: its comments are uneven, which is why the skill exists.
 - **Determinism:** run the same scenario several times and compare the comments.
-- **Negative controls** (must not trigger): writing a README, explaining what `<summary>` is,
-  adding a comment inside a method body.
+- **Prompt set:** 10 to 20 prompts mixing the four kinds from `authoring-skills`: explicit,
+  implicit (writing a public member without mentioning documentation), contextual, and negative
+  controls that must not trigger the skill: writing a README, explaining what `<summary>` is,
+  adding a comment inside a method body, a C# refactoring that changes no contract.
+- **Baseline first:** every scenario is run without the skill before the skill is written; only
+  the gaps seen there justify an instruction.
+- **Graders:** deterministic where possible (the verification script, a diff of untouched
+  comments, the files changed); model-graded only for the contract content.
+
+## Planned layout
+
+Following `authoring-skills`, freedom matched to fragility:
+- `SKILL.md`: a short router: modes, invariants, sources of intention, finish line.
+- `references/`: the phrasing conventions as strict templates (the format must be exact); the
+  contract grid with input/output pairs; error documentation (thrown and returned). The skill is
+  autonomous: what it needs from the talk is summarised there, never fetched.
+- `scripts/`: the verification script, Python standard library only, handling its own errors.
 
 ## Sources
 
@@ -217,10 +254,12 @@ These alone deserve rigid wording:
 - `Reefact/first-class-errors` (<https://github.com/Reefact/first-class-errors>), read on
   2026-12-04: an example of errors returned as values (`Outcome`) and a fixture corpus. Its
   comments are not a reference.
+- **Not read yet:** Microsoft's documentation on recommended XML tags and its phrasing
+  conventions (`Gets …`, `Initializes a new instance …`). The conventions quoted in this framing
+  come from memory; they must be read and cited before they go into `references/`.
 
 ## Still open, to settle on the first draft
 
-- The skill's name.
 - The defaults for reference and formatting tags.
 - Whether an audit also reports existing comments that deviate from the phrasing conventions
   (proposed: report, never rewrite).
