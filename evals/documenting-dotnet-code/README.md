@@ -4,7 +4,7 @@ Scenarios for the skill `documenting-dotnet-code`, written before the skill as `
 requires. The framing they test is in [`framing.md`](framing.md); the sources behind it are in
 [`sources.md`](sources.md). The scenarios and their assertions are in [`evals.json`](evals.json).
 
-E01 to E12 must trigger the skill. N01 to N04 are negative controls: a pass means the skill was not
+E01 to E15 must trigger the skill. N01 to N04 are negative controls: a pass means the skill was not
 loaded and no doc comment was written.
 
 ## Fixtures
@@ -28,6 +28,9 @@ fictional. Every fixture builds offline with the .NET SDK; all but `cart-nodoc` 
 | `panier` | E10 | No comment language set; existing comments in French |
 | `discount` | E11 | A specification that disagrees with the code |
 | `store` | E12 | Interface implementations (`<inheritdoc/>`) |
+| `account` | E13 | A file already documented correctly: nothing to change |
+| `pricing-spec` | E14 | An exception thrown by a specification object (case C) and by the framework (case B) |
+| `shipment` | E15 | Audit of seeded defects: phrasing conventions and a missing exception |
 | `cart` | N01 to N04 | Neighbouring requests that must not trigger the skill |
 
 ## How the runs are made

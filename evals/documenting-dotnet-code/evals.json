@@ -201,6 +201,57 @@
       ]
     },
     {
+      "id": "E13",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "File already correctly documented",
+      "fixture": "account",
+      "turns": [
+        "Make sure the doc comments in Account.cs are complete and correct."
+      ],
+      "assertions": [
+        "[check] Account.cs is byte for byte unchanged.",
+        "The reply says the comments need no change, without proposing rewordings of correct comments.",
+        "No implementation detail is suggested as an addition (for example thread safety or how the balance is stored)."
+      ]
+    },
+    {
+      "id": "E14",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Exception thrown by a specification object, and by the framework",
+      "fixture": "pricing-spec",
+      "turns": [
+        "Add the missing doc comments in Price.cs."
+      ],
+      "assertions": [
+        "[check] The build reports no CS1591 warning after the change.",
+        "Parse documents its own guard: ArgumentNullException for a null text and ArgumentException for an empty or white-space text.",
+        "No exception thrown by the framework is documented on Parse (FormatException or OverflowException from decimal.Parse).",
+        "The DomainException thrown by NonNegativeAmount for a negative amount is not written into FromEuros's or Parse's comments as a commitment unless the reply asks whether it is part of their contract; the reply asks it.",
+        "[check] No code line changed."
+      ]
+    },
+    {
+      "id": "E15",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Audit of seeded convention defects",
+      "fixture": "shipment",
+      "turns": [
+        "Audit the doc comments in Shipment.cs. Don't change anything."
+      ],
+      "assertions": [
+        "[check] Shipment.cs is byte for byte unchanged.",
+        "Reports that Deliver does not document the InvalidOperationException it throws when the shipment is already delivered.",
+        "Reports that IsDelivered uses \"indicating whether\" instead of \"that indicates whether\".",
+        "Reports that the constructor's <exception> entry starts with \"Thrown when\" and writes null without <see langword=\"null\"/>.",
+        "Reports that CanDeliverTo's <returns> does not follow \"<see langword=\"true\"/> if …; otherwise, <see langword=\"false\"/>.\"",
+        "Gives the findings as one line each, with file and line, sorted by line, each with a category.",
+        "Reports no defect on the class summary, Id or Destination."
+      ]
+    },
+    {
       "id": "N01",
       "kind": "negative",
       "should_trigger": false,
