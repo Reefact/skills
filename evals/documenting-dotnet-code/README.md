@@ -295,6 +295,10 @@ their set.
 | E12 Interface | pass | pass | pass |
 | E13 Already documented | pass | pass | pass |
 
+**Which text.** The runs of w2 to w4, ws2 and wh2 (E02, E03, E07, E12, E13, E14) were made before the
+one-sentence change to the opening of `SKILL.md`, which does not alter any instruction; the runs
+of w5, w6, ws6 and wh6 were made after it. No scenario was re-run to check that change alone.
+
 **Totals.** Opus: all seven scenarios pass. With the previous section, each of the 15 scenarios and
 4 negative controls has a passing result on the final text for Opus. Sonnet 8 of 8, Haiku 8 of 8.
 

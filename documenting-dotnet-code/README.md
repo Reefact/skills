@@ -207,8 +207,8 @@ They are an author's tests, not a benchmark.
 - **Without the skill, 7 of 15 scenarios passed on Opus.** With the first draft of the skill, 14
   passed. After three fixes, every scenario has a passing result on the final text: Opus 15 of 15
   and the four negative controls, Sonnet 8 of 8 and Haiku 8 of 8 on their set of eight scenarios.
-  The results of different scenarios come from different runs of the same text, not from one
-  complete run.
+  The results of different scenarios come from different runs, not from one complete run, and
+  the six earliest re-runs predate a one-sentence change to the opening of `SKILL.md`.
 - **Smaller models** were tested on eight scenarios only. Without the skill, Sonnet passed 6 and
   Haiku 5. The skill closes gaps the baseline had on Haiku: it copied interface text instead of
   using `<inheritdoc/>`, merged exception types, and changed code to settle a divergence. Haiku
