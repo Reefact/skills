@@ -60,6 +60,20 @@ may be worded differently.
 - **Existing comments are left alone**, even badly worded ones, unless their member changed in
   this pass or you ask. Anything wrong with them is reported.
 
+### What counts as a source
+
+A source of intention is where a promise comes from. By priority:
+1. what you say in the conversation, including your answers to the questions;
+2. a specification, ticket or decision record in the repository;
+3. the tests;
+4. the code.
+
+The code shows what is done, never what is promised, so it is the weakest source. It is still
+*certain* for the member's own guards, its own `throw`, its errors returned as values and a distinct
+value for a distinct case. Anything else seen only in the code is uncertain, and becomes a
+question unless a source of rank 1 to 3 states it. An existing comment is not a source: it is
+checked against these, and reported when it disagrees.
+
 ### Where an exception is documented
 
 | Where the `throw` is | Documented? |
@@ -209,7 +223,8 @@ They are an author's tests, not a benchmark.
   documentation, Sonnet and Haiku did not load the skill at all; the result was correct anyway.
 - **A unit can slip in.** In one run, the agent wrote "in cents" in `<returns>` from the name
   `AmountInCents`, where another run had asked whether it was a commitment. One run is not enough
-  to change the skill; it is watched.
+  to change the skill; if it happens again, "unit" will join the list of things the skill asks
+  about.
 - **Questions can be too many.** The skill asks about behaviour it cannot confirm. On a correct,
   unchanged file it now asks nothing, but on new code a long list of questions is normal.
 - **The verification script is syntactic.** It has no compiler. It recognises calls by name, so a
