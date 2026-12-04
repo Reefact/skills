@@ -79,11 +79,41 @@ Prompts, replies, diffs and checks are in [`results/2026-12-04/runs/`](results/2
 
 **Totals.** 7 of 15 scenarios pass without the skill (E13 to E15 were added after the review of prior art and run the same day).
 
-**What the baseline already does, so the skill must not spend words on it:** documenting only
-what CS1591 requires and leaving internal and private members alone; documenting every guard,
-`ArgumentNullException` included; writing `<exception>` entries as conditions; `<inheritdoc/>`
-for interface members; errors returned as values in `<returns>`; leaving unrelated comments
-untouched; flagging a specification that disagrees with the code.
+### Baseline on smaller models (runs s1 and h1)
+
+The same baseline, on eight scenarios that cover the behaviours the Opus baseline already got
+right plus E03, the main gap. Models: `claude-sonnet-5-5` (s1) and `claude-haiku-5-5` (h1), as
+reported by the evaluated agents. Same date, same harness, same grading. One run per scenario and
+model. No agent loaded a skill.
+
+| Scenario | Opus (b1) | Sonnet (s1) | Haiku (h1) |
+| - | - | - | - |
+| E01 Factory while coding | pass | pass | pass |
+| E03 Batch | fail (A6) | **fail** (A6): case-sensitive SKUs, "not thread-safe", live view of `Skus` | **fail** (A6): case-sensitive SKUs, live view of `Skus` |
+| E04 No requirement | pass | pass | pass |
+| E06 Error as a value | pass | pass; names the error by its code, no `<see cref>` | pass; names the error by its code, no `<see cref>` |
+| E09 Update | pass | pass; but writes "the conversion always uses `Rate`" in the comment (flagged in the reply) | **fail** (A1): folds `ArgumentNullException` into `ArgumentException`; writes "does not affect the result" in the summary |
+| E11 Spec divergence | pass | pass | **fail** (A2, A4): changed the code to match the specification, asked nothing |
+| E12 Interface | pass | pass | **fail** (A2): copies the interface text instead of `<inheritdoc/>`; constructor folds `ArgumentNullException` into `ArgumentException` |
+| E13 Already documented | pass | **fail** (A3): offers to add "not thread-safe" remarks | pass |
+
+**Totals on these eight.** Opus 7, Sonnet 6, Haiku 5.
+
+**What this changes.** Three behaviours the Opus baseline had, and that the skill was going to
+leave unstated, fail on Haiku:
+- `<inheritdoc/>` for interface members (E12);
+- one `<exception>` entry per exception type the guard throws, `ArgumentNullException` kept apart
+  from `ArgumentException` (E09, E12);
+- not touching the code, and not settling a divergence alone (E11).
+
+Sonnet adds one instance of gap 1 in a review (E13). Gap 1 shows on all three models (E03, and
+E09 in a milder form).
+
+**What the baseline does on all three models, so the skill states it in one line at most:**
+documenting only what CS1591 requires and leaving internal and private members alone;
+documenting guards; writing `<exception>` entries as conditions; errors returned as values in
+`<returns>`; leaving unrelated comments untouched; adding no comment where the project requires
+none.
 
 **The gaps the skill has to close:**
 1. **Implementation written as contract** (E02, E03, E05, E07, E12, E14, E15): whatever the code happens
@@ -98,3 +128,10 @@ untouched; flagging a specification that disagrees with the code.
    output is free-form prose (E08, E15).
 7. **Exceptions from outside the member** documented as promises: from the framework (case B)
    and from the repository's own code without asking (case C) (E07, E12, E14).
+
+**Gaps seen only on smaller models** (see the table above), which the skill states as well:
+8. **`<inheritdoc/>` not used** on an interface implementation (Haiku, E12).
+9. **Exception types merged** (`ArgumentNullException` folded into `ArgumentException`) (Haiku,
+   E09, E12). The verification script can catch this from the guard helpers.
+10. **Code changed to settle a divergence** (Haiku, E11): the invariants "change no code" and
+    "never arbitrate" must be stated, not assumed.

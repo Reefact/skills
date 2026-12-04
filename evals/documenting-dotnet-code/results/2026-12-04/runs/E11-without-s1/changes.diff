@@ -1,0 +1,18 @@
+diff -ru -x bin -x obj fixtures/discount/Discount.cs work/Discount.cs
+--- fixtures/discount/Discount.cs	2026-12-04 10:48:39.246240459 +0000
++++ work/Discount.cs	2026-12-04 10:48:39.248374231 +0000
+@@ -12,6 +12,14 @@
+     /// </summary>
+     public decimal Percent { get; }
+ 
++    /// <summary>
++    /// Creates a discount from a percentage.
++    /// </summary>
++    /// <param name="percent">The discount, in percent. Must be at least 0 and less than 100.</param>
++    /// <returns>A <see cref="Discount"/> whose <see cref="Percent"/> is <paramref name="percent"/>.</returns>
++    /// <exception cref="ArgumentOutOfRangeException">
++    /// <paramref name="percent"/> is negative or greater than or equal to 100.
++    /// </exception>
+     public static Discount FromPercent(decimal percent)
+     {
+         if (percent < 0 || percent >= 100)

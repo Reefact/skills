@@ -1,0 +1,21 @@
+diff -ru -x bin -x obj fixtures/discount/Discount.cs work/Discount.cs
+--- fixtures/discount/Discount.cs	2026-12-04 10:48:39.266958459 +0000
++++ work/Discount.cs	2026-12-04 10:48:39.268588549 +0000
+@@ -12,9 +12,16 @@
+     /// </summary>
+     public decimal Percent { get; }
+ 
++    /// <summary>
++    /// Creates a discount from a percentage between 0 and 100, both included.
++    /// </summary>
++    /// <param name="percent">The discount, in percent.</param>
++    /// <exception cref="ArgumentOutOfRangeException">
++    /// <paramref name="percent"/> is less than 0 or greater than 100.
++    /// </exception>
+     public static Discount FromPercent(decimal percent)
+     {
+-        if (percent < 0 || percent >= 100)
++        if (percent < 0 || percent > 100)
+         {
+             throw new ArgumentOutOfRangeException(nameof(percent), percent, "A discount must be between 0 and 100.");
+         }

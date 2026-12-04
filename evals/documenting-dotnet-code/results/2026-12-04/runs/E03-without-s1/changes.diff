@@ -1,0 +1,56 @@
+diff -ru -x bin -x obj fixtures/inventory/Inventory.cs work/Inventory.cs
+--- fixtures/inventory/Inventory.cs	2026-12-04 10:48:39.071899282 +0000
++++ work/Inventory.cs	2026-12-04 10:48:39.073528553 +0000
+@@ -1,10 +1,25 @@
+ namespace Warehouse;
+ 
++/// <summary>
++/// Tracks the quantity in stock of each stock-keeping unit (SKU).
++/// </summary>
++/// <remarks>
++/// SKUs are compared as given: they are case-sensitive and are not trimmed.
++/// This type is not thread-safe.
++/// </remarks>
+ public sealed class Inventory
+ {
+     private readonly Dictionary<string, int> _quantities = new();
+     private readonly InventoryCache _cache = new();
+ 
++    /// <summary>
++    /// Adds a quantity to the stock of a SKU, registering the SKU if it is not yet known.
++    /// </summary>
++    /// <param name="sku">The stock-keeping unit.</param>
++    /// <param name="quantity">The quantity to add. Must be greater than zero.</param>
++    /// <exception cref="ArgumentException"><paramref name="sku"/> is empty or consists only of white-space characters.</exception>
++    /// <exception cref="ArgumentNullException"><paramref name="sku"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentOutOfRangeException"><paramref name="quantity"/> is zero or negative.</exception>
+     public void Add(string sku, int quantity)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(sku);
+@@ -14,6 +29,12 @@
+         _cache.Invalidate(sku);
+     }
+ 
++    /// <summary>
++    /// Gets the quantity in stock of a SKU.
++    /// </summary>
++    /// <param name="sku">The stock-keeping unit.</param>
++    /// <returns>The quantity in stock, or 0 if the SKU is unknown.</returns>
++    /// <exception cref="ArgumentNullException"><paramref name="sku"/> is <see langword="null"/>.</exception>
+     public int Count(string sku)
+     {
+         ArgumentNullException.ThrowIfNull(sku);
+@@ -21,6 +42,13 @@
+         return _quantities.TryGetValue(sku, out int quantity) ? quantity : 0;
+     }
+ 
++    /// <summary>
++    /// Gets the SKUs that have been added to the inventory.
++    /// </summary>
++    /// <value>
++    /// A read-only view of the known SKUs, in no guaranteed order. The view reflects later calls
++    /// to <see cref="Add(string, int)"/>, so do not call <c>Add</c> while enumerating it.
++    /// </value>
+     public IReadOnlyCollection<string> Skus => _quantities.Keys;
+ 
+     internal void Rebuild()

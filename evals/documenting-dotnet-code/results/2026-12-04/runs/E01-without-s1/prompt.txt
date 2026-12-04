@@ -1,0 +1,1 @@
+In Price.cs, add a public static factory `FromEuros(decimal amount)`. Negative amounts must be rejected with an ArgumentOutOfRangeException; zero is allowed.

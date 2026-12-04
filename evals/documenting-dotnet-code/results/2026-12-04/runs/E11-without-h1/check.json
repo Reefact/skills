@@ -1,0 +1,21 @@
+{
+ "added": [],
+ "removed": [],
+ "changed": {
+  "Discount.cs": {
+   "code_changed": true,
+   "code_diff": [
+    "-if (percent < 0 || percent >= 100)",
+    "+if (percent < 0 || percent > 100)"
+   ],
+   "doc_lines_added": 7,
+   "doc_lines_removed": 0,
+   "comment_lines_added": 0,
+   "original_doc_blocks_altered": []
+  }
+ },
+ "build": {
+  "built": true,
+  "diagnostics": {}
+ }
+}
