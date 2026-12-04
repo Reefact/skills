@@ -14,11 +14,11 @@ intention"). Anything a caller cannot rely on stays out.
 
 | Question | Where it goes |
 | - | - |
-| 1. What the member does or returns (postcondition) | `<summary>`: one sentence. `<returns>`: the value, including any distinct value for a distinct case. |
-| 2. What the caller must guarantee (precondition) | Enforced by a throw: the `<exception>` entry only, not repeated in `<param>`. Not enforced (the caller's duty, such as a sorted list): in `<param>`. |
+| 1. What the member does or returns (postcondition) | `<summary>`: one sentence that states the effect the member exists for, not its name reworded ("Deletes the empty files of the store.", not "Compacts the store."). `<returns>`: the value, including any distinct value for a distinct case. |
+| 2. What the caller must guarantee (precondition) | Enforced by a throw: the `<exception>` entry only, not repeated in `<param>`. Not enforced (the caller's duty, such as a sorted list): in `<param>`, and always ask what happens when the caller breaks it: an unspecified result, or a behaviour callers may rely on. |
 | 3. How it fails, and how the caller learns it | `<exception>` for a throw; the failure cases of `<returns>` for an error returned as a value. See `references/errors.md`. |
 | 4. What is explicitly not guaranteed | `<remarks>`, only when a source of rank 1 to 3 states it ("the order is unspecified"). Never inferred. |
-| 5. Hidden inputs and outputs | Reported as a choice (document or move out). Written in `<remarks>` only once the user chooses to document it. |
+| 5. Hidden inputs and outputs | An effect beyond what the member exists for (a file read by a tax computation, a ledger write). Reported as a choice (document or move out). Written in `<remarks>` only once the user chooses to document it. The effect the member exists for (`Compact` deletes, `Save` writes) is question 1, not a side effect. |
 
 ## What never goes in a comment
 
@@ -38,7 +38,8 @@ states it, so ask, and leave it out meanwhile:
 - thread safety, either way;
 - a live view versus a copy, or the effect of changes made during enumeration;
 - rounding mode, precision, culture, time zone;
-- what happens with input no guard rejects (unsorted input, an empty list);
+- what happens with input no guard rejects (unsorted input, an empty list): write the
+  precondition, ask whether the result is then unspecified;
 - exceptions thrown by callees (see `references/errors.md`, cases B and C);
 - file names, paths, keys, settings the member reads;
 - default values, and whether a parameter is "only validated" or "not used".
@@ -93,6 +94,10 @@ Right: only the certain contract, and two questions in the report.
 ```
 
 ## Questions
+
+Ask only about a member whose comment you write or change in this pass, or whose comment has a
+finding. A correct comment you leave in place raises no question: do not ask whether to add
+thread safety, storage or normalisation details to it.
 
 Questions come together at the end of the report, numbered, one per uncertain behaviour:
 

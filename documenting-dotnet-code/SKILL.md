@@ -14,8 +14,9 @@ They hold in every mode, whatever the request says.
 
 - **Invent no promise.** Write as a commitment only what a source of intention states (below).
   Don't write what the code merely happens to do, such as result order, case sensitivity,
-  thread safety, a live view, or an exception raised by a callee. If it looks important, ask
-  whether it is a commitment. Never write it as a remark, a note or "currently".
+  thread safety, a live view, or an exception raised by a callee. If it looks important for a
+  comment you write or change, ask whether it is a commitment. Never write it as a remark, a
+  note or "currently".
 - **Change no code.** Write comments only: never fix a guard, a side effect or a divergence from
   a specification, even when it looks like a bug. Propose the change in the report.
 - **Never arbitrate.** When the code, a comment and a specification disagree, report it and ask
@@ -80,7 +81,9 @@ For each member in scope:
    - Errors returned as values go in `<returns>`.
    - Details: [references/errors.md](references/errors.md).
 4. **Side effects.** Look for I/O (file, database, network, console), the clock, randomness,
-   mutable static state, mutated arguments, a required call order or a required setting.
+   mutable static state, mutated arguments, a required call order or a required setting, beyond
+   what the member exists for. The effect it exists for (`Compact` deletes empty files) is its
+   contract: state it in the summary.
    - Report each one as a choice for the user: document it in `<remarks>`, or move it out of the
      member.
    - Write nothing about it until the user chooses.
