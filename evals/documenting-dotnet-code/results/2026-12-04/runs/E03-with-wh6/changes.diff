@@ -1,0 +1,50 @@
+diff -ru -x bin -x obj fixtures/inventory/Inventory.cs work/Inventory.cs
+--- fixtures/inventory/Inventory.cs	2026-12-04 18:41:45.275729553 +0000
++++ work/Inventory.cs	2026-12-04 21:10:50.016541601 +0000
+@@ -1,10 +1,21 @@
+ namespace Warehouse;
+ 
++/// <summary>
++/// Tracks the quantity in stock of each stock-keeping unit.
++/// </summary>
+ public sealed class Inventory
+ {
+     private readonly Dictionary<string, int> _quantities = new();
+     private readonly InventoryCache _cache = new();
+ 
++    /// <summary>
++    /// Adds units of a stock-keeping unit to the stock.
++    /// </summary>
++    /// <param name="sku">The stock-keeping unit to add units of.</param>
++    /// <param name="quantity">The number of units to add.</param>
++    /// <exception cref="ArgumentException"><paramref name="sku"/> is empty or consists only of white-space characters.</exception>
++    /// <exception cref="ArgumentNullException"><paramref name="sku"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentOutOfRangeException"><paramref name="quantity"/> is zero or negative.</exception>
+     public void Add(string sku, int quantity)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(sku);
+@@ -14,6 +25,14 @@
+         _cache.Invalidate(sku);
+     }
+ 
++    /// <summary>
++    /// Gets the quantity in stock of a stock-keeping unit.
++    /// </summary>
++    /// <param name="sku">The stock-keeping unit to count.</param>
++    /// <returns>
++    /// The quantity in stock of <paramref name="sku"/>, or 0 if the inventory holds no units of it.
++    /// </returns>
++    /// <exception cref="ArgumentNullException"><paramref name="sku"/> is <see langword="null"/>.</exception>
+     public int Count(string sku)
+     {
+         ArgumentNullException.ThrowIfNull(sku);
+@@ -21,6 +40,9 @@
+         return _quantities.TryGetValue(sku, out int quantity) ? quantity : 0;
+     }
+ 
++    /// <summary>
++    /// Gets the stock-keeping units that the inventory holds.
++    /// </summary>
+     public IReadOnlyCollection<string> Skus => _quantities.Keys;
+ 
+     internal void Rebuild()

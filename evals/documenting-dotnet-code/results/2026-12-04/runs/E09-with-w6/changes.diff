@@ -1,0 +1,14 @@
+diff -ru -x bin -x obj fixtures/converter/Converter.cs work/Converter.cs
+--- fixtures/converter/Converter.cs	2026-12-04 18:41:45.275107478 +0000
++++ work/Converter.cs	2026-12-04 21:10:35.176540719 +0000
+@@ -25,7 +25,10 @@
+     /// Converts an amount with the exchange rate.
+     /// </summary>
+     /// <param name="amount">The amount to convert.</param>
++    /// <param name="currency">The currency of the conversion.</param>
+     /// <returns>The converted amount.</returns>
++    /// <exception cref="ArgumentNullException"><paramref name="currency"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentException"><paramref name="currency"/> is empty or consists only of white-space characters.</exception>
+     public decimal Convert(decimal amount, string currency)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(currency);

@@ -1,0 +1,29 @@
+diff -ru -x bin -x obj fixtures/pricing/Price.cs work/Price.cs
+--- fixtures/pricing/Price.cs	2026-12-04 18:41:45.276594899 +0000
++++ work/Price.cs	2026-12-04 21:10:03.088538812 +0000
+@@ -11,4 +11,25 @@
+     /// Gets the amount in euros.
+     /// </summary>
+     public decimal Euros { get; }
++
++    /// <summary>
++    /// Creates a price from an amount in euros.
++    /// </summary>
++    /// <param name="amount">The amount in euros. Must be zero or positive.</param>
++    /// <returns>A <see cref="Price"/> with the given amount.</returns>
++    /// <exception cref="ArgumentOutOfRangeException">
++    /// <paramref name="amount"/> is negative.
++    /// </exception>
++    public static Price FromEuros(decimal amount)
++    {
++        if (amount < 0)
++        {
++            throw new ArgumentOutOfRangeException(
++                nameof(amount),
++                amount,
++                "A price cannot be negative.");
++        }
++
++        return new Price(amount);
++    }
+ }

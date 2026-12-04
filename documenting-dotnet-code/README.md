@@ -205,14 +205,15 @@ These come from the evals in [`evals/documenting-dotnet-code/`](../evals/documen
 They are an author's tests, not a benchmark.
 
 - **Without the skill, 7 of 15 scenarios passed on Opus.** With the first draft of the skill, 14
-  passed; with the current one, every scenario re-run passed (E02, E03, E05, E07, E08, E10, E14,
-  E15 and the four negative controls on Opus, E12 on Haiku, E13 on Sonnet and Haiku). The
-  scenarios E01, E04, E06, E09, E11 to E13 were not re-run on Opus with the current text: their
-  last result is from the first draft.
-- **Smaller models** were tested on eight scenarios only. With the first draft, Sonnet and Haiku
-  each passed 7 of 8 (against 6 and 5 without the skill); the failures were then fixed and re-run.
-  The skill closes gaps the baseline had on Haiku: it copied interface text instead of using
-  `<inheritdoc/>`, merged exception types, and changed code to settle a divergence.
+  passed. After three fixes, every scenario has a passing result on the final text: Opus 15 of 15
+  and the four negative controls, Sonnet 8 of 8 and Haiku 8 of 8 on their set of eight scenarios.
+  The results of different scenarios come from different runs of the same text, not from one
+  complete run.
+- **Smaller models** were tested on eight scenarios only. Without the skill, Sonnet passed 6 and
+  Haiku 5. The skill closes gaps the baseline had on Haiku: it copied interface text instead of
+  using `<inheritdoc/>`, merged exception types, and changed code to settle a divergence. Haiku
+  did not read the skill in two of its eight runs (E01, E04): in E01 the comment then repeated a
+  precondition in `<param>`.
 - **The wording is not identical from run to run.** Over three runs of the same scenario, the
   contract was the same (tags, exceptions, questions); 2 to 9 of 22 comment lines differed in
   sentences that carry no commitment ("Returns" or "Gets" the quantity). Without the skill,

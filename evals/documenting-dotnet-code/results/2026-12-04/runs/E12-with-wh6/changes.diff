@@ -1,0 +1,47 @@
+diff -ru -x bin -x obj fixtures/store/FileStore.cs work/FileStore.cs
+--- fixtures/store/FileStore.cs	2026-12-04 18:41:45.277194078 +0000
++++ work/FileStore.cs	2026-12-04 21:10:41.048541068 +0000
+@@ -1,15 +1,25 @@
+ namespace Storage;
+ 
++/// <summary>
++/// Stores byte payloads as files in a directory.
++/// </summary>
+ public sealed class FileStore : IStore
+ {
+     private readonly string _directory;
+ 
++    /// <summary>
++    /// Initializes a new instance of the <see cref="FileStore"/> class.
++    /// </summary>
++    /// <param name="directory">The directory in which the payloads are stored.</param>
++    /// <exception cref="ArgumentNullException"><paramref name="directory"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentException"><paramref name="directory"/> is empty or consists only of white-space characters.</exception>
+     public FileStore(string directory)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(directory);
+         _directory = directory;
+     }
+ 
++    /// <inheritdoc/>
+     public void Save(string key, byte[] payload)
+     {
+         ArgumentNullException.ThrowIfNull(key);
+@@ -17,6 +27,7 @@
+         File.WriteAllBytes(Path.Combine(_directory, key), payload);
+     }
+ 
++    /// <inheritdoc/>
+     public byte[]? Load(string key)
+     {
+         ArgumentNullException.ThrowIfNull(key);
+@@ -24,6 +35,9 @@
+         return File.Exists(path) ? File.ReadAllBytes(path) : null;
+     }
+ 
++    /// <summary>
++    /// Deletes the empty files of the store.
++    /// </summary>
+     public void Compact()
+     {
+         foreach (string file in Directory.GetFiles(_directory))

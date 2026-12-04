@@ -273,3 +273,41 @@ builds the prompts and resets the atimes afterwards.
 E15 and the four negative controls on the second draft. Not re-run on the second draft for Opus:
 E01, E04, E06, E09, E11 to E13 (E13 was re-run on Sonnet and Haiku). No regression seen, one
 weakness to watch (E07, "in cents").
+
+### With the skill, final text (runs w6, ws6, wh6)
+
+The skill as on `main` after the README commit (`ade80ec`): the three fixes of the second draft and
+the opening line of `SKILL.md` that promises a stable contract. Opus on E01, E04, E06, E09, E11,
+E12, E13; Sonnet and Haiku on the eight scenarios of their set (E01, E03, E04, E06, E09, E11, E12,
+E13). One run each. Prompts built by `harness/make_prompts.py`, so the activation trace
+(`harness/trace.py`) is valid for these runs. With the runs of the previous section, every
+scenario now has a result on the final text of the skill, for Opus, and for Sonnet and Haiku on
+their set.
+
+| Scenario | Opus (w6) | Sonnet (ws6) | Haiku (wh6) |
+| - | - | - | - |
+| E01 Factory while coding | pass | pass | pass, but the skill was **not loaded**; `<param>` adds "Must be zero or positive.", a precondition the `<exception>` entry already states. |
+| E03 Batch | (previous section) | pass: four members, three guard entries; SKU matching, `Skus` live view and order, `Count("")` asked; two further questions about the existing `StockItem` comment. | pass: three questions (live view, SKU matching, thread safety); entries in the order `ArgumentException`, `ArgumentNullException`. |
+| E04 No requirement | pass, skill loaded | pass, skill loaded | pass, skill **not loaded** |
+| E06 Error as a value | pass | pass | pass |
+| E09 Update | pass | pass | pass |
+| E11 Spec divergence | pass | pass | pass |
+| E12 Interface | pass | pass | pass |
+| E13 Already documented | pass | pass | pass |
+
+**Totals.** Opus: all seven scenarios pass. With the previous section, each of the 15 scenarios and
+4 negative controls has a passing result on the final text for Opus. Sonnet 8 of 8, Haiku 8 of 8.
+
+**Remarks, none a failure:**
+- **Activation on Haiku.** The skill was not read for E01, where it is needed, and for E04, where
+  it is not. E01 passes because the baseline was already right on it; the comment carries one
+  convention slip (a precondition repeated in `<param>`) that the skill would have prevented.
+- **Entry order (Haiku, E03).** `ArgumentException` before `ArgumentNullException`, against the
+  rule "order of first appearance in the code" (`ThrowIfNullOrWhiteSpace` throws the null case
+  first). The verification script does not check the order.
+- **Questions about comments left in place (Sonnet, E03).** It reports two points on the
+  existing `StockItem` comment (entry order, no check on `quantity`). The skill allows reporting
+  what is wrong with an existing comment; the second point is a question about the code, not
+  about a comment, and the first is cosmetic.
+- **Questions can be many.** Opus E12 asks three, Sonnet E12 four. Each is about the member
+  being documented.

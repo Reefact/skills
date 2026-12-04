@@ -1,0 +1,1 @@
+Document Discount.FromPercent. The spec is in docs/.
