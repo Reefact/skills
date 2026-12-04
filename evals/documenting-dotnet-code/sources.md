@@ -50,3 +50,76 @@ stated.
   throws directly.
 - The wiki does not show the `<paramref name="x"/> is <see langword="null"/>.` pattern; its own
   example is prose ("The type parameter is a null reference"). The markup choice is ours.
+
+## Prior art: other skills and other ecosystems
+
+Read on 2026-12-04 through fetching sub-agents. These sources are inspiration, not authority:
+an idea enters the skill only if the skill's owner adopts it.
+
+### github/awesome-copilot `csharp-docs`
+
+- <https://raw.githubusercontent.com/github/awesome-copilot/main/skills/csharp-docs/SKILL.md> and
+  `instructions/csharp.instructions.md`, both read in full.
+- Fixed wording beyond the dotnet-api-docs pages read so far: Boolean parameter "`<see langword="true"/>`
+  to …; otherwise, `<see langword="false"/>`."; out parameter "When this method returns, contains
+  …. This parameter is treated as uninitialized."; enum parameter "One of the enumeration values
+  that specifies …"; `<value>` states a default in a separate sentence ("The default is …");
+  `<param>` and `<returns>` are noun phrases starting with an article.
+- `<inheritdoc/>` "unless there is major behavior change, in which case you should document the
+  differences".
+- Exceptions: all exceptions thrown directly; for nested members, "only the exceptions users are
+  most likely to encounter"; the entry states the condition, without "Thrown if".
+- Diverges from our framing: `<remarks>` "can include implementation details"; internal members
+  are "encouraged"; `<example>` "when applicable". Nothing on intent, side effects or asking.
+
+### mattpocock/skills
+
+- README and `engineering/{grill-with-docs,domain-modeling,codebase-design,
+  improve-codebase-architecture,tdd}/SKILL.md` read in full. No skill about doc comments.
+- `codebase-design`: the interface is "everything a caller must know to use the module
+  correctly": invariants, ordering constraints, error modes, required configuration,
+  performance characteristics, not only the signature.
+- `domain-modeling`: a `GLOSSARY.md` of canonical terms, free of implementation details, updated
+  as terms are resolved; files created lazily.
+- `tdd`: expected values "must come from an independent source of truth", not recomputed the
+  code's own way.
+
+### dotnet/skills
+
+- README, plugin lists, `CONTRIBUTING.md` and `dotnet-breaking-changes/SKILL.md` read in full. No
+  skill about doc comments.
+- `dotnet-breaking-changes`: public API is the surface to protect (`PublicAPI.Shipped.txt`);
+  nullability is part of it; "Verify before reporting".
+- Contribution rules: evals with a baseline, deterministic graders, dormancy cases, and "Encode
+  the decisions the model gets wrong; delete anything it already produces unaided."
+
+### Community JSDoc/TSDoc skills
+
+- jeffallan `code-documenter` read in full; gohypergiant `accelint-ts-documentation` (README
+  only) and inthhq `tsdoc-jsdoc-authoring` (listing only) read partly; petekp `agentic-docs` not
+  found.
+- Mechanical checks before judgement (no `@returns` on void, fenced examples, missing `@throws`);
+  "Documenting HOW instead of WHAT/WHY" listed as an anti-pattern; "document current, note future
+  with @remarks"; audit findings with file and line; examples compiled.
+
+### Java: `@apiNote`, `@implSpec`, `@implNote`
+
+- <https://nipafx.dev/javadoc-tags-apiNote-implSpec-implNote/> (2015, Java 8) read in full;
+  openjdk.org and oracle.com refused the fetch.
+- Documentation splits into "{ API, implementation } x { specification, notes }". The main
+  description is the API specification, true of every valid implementation. `@implSpec` says what
+  a default or overridable implementation does; `@implNote` holds informative notes about this
+  implementation that "might change". A caller cannot rely on either.
+
+### Rust API Guidelines and the rustdoc book
+
+- <https://rust-lang.github.io/api-guidelines/documentation.html> and
+  <https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html>, read in full.
+- C-FAILURE: "Errors", "Panics" and "Safety" sections, also on trait methods that implementations
+  may make fail. Guarantees after failure are stated ("If an error is returned then it must be
+  guaranteed that no bytes were read."). "It is not necessary to document all conceivable panic
+  cases", especially those raised by logic the caller supplies.
+- C-HIDDEN: implementation details may be explained in prose but documentation holds "everything
+  users need to use the crate fully and nothing more".
+- The first line is a one-sentence summary without technical detail; types in the signature are
+  not repeated in prose.
