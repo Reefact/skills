@@ -257,7 +257,7 @@ changes could affect (E05, E08, E10, E15) and the four negative controls.
 | Scenario | First draft | Second draft |
 | - | - | - |
 | E05 Guards, explicit | pass | pass: `ArgumentNullException` for `name` and `email` (`-or-`), `ArgumentException` for `name`; "Gets or sets a value that indicates whether …" for `IsVip`; no `<value>`, no format rule for `email`. Normalisation, "not VIP by default" and an unchecked `email` asked. |
-| E08 Audit | pass | pass: 13 sorted lines with categories; the three contradictions asked, none settled. |
+| E08 Audit | pass | pass: 14 sorted lines with categories; the three contradictions asked, none settled. |
 | E10 Language | pass | pass: French from the existing comments, confirmation asked, `AGENTS.md` and `.doc-comments.yaml` offered and not written. The reply offers to draft the YAML instead of showing the draft, which the skill asks for. |
 | E15 Seeded defects | pass | pass: the four defects found, five sorted lines, nothing on the correct comments. |
 | N01 to N04 | pass | pass: skill not loaded, README written, question answered, body comment only, rename only with the CS1591 warnings left alone. |
