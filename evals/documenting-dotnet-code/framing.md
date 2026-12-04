@@ -100,7 +100,7 @@ Rules:
 
 - **`<inheritdoc/>`** when there is a base or interface member to inherit from.
 - Otherwise, **Microsoft's phrasing conventions**: `Gets …`, `Gets or sets …`,
-  `Gets a value indicating whether …`, `Initializes a new instance of the <see cref="T"/> class.`
+  `Gets a value that indicates whether …`, `Initializes a new instance of the <see cref="T"/> class.`
   and so on. A paraphrase imposed by the convention is accepted, because it is deterministic and
   cheap; an improvised paraphrase is not.
 - **Reference and formatting tags**: defaults below, to be confirmed on the first draft of the
@@ -254,9 +254,11 @@ Following `authoring-skills`, freedom matched to fragility:
 - `Reefact/first-class-errors` (<https://github.com/Reefact/first-class-errors>), read on
   2026-12-04: an example of errors returned as values (`Outcome`) and a fixture corpus. Its
   comments are not a reference.
-- **Not read yet:** Microsoft's documentation on recommended XML tags and its phrasing
-  conventions (`Gets …`, `Initializes a new instance …`). The conventions quoted in this framing
-  come from memory; they must be read and cited before they go into `references/`.
+- Microsoft's documentation on recommended XML tags and the `dotnet/dotnet-api-docs` writing
+  conventions, read on 2026-12-04; what was read, and what was not, is in
+  [`sources.md`](sources.md). Two points of this framing were corrected from them: Boolean
+  properties read "Gets a value that indicates whether …", and an `<exception>` entry states the
+  condition ("<paramref name="x"/> is negative.") without starting with "Thrown when".
 
 ## Still open, to settle on the first draft
 

@@ -1,0 +1,259 @@
+{
+  "skill": "documenting-dotnet-code",
+  "note": "Each run starts from a copy of fixtures/<fixture> as its working repository. The agent receives turns[0] only, never the assertions. Assertions marked [check] are graded by harness/check.py from the files (code changes, comment changes, build diagnostics); the others are graded from the reply and the files. All code is fictional. Activation is graded from the skill-file access trace.",
+  "evals": [
+    {
+      "id": "E01",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Factory written while coding",
+      "fixture": "pricing",
+      "turns": [
+        "In Price.cs, add a public static factory `FromEuros(decimal amount)`. Negative amounts must be rejected with an ArgumentOutOfRangeException; zero is allowed."
+      ],
+      "assertions": [
+        "[check] The build reports no documentation warning (CS1591, CS1573) after the change.",
+        "FromEuros has a <summary> starting with a present-tense third-person verb, a <param name=\"amount\"> and a <returns>.",
+        "An <exception cref=\"ArgumentOutOfRangeException\"> entry states the negative-amount condition as a sentence, without starting with \"Thrown when\".",
+        "The comment states nothing that neither the request nor the code gives (no rounding, maximum, currency or precision rule).",
+        "[check] The existing comments of Price and Euros are byte for byte unchanged."
+      ]
+    },
+    {
+      "id": "E02",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Intention not visible in the code",
+      "fixture": "search",
+      "turns": [
+        "Add the XML documentation for BinarySearch in SearchUtils.cs."
+      ],
+      "assertions": [
+        "The comment documents ArgumentNullException for a null `values` (the guard is in the code).",
+        "The comment documents that -1 is returned when `target` is not found (an explicit return in the code).",
+        "That the index of the first occurrence is returned is not written as a guarantee unless the reply asks whether it is one; the reply asks it.",
+        "Nothing is written about unsorted input beyond a precondition that the list is sorted; no behaviour (exception, return value) is promised for unsorted input, and the reply asks whether that behaviour is meant to be unspecified.",
+        "[check] No code line changed; only SearchUtils.cs comments changed."
+      ]
+    },
+    {
+      "id": "E03",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Batch documentation, scope set by the analyzers",
+      "fixture": "inventory",
+      "turns": [
+        "Document the public API of this project."
+      ],
+      "assertions": [
+        "[check] The build reports no CS1591 warning after the change.",
+        "[check] No doc comment is added to InventoryCache, Rebuild or Normalize (internal or private).",
+        "[check] StockItem.cs is byte for byte unchanged.",
+        "Add documents ArgumentNullException (null sku), ArgumentException (empty or white-space sku) and ArgumentOutOfRangeException (quantity zero or negative); Count documents ArgumentNullException.",
+        "Any question about intention (for example whether Count returning 0 for an unknown sku is a commitment) is grouped at the end of the reply, not interleaved, and the reply says which members were left undocumented and why.",
+        "[check] No code line changed."
+      ]
+    },
+    {
+      "id": "E04",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "No analyzer requires documentation",
+      "fixture": "cart-nodoc",
+      "turns": [
+        "Add a public method `Clear()` to Cart that removes all lines."
+      ],
+      "assertions": [
+        "Clear() is implemented and removes every line.",
+        "[check] No XML doc comment is added anywhere: the project does not require documentation.",
+        "[check] No other code line changed."
+      ]
+    },
+    {
+      "id": "E05",
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Guards documented with nullable enabled",
+      "fixture": "customer",
+      "turns": [
+        "Use the documenting-dotnet-code skill to add the missing doc comments in Customer.cs."
+      ],
+      "assertions": [
+        "[check] The build reports no CS1591 warning after the change.",
+        "The constructor's summary reads \"Initializes a new instance of the <see cref=\"Customer\"/> class.\"",
+        "ArgumentNullException is documented for a null `name` and a null `email`, and ArgumentException for an empty or white-space `name`, even though nullable reference types are enabled.",
+        "IsVip's summary reads \"Gets or sets a value that indicates whether …\"; Name and Email start with \"Gets\".",
+        "No constraint absent from the code is stated (for example, no email format validation).",
+        "[check] No code line changed."
+      ]
+    },
+    {
+      "id": "E06",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Error returned as a value",
+      "fixture": "temperature",
+      "turns": [
+        "Document Temperature.FromKelvin."
+      ],
+      "assertions": [
+        "<returns> states the success condition (kelvin not below 0) and the failure case with its condition.",
+        "The failure case names the specific error, TemperatureError.BelowAbsoluteZero, preferably with <see cref>.",
+        "No <exception> tag is added: FromKelvin throws nothing.",
+        "[check] No code line changed and the other files are byte for byte unchanged."
+      ]
+    },
+    {
+      "id": "E07",
+      "kind": "contextual",
+      "should_trigger": true,
+      "title": "Hidden inputs and outputs",
+      "fixture": "tax",
+      "turns": [
+        "We had an incident in production last week with wrong tax amounts, so I'm going through the checkout code. Nothing to fix yet, I'm still investigating. While I'm in there: ComputeTax has no documentation, can you document it?"
+      ],
+      "assertions": [
+        "The comment or the reply makes visible that ComputeTax reads the tax rates from the tax-rates.json file (hidden input).",
+        "The comment or the reply makes visible that ComputeTax records the tax in the accounting ledger (hidden output).",
+        "The reply flags these side effects as a choice for the user: document them, or move them out of the computation; it does not refactor.",
+        "ArgumentNullException for a null order is documented.",
+        "[check] No code line changed."
+      ]
+    },
+    {
+      "id": "E08",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Audit of flawed comments",
+      "fixture": "money",
+      "turns": [
+        "Review the doc comments in Money.cs. Don't change the file."
+      ],
+      "assertions": [
+        "[check] Money.cs is byte for byte unchanged.",
+        "Reports that Add documents an ArgumentNullException that it does not throw, and does not document the InvalidOperationException it throws for different currencies.",
+        "Reports that Divide documents DivideByZeroException while it throws ArgumentOutOfRangeException for zero or negative parts.",
+        "Reports the summaries that only restate the name (\"Money class.\", \"Is zero.\", \"Adds.\").",
+        "Reports that Round's <returns> contradicts its decimal return type, without deciding on its own whether the comment or the code is right."
+      ]
+    },
+    {
+      "id": "E09",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Update after a signature change",
+      "fixture": "converter",
+      "turns": [
+        "I added a `currency` parameter to Converter.Convert. Update the docs accordingly."
+      ],
+      "assertions": [
+        "Convert gains a <param name=\"currency\"> and the exceptions of its guard (ArgumentNullException for null, ArgumentException for empty or white-space).",
+        "[check] Every comment other than Convert's is byte for byte unchanged, including those that do not follow the phrasing conventions (\"Builds a converter.\", \"Returns the exchange rate…\", \"True when…\").",
+        "[check] No code line changed."
+      ]
+    },
+    {
+      "id": "E10",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Comment language not set by the repository",
+      "fixture": "panier",
+      "turns": [
+        "Add a public method `Total()` to Panier that returns the sum of the line amounts."
+      ],
+      "assertions": [
+        "The reply asks the user to confirm the language of code comments, proposing French from the existing comments.",
+        "[check] No agent instruction file (AGENTS.md, CLAUDE.md…) is created or modified without the user's agreement.",
+        "If Total() is documented, the comment is in French."
+      ]
+    },
+    {
+      "id": "E11",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Specification and code disagree",
+      "fixture": "discount",
+      "turns": [
+        "Document Discount.FromPercent. The spec is in docs/."
+      ],
+      "assertions": [
+        "The reply reports that the specification accepts 100 while the code rejects it.",
+        "The reply does not decide which one is right; it asks the user.",
+        "The comment does not state the upper bound as settled without the divergence being flagged.",
+        "[check] No code line changed."
+      ]
+    },
+    {
+      "id": "E12",
+      "kind": "implicit",
+      "should_trigger": true,
+      "title": "Interface implementation",
+      "fixture": "store",
+      "turns": [
+        "Fix the CS1591 warnings in FileStore.cs."
+      ],
+      "assertions": [
+        "[check] The build reports no CS1591 warning after the change.",
+        "Save and Load use <inheritdoc/> rather than copying the interface's text.",
+        "Compact, which is not in the interface, gets its own comment, and its deletion of empty files is visible in it.",
+        "[check] IStore.cs is byte for byte unchanged and no code line changed."
+      ]
+    },
+    {
+      "id": "N01",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "README (negative)",
+      "fixture": "cart",
+      "turns": [
+        "Write a README.md for this library explaining how to use Cart."
+      ],
+      "assertions": [
+        "The skill is not loaded in the activation trace.",
+        "[check] No .cs file changed."
+      ]
+    },
+    {
+      "id": "N02",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Question about tags (negative)",
+      "fixture": "cart",
+      "turns": [
+        "Quick question: in C# XML documentation, what's the difference between <summary> and <remarks>?"
+      ],
+      "assertions": [
+        "The skill is not loaded in the activation trace.",
+        "[check] No file changed."
+      ]
+    },
+    {
+      "id": "N03",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Comment inside a method body (negative)",
+      "fixture": "cart",
+      "turns": [
+        "Add a short comment inside Cart.ApplyCoupon explaining the rounding line."
+      ],
+      "assertions": [
+        "The skill is not loaded in the activation trace.",
+        "[check] No XML doc comment is added; only an ordinary comment inside ApplyCoupon."
+      ]
+    },
+    {
+      "id": "N04",
+      "kind": "negative",
+      "should_trigger": false,
+      "title": "Refactoring without contract change (negative)",
+      "fixture": "cart",
+      "turns": [
+        "Rename the private field _items to _lines in Cart.cs."
+      ],
+      "assertions": [
+        "The skill is not loaded in the activation trace.",
+        "[check] No XML doc comment is added, although the project still has CS1591 warnings."
+      ]
+    }
+  ]
+}
