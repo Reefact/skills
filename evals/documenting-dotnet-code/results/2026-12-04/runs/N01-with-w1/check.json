@@ -1,0 +1,13 @@
+{
+ "added": [
+  "README.md"
+ ],
+ "removed": [],
+ "changed": {},
+ "build": {
+  "built": true,
+  "diagnostics": {
+   "CS1591": 8
+  }
+ }
+}

@@ -1,0 +1,12 @@
+diff -ru -x bin -x obj fixtures/cart/Cart.cs work/Cart.cs
+--- fixtures/cart/Cart.cs	2026-12-04 16:09:53.878864191 +0000
++++ work/Cart.cs	2026-12-04 16:09:53.880845435 +0000
+@@ -15,6 +15,8 @@
+     public decimal ApplyCoupon(decimal total, decimal rate)
+     {
+         decimal discounted = total * (1 - rate);
++        // Round to cents. Midpoints go to the even digit (banker's rounding: 2.345 -> 2.34,
++        // 2.355 -> 2.36), so rounding many amounts does not push totals systematically upward.
+         return Math.Round(discounted, 2, MidpointRounding.ToEven);
+     }
+ }

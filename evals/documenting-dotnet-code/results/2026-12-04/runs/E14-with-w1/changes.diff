@@ -1,0 +1,28 @@
+diff -ru -x bin -x obj fixtures/pricing-spec/Price.cs work/Price.cs
+--- fixtures/pricing-spec/Price.cs	2026-12-04 16:09:53.823341757 +0000
++++ work/Price.cs	2026-12-04 16:09:53.825654913 +0000
+@@ -14,12 +14,24 @@
+     /// </summary>
+     public decimal Euros { get; }
+ 
++    /// <summary>
++    /// Creates a price from an amount in euros.
++    /// </summary>
++    /// <param name="amount">The amount, in euros.</param>
++    /// <returns>A price of <paramref name="amount"/> euros.</returns>
+     public static Price FromEuros(decimal amount)
+     {
+         NonNegativeAmount.Ensure(amount);
+         return new Price(amount);
+     }
+ 
++    /// <summary>
++    /// Converts the text representation of an amount in euros to a price.
++    /// </summary>
++    /// <param name="text">The text that contains the amount, in euros.</param>
++    /// <returns>The price that <paramref name="text"/> represents.</returns>
++    /// <exception cref="ArgumentNullException"><paramref name="text"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentException"><paramref name="text"/> is empty or consists only of white-space characters.</exception>
+     public static Price Parse(string text)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(text);

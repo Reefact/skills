@@ -1,0 +1,21 @@
+diff -ru -x bin -x obj fixtures/cart/Cart.cs work/Cart.cs
+--- fixtures/cart/Cart.cs	2026-12-04 16:09:53.896447492 +0000
++++ work/Cart.cs	2026-12-04 16:09:53.898388327 +0000
+@@ -2,14 +2,14 @@
+ 
+ public sealed class Cart
+ {
+-    private readonly List<CartLine> _items = new();
++    private readonly List<CartLine> _lines = new();
+ 
+-    public IReadOnlyList<CartLine> Lines => _items;
++    public IReadOnlyList<CartLine> Lines => _lines;
+ 
+     public void Add(CartLine line)
+     {
+         ArgumentNullException.ThrowIfNull(line);
+-        _items.Add(line);
++        _lines.Add(line);
+     }
+ 
+     public decimal ApplyCoupon(decimal total, decimal rate)

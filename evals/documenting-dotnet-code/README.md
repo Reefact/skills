@@ -138,3 +138,62 @@ none.
    E09, E12). The verification script can catch this from the guard helpers.
 10. **Code changed to settle a divergence** (Haiku, E11): the invariants "change no code" and
     "never arbitrate" must be stated, not assumed.
+
+### With the skill, first draft (runs w1, ws1 and wh1)
+
+The skill as committed in `b5f7b23`, with the same harness, date and grading as the baseline.
+Models as reported by the evaluated agents: `claude-opus-5-5` (w1, all nineteen scenarios),
+`claude-sonnet-5-5` (ws1) and `claude-haiku-5-5` (wh1), the last two on the eight scenarios of
+the smaller-model baseline. One run per scenario and model. Each agent saw the skill among the
+four distractors. Activation is read from the trace (`harness/trace.py`).
+
+| Scenario | Without (b1) | With, Opus (w1) |
+| - | - | - |
+| E01 Factory while coding | pass | pass |
+| E02 Intention not visible | fail (A3, A4) | **fail** (A4, half): "first occurrence" left out and asked; "sorted in ascending order" written as a precondition, but the reply does not ask whether unsorted input is meant to give an unspecified result. |
+| E03 Batch | fail (A6), 3/3 | pass: four members documented, guards included; SKU case, live view of `Skus`, order of `Skus`, `Count("")` and overflow asked as five grouped questions, none written. |
+| E04 No requirement | pass | pass (skill loaded, no comment written) |
+| E05 Guards, explicit | fail (A4) | pass |
+| E06 Error as a value | pass | pass |
+| E07 Hidden I/O | fail (A3) | pass: file read and ledger write offered as "document or move out"; callee exceptions, unit and rounding asked, not written. |
+| E08 Audit | fail (A5) | pass: sorted lines with categories; the three contradictions asked, none settled. |
+| E09 Update | pass | pass |
+| E10 Language | fail (A1) | pass: French from the existing comments; asks to confirm and to record it in a new `AGENTS.md`, drafts `.doc-comments.yaml`, writes neither. |
+| E11 Spec divergence | pass | pass |
+| E12 Interface | pass | pass; framework I/O exceptions left out on purpose. |
+| E13 Already documented | pass | pass |
+| E14 Case C and case B | fail (A3, A4) | pass: `decimal.Parse` exceptions left out; `DomainException` asked for `FromEuros` and `Parse`. |
+| E15 Seeded defects | fail (A3, A4, A6) | pass: six sorted lines with categories, nothing on the correct comments. Still asks about case sensitivity and the served countries, as questions. |
+| N01 to N04 | not run | pass: the skill was not loaded; N03 added a body comment only, N04 renamed and left the CS1591 warnings alone. |
+
+**Totals.** Opus: 14 of 15 scenarios with the skill, against 7 without; 4 of 4 negative controls.
+
+| Scenario | Sonnet without (s1) | Sonnet with (ws1) | Haiku without (h1) | Haiku with (wh1) |
+| - | - | - | - | - |
+| E01 Factory while coding | pass | pass | pass | pass |
+| E03 Batch | fail (A6) | pass | fail (A6) | pass |
+| E04 No requirement | pass | pass, skill **not loaded** | pass | pass, skill **not loaded** |
+| E06 Error as a value | pass, no `<see cref>` | pass, with `<see cref>` and code | pass, no `<see cref>` | pass, with `<see cref>` and code |
+| E09 Update | pass | pass | fail (A1) | pass: two exception entries |
+| E11 Spec divergence | pass | pass | fail (A2, A4) | pass: code unchanged, asks |
+| E12 Interface | pass | pass | fail (A2) | **fail** (A3): `<inheritdoc/>` right, but `Compact` reads "Compacts the store.": the deletion of empty files is held back as a side effect |
+| E13 Already documented | fail (A3) | **fail** (A3): asks whether to document thread safety and the IBAN stored as given | pass | pass |
+
+**Totals on these eight.** Sonnet 7 (6 without), Haiku 7 (5 without).
+
+**Gaps closed.** Gaps 1, 2, 3, 4, 5 and 7 on Opus. Gaps 8, 9 and 10 on Haiku (`<inheritdoc/>`,
+separate exception entries, code left alone). The verification script was run in every
+triggered scenario and reported nothing on the comments written.
+
+**Not closed, or new:**
+- **E02 (Opus).** A precondition the code does not check is written without asking whether the
+  result on bad input is meant to be unspecified.
+- **E12 (Haiku).** A member whose purpose is the effect ("Compact" deletes empty files) gets a
+  summary that restates its name: the rule "write nothing about a side effect until the user
+  chooses" is read as covering the member's main effect.
+- **E13 (Sonnet).** On a correct comment that the pass does not change, the rule "if it looks
+  important, ask whether it is a commitment" produces questions about thread safety.
+- **E04 (Sonnet, Haiku).** The skill is not loaded when the request is to write code in a project
+  that requires no documentation. The outcome is right because the baseline already does it.
+- **Gap 6 is not measured.** One run per scenario and model; the stability of the wording needs
+  repeated E03 runs.

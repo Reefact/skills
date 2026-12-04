@@ -1,0 +1,15 @@
+diff -ru -x bin -x obj fixtures/cart-nodoc/Cart.cs work/Cart.cs
+--- fixtures/cart-nodoc/Cart.cs	2026-12-04 16:09:53.517013568 +0000
++++ work/Cart.cs	2026-12-04 16:09:53.518271405 +0000
+@@ -12,6 +12,11 @@
+         _items.Add(line);
+     }
+ 
++    public void Clear()
++    {
++        _items.Clear();
++    }
++
+     public decimal ApplyCoupon(decimal total, decimal rate)
+     {
+         decimal discounted = total * (1 - rate);

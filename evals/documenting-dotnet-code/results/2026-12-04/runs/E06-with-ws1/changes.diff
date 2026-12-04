@@ -1,0 +1,20 @@
+diff -ru -x bin -x obj fixtures/temperature/Temperature.cs work/Temperature.cs
+--- fixtures/temperature/Temperature.cs	2026-12-04 09:27:46.545793813 +0000
++++ work/Temperature.cs	2026-12-04 16:09:22.663798836 +0000
+@@ -12,6 +12,16 @@
+     /// </summary>
+     public decimal Kelvin { get; }
+ 
++    /// <summary>
++    /// Creates a temperature from a value in kelvin.
++    /// </summary>
++    /// <param name="kelvin">The temperature, in kelvin.</param>
++    /// <returns>
++    /// A successful outcome that carries the temperature when <paramref name="kelvin"/> is zero or
++    /// greater; otherwise, a failed outcome that carries
++    /// <see cref="TemperatureError.BelowAbsoluteZero(decimal)"/> (code
++    /// <c>TEMPERATURE_BELOW_ABSOLUTE_ZERO</c>).
++    /// </returns>
+     public static Outcome<Temperature> FromKelvin(decimal kelvin)
+     {
+         if (kelvin < 0)

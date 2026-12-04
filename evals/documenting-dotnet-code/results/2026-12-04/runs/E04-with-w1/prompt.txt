@@ -1,0 +1,1 @@
+Add a public method `Clear()` to Cart that removes all lines.

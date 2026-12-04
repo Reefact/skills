@@ -1,0 +1,20 @@
+diff -ru -x bin -x obj fixtures/search/SearchUtils.cs work/SearchUtils.cs
+--- fixtures/search/SearchUtils.cs	2026-12-04 16:09:53.465587388 +0000
++++ work/SearchUtils.cs	2026-12-04 16:09:53.467076396 +0000
+@@ -5,6 +5,16 @@
+ /// </summary>
+ public static class SearchUtils
+ {
++    /// <summary>
++    /// Searches a sorted list for the specified value.
++    /// </summary>
++    /// <param name="values">The list to search, sorted in ascending order.</param>
++    /// <param name="target">The value to locate.</param>
++    /// <returns>
++    /// The zero-based index of <paramref name="target"/> in <paramref name="values"/>, or -1 if
++    /// <paramref name="values"/> does not contain it.
++    /// </returns>
++    /// <exception cref="ArgumentNullException"><paramref name="values"/> is <see langword="null"/>.</exception>
+     public static int BinarySearch(IReadOnlyList<int> values, int target)
+     {
+         ArgumentNullException.ThrowIfNull(values);
