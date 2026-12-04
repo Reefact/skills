@@ -6,7 +6,9 @@ description: Writes, updates and audits .NET XML documentation comments (`///` s
 # Documenting .NET code
 
 A doc comment is the member's contract: what a caller may rely on without reading the code. The
-same member, with the same sources, must get the same comment on every run.
+same member, with the same sources, must get the same contract on every run: the same tags, the
+same exceptions, the same questions. The free sentences (a summary, a parameter description) may
+be worded differently.
 
 ## Invariants
 
