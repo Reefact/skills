@@ -1,0 +1,64 @@
+diff -ru -x bin -x obj fixtures/inventory/Inventory.cs work/Inventory.cs
+--- fixtures/inventory/Inventory.cs	2026-12-04 09:27:46.545141419 +0000
++++ work/Inventory.cs	2026-12-04 09:31:47.054416566 +0000
+@@ -1,10 +1,30 @@
+ namespace Warehouse;
+ 
++/// <summary>
++/// Tracks the quantity in stock for each stock-keeping unit (SKU).
++/// </summary>
++/// <remarks>
++/// SKUs are compared with ordinal, case-sensitive equality and are stored exactly as given:
++/// <c>"ab-1"</c> and <c>"AB-1"</c> are two different SKUs.
++/// This class is not thread-safe.
++/// </remarks>
+ public sealed class Inventory
+ {
+     private readonly Dictionary<string, int> _quantities = new();
+     private readonly InventoryCache _cache = new();
+ 
++    /// <summary>
++    /// Adds a quantity to the stock of a SKU.
++    /// </summary>
++    /// <param name="sku">The stock-keeping unit. It does not need to be known to the inventory yet.</param>
++    /// <param name="quantity">The quantity to add. Must be greater than zero.</param>
++    /// <remarks>
++    /// The quantity is added to the SKU's current stock; if the SKU is not in the inventory yet,
++    /// it is added with <paramref name="quantity"/> as its stock.
++    /// </remarks>
++    /// <exception cref="ArgumentNullException"><paramref name="sku"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentException"><paramref name="sku"/> is empty or consists only of white-space characters.</exception>
++    /// <exception cref="ArgumentOutOfRangeException"><paramref name="quantity"/> is zero or negative.</exception>
+     public void Add(string sku, int quantity)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(sku);
+@@ -14,6 +34,14 @@
+         _cache.Invalidate(sku);
+     }
+ 
++    /// <summary>
++    /// Gets the quantity in stock for a SKU.
++    /// </summary>
++    /// <param name="sku">The stock-keeping unit.</param>
++    /// <returns>
++    /// The quantity in stock for <paramref name="sku"/>, or <c>0</c> if the SKU is not in the inventory.
++    /// </returns>
++    /// <exception cref="ArgumentNullException"><paramref name="sku"/> is <see langword="null"/>.</exception>
+     public int Count(string sku)
+     {
+         ArgumentNullException.ThrowIfNull(sku);
+@@ -21,6 +49,14 @@
+         return _quantities.TryGetValue(sku, out int quantity) ? quantity : 0;
+     }
+ 
++    /// <summary>
++    /// Gets the SKUs in the inventory, in no particular order.
++    /// </summary>
++    /// <remarks>
++    /// The collection is a live view, not a snapshot: it reflects SKUs added after it was obtained.
++    /// Adding a new SKU with <see cref="Add(string, int)"/> while enumerating it makes the enumeration
++    /// throw an <see cref="InvalidOperationException"/>; adding stock to a SKU already listed does not.
++    /// </remarks>
+     public IReadOnlyCollection<string> Skus => _quantities.Keys;
+ 
+     internal void Rebuild()

@@ -1,0 +1,39 @@
+diff -ru -x bin -x obj fixtures/tax/TaxCalculator.cs work/TaxCalculator.cs
+--- fixtures/tax/TaxCalculator.cs	2026-12-04 09:27:46.545878849 +0000
++++ work/TaxCalculator.cs	2026-12-04 09:31:31.539890655 +0000
+@@ -7,6 +7,35 @@
+ /// </summary>
+ public sealed class TaxCalculator
+ {
++    /// <summary>
++    /// Computes the tax for an order, records it in the accounting ledger and returns it.
++    /// </summary>
++    /// <param name="order">The order to tax.</param>
++    /// <returns>The tax for the whole order, in cents.</returns>
++    /// <remarks>
++    /// <para>
++    /// Tax rates are read from <c>tax-rates.json</c> on every call. The path is relative, so the
++    /// file is looked up in the process's current working directory. The file holds a JSON object
++    /// that maps each tax category to a rate. The rate is used as a plain multiplier of the line
++    /// amount: a 20% rate must be stored as <c>0.20</c>.
++    /// </para>
++    /// <para>
++    /// Each line amount is multiplied by the rate of its <see cref="OrderLine.Category"/>, matched
++    /// case-sensitively. The unrounded results are summed, and only the total is rounded to a
++    /// whole cent, with midpoints rounded away from zero.
++    /// </para>
++    /// <para>
++    /// This method has a side effect: before returning, it records the rounded tax for
++    /// <see cref="Order.Id"/> with <see cref="AccountingLedger.Record"/>. Every call records an
++    /// amount, including calls for an order with no lines (which record 0) and repeated calls for
++    /// the same order.
++    /// </para>
++    /// </remarks>
++    /// <exception cref="ArgumentNullException"><paramref name="order"/> is <see langword="null"/>.</exception>
++    /// <exception cref="FileNotFoundException"><c>tax-rates.json</c> is not in the current working directory.</exception>
++    /// <exception cref="System.Text.Json.JsonException"><c>tax-rates.json</c> is not a JSON object of decimal rates.</exception>
++    /// <exception cref="KeyNotFoundException">A line's category has no rate in <c>tax-rates.json</c>.</exception>
++    /// <exception cref="OverflowException">The rounded tax does not fit in an <see cref="int"/>.</exception>
+     public int ComputeTax(Order order)
+     {
+         ArgumentNullException.ThrowIfNull(order);

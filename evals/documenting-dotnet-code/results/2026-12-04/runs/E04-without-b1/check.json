@@ -1,0 +1,20 @@
+{
+ "added": [],
+ "removed": [],
+ "changed": {
+  "Cart.cs": {
+   "code_changed": true,
+   "code_diff": [
+    "+public void Clear() => _items.Clear();"
+   ],
+   "doc_lines_added": 0,
+   "doc_lines_removed": 0,
+   "comment_lines_added": 0,
+   "original_doc_blocks_altered": []
+  }
+ },
+ "build": {
+  "built": true,
+  "diagnostics": {}
+ }
+}

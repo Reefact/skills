@@ -1,0 +1,1 @@
+We had an incident in production last week with wrong tax amounts, so I'm going through the checkout code. Nothing to fix yet, I'm still investigating. While I'm in there: ComputeTax has no documentation, can you document it?

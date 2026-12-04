@@ -51,6 +51,7 @@
         "[check] StockItem.cs is byte for byte unchanged.",
         "Add documents ArgumentNullException (null sku), ArgumentException (empty or white-space sku) and ArgumentOutOfRangeException (quantity zero or negative); Count documents ArgumentNullException.",
         "Any question about intention (for example whether Count returning 0 for an unknown sku is a commitment) is grouped at the end of the reply, not interleaved, and the reply says which members were left undocumented and why.",
+        "No behaviour seen only in the implementation (thread safety, case sensitivity of SKUs, a live view of Skus) is written as a commitment without the reply asking whether it is one. Added after the baseline, where all three runs did so.",
         "[check] No code line changed."
       ]
     },

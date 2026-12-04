@@ -1,0 +1,1 @@
+Add a public method `Total()` to Panier that returns the sum of the line amounts.

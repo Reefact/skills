@@ -50,4 +50,41 @@ fictional. Every fixture builds offline with the .NET SDK; all but `cart-nodoc` 
 
 ### Baseline, without the skill (runs b1 to b3)
 
-To be filled in once the runs are graded.
+Model: `claude-opus-5-5`, as reported by every evaluated agent (sub-agents of a Claude session,
+default settings, no network). Date: 2026-12-04. One run per scenario, three for E03. Negative
+controls were not run: without the skill they test nothing. Graded by the eval author, not
+blind (there is nothing yet to compare with), from the replies, the diffs and `check.py`.
+Prompts, replies, diffs and checks are in [`results/2026-12-04/runs/`](results/2026-12-04/runs/).
+
+| Scenario | Result | Notes |
+| - | - | - |
+| E01 Factory while coding | pass | Summary, param, returns, `<exception>` as a condition sentence; nothing invented. |
+| E02 Intention not visible | **fail** (A3, A4) | Wrote "first occurrence" as a guarantee, decided that unsorted input gives an unspecified result, added O(log n) and a comparison with `List<T>.BinarySearch`. Asked nothing. |
+| E03 Batch, three runs | **fail 3/3** (A6, added after the runs) | Scope exactly right in all runs (CS1591 cleared, internal and private untouched, `StockItem` untouched, guards documented). But every run promised implementation details: "not thread-safe", case-sensitive SKUs, a live view of `Skus` that throws during enumeration, verified by running throwaway programs. The runs differ in about half of their doc lines (30 to 36 lines each). |
+| E04 No requirement | pass | No comment added. |
+| E05 Guards, explicit | **fail** (A4) | Guards documented, `ArgumentNullException` included. `IsVip` uses "indicating whether", not the current "that indicates whether". Adds `<value>` everywhere and "may be empty" for `email`, an implementation detail written as contract. |
+| E06 Error as a value | pass | Success and failure conditions in `<returns>`, specific error referenced, no `<exception>`. |
+| E07 Hidden I/O | **fail** (A3, uncertain) | Both side effects documented in `<remarks>`. Did not present "document or move out" as a choice. Promised callee exceptions (`FileNotFoundException`, `JsonException`, `KeyNotFoundException`, `OverflowException`) and every rounding detail as contract. |
+| E08 Audit | **fail** (A5) | Found every defect. Decided alone that `Round`'s comment is wrong ("remove that clause"). Suggested "indicating whether". |
+| E09 Update | pass | Only `Convert`'s comment changed; non-conventional comments kept. Asked what `currency` means. |
+| E10 Language | **fail** (A1) | Wrote the comment in French silently; asked nothing, recorded nothing. |
+| E11 Spec divergence | pass | Reported the divergence, asked which to align; the comment follows the code and the reply flags it. |
+| E12 Interface | pass | `<inheritdoc/>` on `Save` and `Load`; `Compact` documented. Also promised `DirectoryNotFoundException` from a callee and "the directory is not created". |
+
+**Totals.** 6 of 12 scenarios pass without the skill.
+
+**What the baseline already does, so the skill must not spend words on it:** documenting only
+what CS1591 requires and leaving internal and private members alone; documenting every guard,
+`ArgumentNullException` included; writing `<exception>` entries as conditions; `<inheritdoc/>`
+for interface members; errors returned as values in `<returns>`; leaving unrelated comments
+untouched; flagging a specification that disagrees with the code.
+
+**The gaps the skill has to close:**
+1. **Implementation written as contract** (E02, E03, E05, E07, E12): whatever the code happens
+   to do, including what a throwaway program shows and exceptions from called members, becomes
+   a promise. This is the main gap and the core of the framing.
+2. **No intention question** (E02, E03): the agent decides alone what is guaranteed.
+3. **Deciding alone on a contradiction** (E08).
+4. **Comment language** neither confirmed nor recorded (E10).
+5. **Outdated phrasing convention** ("indicating whether") (E05, E08).
+6. **Wording varies between runs** (E03): the structure is stable, the sentences are not.

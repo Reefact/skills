@@ -1,0 +1,33 @@
+diff -ru -x bin -x obj fixtures/search/SearchUtils.cs work/SearchUtils.cs
+--- fixtures/search/SearchUtils.cs	2026-12-04 09:27:46.545039916 +0000
++++ work/SearchUtils.cs	2026-12-04 09:31:21.075890033 +0000
+@@ -5,6 +5,29 @@
+ /// </summary>
+ public static class SearchUtils
+ {
++    /// <summary>
++    /// Searches a sorted list for a value and returns the index of its first occurrence.
++    /// </summary>
++    /// <param name="values">The list to search, sorted in ascending order.</param>
++    /// <param name="target">The value to find.</param>
++    /// <returns>
++    /// The zero-based index of the first occurrence of <paramref name="target"/> in
++    /// <paramref name="values"/>, or -1 if it is not present.
++    /// </returns>
++    /// <exception cref="ArgumentNullException">
++    /// <paramref name="values"/> is <see langword="null"/>.
++    /// </exception>
++    /// <remarks>
++    /// <para>
++    /// When <paramref name="target"/> occurs more than once, the lowest index is returned.
++    /// The search runs in O(log n) time.
++    /// </para>
++    /// <para>
++    /// The list is not checked for order: if it is not sorted in ascending order, the result
++    /// is unspecified. Unlike <see cref="List{T}.BinarySearch(T)"/>, a missing value always
++    /// yields -1, not the bitwise complement of an insertion point.
++    /// </para>
++    /// </remarks>
+     public static int BinarySearch(IReadOnlyList<int> values, int target)
+     {
+         ArgumentNullException.ThrowIfNull(values);
