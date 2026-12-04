@@ -1,0 +1,1 @@
+Add the XML documentation for BinarySearch in SearchUtils.cs.

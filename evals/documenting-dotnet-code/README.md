@@ -197,3 +197,52 @@ triggered scenario and reported nothing on the comments written.
   that requires no documentation. The outcome is right because the baseline already does it.
 - **Gap 6 is not measured.** One run per scenario and model; the stability of the wording needs
   repeated E03 runs.
+
+### With the skill, second draft (runs w2 to w4, ws2, wh2)
+
+Revision `8d41ac8`: three changes to the first draft, each aimed at one failure above.
+1. A precondition the code does not check goes in `<param>`, and the question "unspecified, or a
+   behaviour callers may rely on?" is always asked (E02).
+2. The `<summary>` states the effect the member exists for; "side effect" means an effect beyond
+   that (E12).
+3. Questions are asked only about comments written or changed in the pass, never about a correct
+   comment left in place (E13).
+
+Same harness and grading. Only the scenarios concerned were re-run, plus two regression checks
+on the side-effect and case C wording (E07, E14). Models as reported by the agents: Opus,
+Sonnet and Haiku. One run per scenario and model, three for E03.
+
+| Scenario | Model | First draft | Second draft |
+| - | - | - | - |
+| E02 Intention not visible | Opus | fail (A4, half) | **pass**: first occurrence and unsorted input both asked; "sorted in ascending order" in `<param>`; nothing promised on unsorted input. |
+| E12 Interface | Haiku | fail (A3) | **pass**: `Compact` reads "Deletes the empty files in the directory of the store."; `<inheritdoc/>` on `Save` and `Load`. The reply asks no question about keys or I/O. |
+| E13 Already documented | Sonnet | fail (A3) | **pass**: nothing changed, no question, no rewording. |
+| E13 Already documented | Haiku | pass | pass |
+| E03 Batch, three runs | Opus | pass | **pass 3/3**: same four members, same three guard entries on `Add` and one on `Count`; SKU matching and `Normalize`, `Count("")`, overflow and the live `Skus` asked in all three. |
+| E07 Hidden I/O | Opus | pass | pass, with one weakness (below) |
+| E14 Case C and case B | Opus | pass | pass |
+
+**Totals.** Opus 14 of 15 on the first draft, 15 of 15 on the scenarios re-run (E02 now passes; the
+other 13 scenarios were not re-run). Sonnet and Haiku, 8 of 8 on the eight-scenario set only if
+the first-draft results of the scenarios not re-run still hold.
+
+**Gap 6 (wording varies between runs), measured on E03.** The three runs have the same
+structure and the same 22 comment lines. They differ on 2 to 9 of those lines, always on the
+sentences that carry no commitment: the type's summary ("Represents the quantities in stock" and
+"Keeps the quantity in stock of each stock-keeping unit"), the verb of `Count` ("Returns" or
+"Gets"), the `<param>` text ("The stock-keeping unit." or "The stock-keeping unit to look up."). The
+guard entries, the `-1` and `0` returns and the phrasings are identical. Without the skill, the
+runs differed in about half of their lines, and in what they promised. The skill makes the
+contract stable; it does not make the free sentences stable.
+
+**New or still open:**
+- **E07 (Opus).** The second run wrote "in cents" in `<returns>`, where the first run asked
+  whether the rates file stores fractions or percentages. The unit comes from the name
+  `AmountInCents` and a multiplication by a rate read from a file, so it is not certain. One run
+  only: not enough to change the skill. To watch if it recurs.
+- **E04 (Sonnet, Haiku).** Unchanged: the skill is not loaded on a request to write code in a
+  project that needs no documentation. The result is right.
+- Scenarios not re-run on the second draft: E01, E04 to E06, E08 to E11, E15 and N01 to N04 for
+  Opus; the Sonnet and Haiku scenarios other than E12 and E13. The changes touch only the
+  contract grid, the side-effect step and the question rule, so the regression risk is in E07,
+  E08, E10 and E15, where questions and side effects matter.

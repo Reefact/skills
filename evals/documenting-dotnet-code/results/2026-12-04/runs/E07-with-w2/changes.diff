@@ -1,0 +1,16 @@
+diff -ru -x bin -x obj fixtures/tax/TaxCalculator.cs work/TaxCalculator.cs
+--- fixtures/tax/TaxCalculator.cs	2026-12-04 09:27:46.545878849 +0000
++++ work/TaxCalculator.cs	2026-12-04 16:38:34.935798634 +0000
+@@ -7,6 +7,12 @@
+ /// </summary>
+ public sealed class TaxCalculator
+ {
++    /// <summary>
++    /// Computes the sales tax due on an order.
++    /// </summary>
++    /// <param name="order">The order to compute the tax for.</param>
++    /// <returns>The tax due on <paramref name="order"/>, in cents.</returns>
++    /// <exception cref="ArgumentNullException"><paramref name="order"/> is <see langword="null"/>.</exception>
+     public int ComputeTax(Order order)
+     {
+         ArgumentNullException.ThrowIfNull(order);
