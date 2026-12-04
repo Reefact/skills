@@ -222,9 +222,10 @@ Sonnet and Haiku. One run per scenario and model, three for E03.
 | E07 Hidden I/O | Opus | pass | pass, with one weakness (below) |
 | E14 Case C and case B | Opus | pass | pass |
 
-**Totals.** Opus 14 of 15 on the first draft, 15 of 15 on the scenarios re-run (E02 now passes; the
-other 13 scenarios were not re-run). Sonnet and Haiku, 8 of 8 on the eight-scenario set only if
-the first-draft results of the scenarios not re-run still hold.
+**Totals.** Every scenario re-run passes (7 runs of 7 scenario-and-model pairs, E03 three times). Combined
+with the first-draft results of the scenarios not re-run, that gives Opus 15 of 15, Sonnet 8 of 8
+and Haiku 8 of 8 on their sets, but those are two drafts, not one measurement: the full set has
+not been re-run on the second draft.
 
 **Gap 6 (wording varies between runs), measured on E03.** The three runs have the same
 structure and the same 22 comment lines. They differ on 2 to 9 of those lines, always on the
