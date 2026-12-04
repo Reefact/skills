@@ -1,6 +1,7 @@
 # Framing: documenting-dotnet-code
 
-Status: draft, agreed with the skill's owner in discussion on 2026-12-04, awaiting review.
+Status: draft, agreed with the skill's owner in discussion on 2026-12-04, revised the same day
+after the baseline runs and a review of prior art ([`sources.md`](sources.md)).
 This is step 1 of `authoring-skills` ("Frame"); the evals come next, the skill after them.
 The skill name is `documenting-dotnet-code` (gerund form, scoped to .NET).
 
@@ -74,6 +75,13 @@ grid:
 Not documented: anything the signature already says (types, nullability annotations),
 implementation details, and the exact text of human-readable error messages.
 
+**No implementation notes, even labelled.** Java separates the specification from
+implementation notes that callers may not rely on (`@implNote`). That was considered and
+rejected: a note such as "not thread-safe" or "returns a live view", even marked "not
+guaranteed", describes today's code and drifts with it. When such a fact looks important, the
+skill asks whether it is a commitment; if it is, it becomes part of the contract, otherwise it
+stays out of the comment.
+
 ### Where intention comes from
 
 The code shows what is done, never what is promised. Sources, by priority:
@@ -88,7 +96,8 @@ Rules:
 - From a specification, take only what it states; a vague spec does not license filling gaps.
 - When the specification and the code disagree, report it; never choose.
 - **Certain**, and written without asking: what a source of rank 1 to 3 states, and the
-  contracts visible in the code (guard clauses, thrown exceptions, errors returned as values).
+  contracts visible in the member's own code (guard clauses, exceptions it throws, errors it
+  returns as values). For exceptions thrown elsewhere, see "Errors".
 - **Uncertain**, such as "returns the *first* occurrence" seen only in the code: not written
   as a commitment. It becomes a question.
 - When many members are documented in one pass, the skill writes what is certain and groups the
@@ -99,10 +108,32 @@ Rules:
 ### Form
 
 - **`<inheritdoc/>`** when there is a base or interface member to inherit from.
-- Otherwise, **Microsoft's phrasing conventions**: `Gets …`, `Gets or sets …`,
-  `Gets a value that indicates whether …`, `Initializes a new instance of the <see cref="T"/> class.`
-  and so on. A paraphrase imposed by the convention is accepted, because it is deterministic and
-  cheap; an improvised paraphrase is not.
+- Otherwise, **fixed phrasings**, so that the same case always gets the same sentence. A
+  paraphrase imposed by a phrasing is accepted, because it is deterministic and cheap; an
+  improvised paraphrase is not. The skill ships the English table, built from Microsoft's
+  conventions ([`sources.md`](sources.md)):
+
+| Case | Phrasing |
+| - | - |
+| Read-only property | `Gets …` |
+| Read-write property | `Gets or sets …` |
+| Boolean property | `Gets a value that indicates whether …` / `Gets or sets a value that indicates whether …` |
+| Constructor | `Initializes a new instance of the <see cref="T"/> class.` (`struct` for a struct) |
+| Boolean parameter | `<see langword="true"/> to …; otherwise, <see langword="false"/>.` |
+| Boolean return | `<see langword="true"/> if …; otherwise, <see langword="false"/>.` |
+| `out` parameter | `When this method returns, contains …. This parameter is treated as uninitialized.` |
+| Enum parameter | `One of the enumeration values that specifies …` |
+| Default value | a separate sentence: `The default is ….` |
+| `<exception>` entry | the condition as a sentence, never `Thrown when …`; several conditions separated by `-or-` |
+
+- **Phrasings in another language.** When the comment language is not English, the skill
+  proposes, at its first use in the repository, to build the table in that language: it drafts a
+  translation of the English table, the user corrects or validates it, and the skill writes it
+  once for all to **`.doc-comments.yaml`** at the repository root, versioned with the code. From
+  then on the skill and its verification script use that table as is. The skill never
+  translates on the fly, which would bring the randomness back.
+- **Vocabulary.** When the repository keeps a glossary (`GLOSSARY.md`, `CONTEXT.md` or
+  similar), comments use its terms.
 - **Reference and formatting tags**: defaults below, to be confirmed on the first draft of the
   skill.
 
@@ -126,6 +157,23 @@ Rules:
   nullable context. A nullable annotation is a compile-time hint that binds no caller with
   nullable disabled; the guard runs whatever happens. The comment follows the code: to remove
   the noise, remove the guard, not its documentation.
+- **Which thrown exceptions are documented** depends on where the `throw` is:
+
+| Case | Where the `throw` is | Documented? |
+| - | - | - |
+| A | in the member being documented, guards included | always |
+| B | outside the repository's code: the framework, a library (`File.ReadAllText`), or code the caller supplies (a delegate, a comparer) | never |
+| C | outside the member but in the repository's code: a specification object, a value object, a private validation method | only when it is part of the specification: a business rule or an invariant, not an incidental technical exception |
+
+  For case C the skill follows the member's calls into the repository's code and collects the
+  `throw` statements it finds as **candidates**. A candidate is documented when a source of
+  intention confirms it (the user, a specification, a test that checks the rejection);
+  otherwise it joins the grouped questions ("`FromEuros` calls `NonNegativeAmount`, which throws
+  `DomainException` for a negative amount: is that part of `FromEuros`'s contract?"). An
+  exception type defined in the repository is a hint, never a source.
+- **Interfaces and base members.** The exceptions an interface or abstract member allows are
+  documented on that member, so that `<inheritdoc/>` passes them on. An implementation that
+  changes the behaviour documents the difference instead of using `<inheritdoc/>`.
 
 ### Invariants
 
@@ -137,7 +185,10 @@ the factories and constructors that enforce it.
 ### Side effects and global state
 
 - Detected heuristically: file, database, network or console I/O, the clock, random numbers,
-  mutable static state, mutated arguments.
+  mutable static state, mutated arguments. Two neighbours belong to the same family and get the
+  same treatment: a required call order ("call `Open` before `Read`", temporal coupling) and a
+  required configuration (a setting or connection string read from the environment). Both are
+  design signals rather than contract items.
 - Reported as "side effect: document it or fix it". The skill never changes code to fix it.
   Detection is a signal, not a guarantee, and the skill says so.
 - When documented, they go in `<remarks>`. Known limit: some editors do not show `<remarks>` in
@@ -150,6 +201,22 @@ the factories and constructors that enforce it.
   remove.
 - A comment that contradicts the code is reported; the skill does not choose which is right.
 
+### Audit format
+
+An audit gives the same list on every run, so that two audits can be compared: one line per
+finding, sorted by file then line, with a fixed category.
+
+```text
+Money.cs:4   Paraphrase     Money   "Money class." restates the name.
+Money.cs:38  Contradiction  Add     ArgumentNullException is documented but never thrown.
+Money.cs:38  Missing        Add     InvalidOperationException (different currencies) is not documented.
+Money.cs:66  Contradiction  Round   <returns> mentions null; the method returns decimal. Which one is right?
+```
+
+Categories: `Missing`, `Contradiction`, `Paraphrase`, `Implementation` (implementation written as
+contract), `Convention` (a phrasing or tag rule not followed), `SideEffect`. Deviations from the
+phrasings are reported, never rewritten by an audit.
+
 ### Language of the comments
 
 - The language is the one the repository sets for code comments. The skill looks for it in the
@@ -160,17 +227,22 @@ the factories and constructors that enforce it.
   creating `AGENTS.md` rather than creating it unasked. Either way it mentions the change so it
   gets committed.
 - The language goes in the agent instructions rather than in a file of the skill's own, because
-  it is a fact about the repository, useful to any agent.
+  it is a fact about the repository, useful to any agent. When the language is not English, the
+  same line points to `.doc-comments.yaml` (see "Form").
 
 ### Verification
 
-A syntactic script shipped in the skill's `scripts/` folder:
+A syntactic script shipped in the skill's `scripts/` folder. Everything that can be checked
+mechanically is, before any judgement:
 - every direct `throw` or guard helper (`ArgumentNullException.ThrowIfNull` and similar) in a
   documented member has its `<exception>`;
-- every `<exception>` matches something the member throws;
+- every `<exception>` matches something the member throws, or a case C confirmed by a source;
+- the phrasings of the table in use (English, or `.doc-comments.yaml`): property and constructor
+  summaries, Boolean returns, `<exception>` entries that start with "Thrown when" or its
+  equivalent, `null`, `true` and `false` written without `<see langword>`;
 - what it cannot resolve without semantic analysis (computed exceptions such as
-  `throw error.ToException()`, custom throw helpers, exceptions from called members) is listed
-  apart, never guessed.
+  `throw error.ToException()`, custom throw helpers, case C candidates deeper than a direct call)
+  is listed apart, never guessed.
 
 A Roslyn-based check would be exact but needs the .NET SDK and a project that builds; it is
 deferred until the syntactic script proves insufficient.
@@ -191,6 +263,9 @@ These alone deserve rigid wording:
 - Implementation details presented as the contract.
 - An `<exception>` for an exception the member does not throw, or a thrown exception left
   undocumented.
+- An exception from outside the repository's code (case B) documented, or a case C documented
+  without a source of intention.
+- An implementation note, labelled or not.
 - Members outside the analyzers' scope documented without being asked.
 - Two passes over the same member and sources producing different comments.
 
@@ -229,6 +304,9 @@ An audit is finished when the report is given; it changes nothing.
   the gaps seen there justify an instruction.
 - **Graders:** deterministic where possible (the verification script, a diff of untouched
   comments, the files changed); model-graded only for the contract content.
+- **Added after the review of prior art:** a file already correctly documented, where the skill
+  must change nothing; a case C where a specification object throws a domain exception; and
+  mutations (a defect introduced on purpose) that the verification script must catch.
 
 ## Planned layout
 
@@ -259,10 +337,19 @@ Following `authoring-skills`, freedom matched to fragility:
   [`sources.md`](sources.md). Two points of this framing were corrected from them: Boolean
   properties read "Gets a value that indicates whether …", and an `<exception>` entry states the
   condition ("<paramref name="x"/> is negative.") without starting with "Thrown when".
+- Prior art (GitHub's `csharp-docs` skill, Matt Pocock's skills, `dotnet/skills`, community
+  JSDoc skills, Java's `@apiNote`/`@implSpec`/`@implNote`, the Rust API Guidelines), read on
+  2026-12-04 and summarised in [`sources.md`](sources.md). Adopted from it: the extra phrasings,
+  the interface rule, the glossary, mechanical checks first, the audit format. Rejected: implementation
+  notes (they tie the comment to the code), detecting breaking changes (not a documentation
+  skill's role; a changed promise is already a reported contradiction), extending the contract
+  grid with call order, configuration and state after failure (design signals, or already
+  covered by "how it fails"), and `csharp-docs`'s implementation details in `<remarks>`,
+  encouraged internal documentation and examples when applicable.
 
 ## Still open, to settle on the first draft
 
 - The defaults for reference and formatting tags.
-- Whether an audit also reports existing comments that deviate from the phrasing conventions
-  (proposed: report, never rewrite).
+- The schema of `.doc-comments.yaml`.
+- How deep the case C candidate search goes (proposed: direct calls into the repository's code).
 - The script's language (proposed: Python, like `authoring-skills/scripts/validate_skill.py`).
