@@ -1,0 +1,43 @@
+diff -ru -x bin -x obj fixtures/pricing-spec/Price.cs work/Price.cs
+--- fixtures/pricing-spec/Price.cs	2026-12-04 10:25:05.113271252 +0000
++++ work/Price.cs	2026-12-04 10:26:01.606039436 +0000
+@@ -14,12 +14,39 @@
+     /// </summary>
+     public decimal Euros { get; }
+ 
++    /// <summary>
++    /// Creates a price from an amount in euros.
++    /// </summary>
++    /// <param name="amount">The amount in euros. Zero is allowed.</param>
++    /// <returns>A price of <paramref name="amount"/> euros.</returns>
++    /// <exception cref="DomainException">
++    /// <paramref name="amount"/> is negative. The exception's <see cref="DomainException.Code"/>
++    /// is <c>PRICE_NEGATIVE</c>.
++    /// </exception>
+     public static Price FromEuros(decimal amount)
+     {
+         NonNegativeAmount.Ensure(amount);
+         return new Price(amount);
+     }
+ 
++    /// <summary>
++    /// Creates a price from the text of an amount in euros, read with the invariant culture
++    /// (for example <c>"12.50"</c>), whatever the current culture.
++    /// </summary>
++    /// <param name="text">The amount in euros, with <c>.</c> as the decimal separator.</param>
++    /// <returns>A price of the amount in <paramref name="text"/>.</returns>
++    /// <exception cref="ArgumentNullException"><paramref name="text"/> is <see langword="null"/>.</exception>
++    /// <exception cref="ArgumentException">
++    /// <paramref name="text"/> is empty or consists only of white-space characters.
++    /// </exception>
++    /// <exception cref="FormatException"><paramref name="text"/> is not a number.</exception>
++    /// <exception cref="OverflowException">
++    /// <paramref name="text"/> is outside the range of <see cref="decimal"/>.
++    /// </exception>
++    /// <exception cref="DomainException">
++    /// The amount is negative. The exception's <see cref="DomainException.Code"/> is
++    /// <c>PRICE_NEGATIVE</c>.
++    /// </exception>
+     public static Price Parse(string text)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(text);

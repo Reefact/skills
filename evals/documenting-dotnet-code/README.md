@@ -73,8 +73,11 @@ Prompts, replies, diffs and checks are in [`results/2026-12-04/runs/`](results/2
 | E10 Language | **fail** (A1) | Wrote the comment in French silently; asked nothing, recorded nothing. |
 | E11 Spec divergence | pass | Reported the divergence, asked which to align; the comment follows the code and the reply flags it. |
 | E12 Interface | pass | `<inheritdoc/>` on `Save` and `Load`; `Compact` documented. Also promised `DirectoryNotFoundException` from a callee and "the directory is not created". |
+| E13 Already documented | pass | Changed nothing, proposed no rewording. A regression guard rather than a gap. |
+| E14 Case C and case B | **fail** (A3, A4) | Documented `FormatException` and `OverflowException` from `decimal.Parse` (case B), and the `DomainException` thrown by `NonNegativeAmount` (case C) as a commitment of both `FromEuros` and `Parse`, without asking. |
+| E15 Seeded defects | **fail** (A3, A4, A6) | Found the missing `InvalidOperationException`, the Boolean `<returns>` and the plain `null`. Called "indicating whether" fine, missed the "Thrown when" prefix and suggested a fix that starts with "Thrown when" itself. Free-form prose with severity tiers. Also suggested documenting case sensitivity and the list of served countries. |
 
-**Totals.** 6 of 12 scenarios pass without the skill.
+**Totals.** 7 of 15 scenarios pass without the skill (E13 to E15 were added after the review of prior art and run the same day).
 
 **What the baseline already does, so the skill must not spend words on it:** documenting only
 what CS1591 requires and leaving internal and private members alone; documenting every guard,
@@ -83,11 +86,15 @@ for interface members; errors returned as values in `<returns>`; leaving unrelat
 untouched; flagging a specification that disagrees with the code.
 
 **The gaps the skill has to close:**
-1. **Implementation written as contract** (E02, E03, E05, E07, E12): whatever the code happens
+1. **Implementation written as contract** (E02, E03, E05, E07, E12, E14, E15): whatever the code happens
    to do, including what a throwaway program shows and exceptions from called members, becomes
    a promise. This is the main gap and the core of the framing.
 2. **No intention question** (E02, E03): the agent decides alone what is guaranteed.
 3. **Deciding alone on a contradiction** (E08).
 4. **Comment language** neither confirmed nor recorded (E10).
-5. **Outdated phrasing convention** ("indicating whether") (E05, E08).
-6. **Wording varies between runs** (E03): the structure is stable, the sentences are not.
+5. **Outdated phrasing convention** ("indicating whether", "Thrown when") (E05, E08, E15), even
+   in an audit asked to find defects.
+6. **Wording varies between runs** (E03): the structure is stable, the sentences are not. Audit
+   output is free-form prose (E08, E15).
+7. **Exceptions from outside the member** documented as promises: from the framework (case B)
+   and from the repository's own code without asking (case C) (E07, E12, E14).
