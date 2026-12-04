@@ -349,7 +349,7 @@ Following `authoring-skills`, freedom matched to fragility:
 
 ## Settled on the first draft
 
-Settled while writing the skill (2026-12-04), to be confirmed by the skill's owner:
+Settled while writing the skill (2026-12-04). Confirmed by the skill's owner on 2026-12-04, all seven:
 - **Tag defaults:** as proposed. Also, tags come in a fixed order (`summary`, `typeparam`,
   `param`, `returns` or `value`, `exception`, `remarks`); `<value>` only states a default a
   source confirms; a precondition enforced by a throw is stated in `<exception>` only, not
