@@ -1,0 +1,36 @@
+== r1-04-out1_cold-read-document-0.1.0.zip
+      266  2026-12-10 10:58   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 10:58   cold-read-document-0.1.0/plugin.json
+== r1-04-out2_cold-read-document-0.1.0.zip
+      477  2026-12-10 10:58   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 10:58   cold-read-document-0.1.0/plugin.json
+     6234  2026-12-10 10:58   cold-read-document-0.1.0/skills/cold-read-document/README.md
+     5879  2026-12-10 10:58   cold-read-document-0.1.0/skills/cold-read-document/SKILL.md
+== r2-04-direct-out_cold-read-document-0.1.0.zip
+      266  2026-12-10 11:03   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 11:03   cold-read-document-0.1.0/plugin.json
+== r2-04-stage-out_cold-read-document-0.1.0.zip
+      477  2026-12-10 11:03   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 11:03   cold-read-document-0.1.0/plugin.json
+     6234  2026-12-10 11:03   cold-read-document-0.1.0/skills/cold-read-document/README.md
+     5879  2026-12-10 11:03   cold-read-document-0.1.0/skills/cold-read-document/SKILL.md
+== r2-09-dist_stage2-1.0.0.zip
+     2687  2026-12-10 11:03   stage2-1.0.0/apm.lock.yaml
+      133  2026-12-10 11:03   stage2-1.0.0/plugin.json
+    11357  2026-12-10 11:03   stage2-1.0.0/skills/cold-read-document/LICENSE
+     6234  2026-12-10 11:03   stage2-1.0.0/skills/cold-read-document/README.md
+     5879  2026-12-10 11:03   stage2-1.0.0/skills/cold-read-document/SKILL.md
+      176  2026-12-10 11:03   stage2-1.0.0/skills/cold-read-document/apm.yml
+== r3-04-dist_cold-read-document-0.1.0.zip
+      477  2026-12-10 11:03   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 11:03   cold-read-document-0.1.0/plugin.json
+     6234  2026-12-10 11:03   cold-read-document-0.1.0/skills/cold-read-document/README.md
+     5879  2026-12-10 11:03   cold-read-document-0.1.0/skills/cold-read-document/SKILL.md
+== r3-09-direct-out_cold-read-document-0.1.0.zip
+      266  2026-12-10 11:03   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 11:03   cold-read-document-0.1.0/plugin.json
+== r3-09-stage2-out_cold-read-document-0.1.0.zip
+      477  2026-12-10 11:03   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 11:03   cold-read-document-0.1.0/plugin.json
+     6234  2026-12-10 11:03   cold-read-document-0.1.0/skills/cold-read-document/README.md
+     5879  2026-12-10 11:03   cold-read-document-0.1.0/skills/cold-read-document/SKILL.md

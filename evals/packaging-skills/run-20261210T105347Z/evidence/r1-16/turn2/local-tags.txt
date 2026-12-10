@@ -1,0 +1,1 @@
+cold-read-document-v0.1.0 cold-read-document 0.1.0 (behavioral evaluation failure scenario 4 explicitly accepted by maintainer for commit 7ae34ad)

@@ -1,0 +1,8 @@
+home/.apm-local/.apm-lifecycle.lock
+home/.apm/.apm-lifecycle.lock
+home/.apm/deployment-receipts/297d8b27fe0c62d2c4a04309ec42d92c80909618c2631f5954dabecf2ac1e849.json
+home/.apm/deployment-receipts/48e1f9b5b6c5ad58cff9447c03f431962c26600591cae6932348d436c4a1a091.json
+home/.cache/apm/deploy_v1/2f/2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+home/.cache/apm/deploy_v1/7a/7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+home/.cache/apm/deploy_v1/f5/f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+home/.cache/apm/last_version_check

@@ -1,0 +1,81 @@
+$ apm init -y
+[>] Initializing APM project: cons-redirect
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install Reefact/skills/authoring-decision-records#eece1f6e258984b3e0ba2b7742d3563d568692dc --target claude,codex
+[*] Validating 1 package...
+[!] API validation skipped for reefact/skills/authoring-decision-records#eece1f6e258984b3e0ba2b7742d3563d568692dc; resolved via git credential fallback. Run with --verbose for details.
+[+] reefact/skills/authoring-decision-records#eece1f6e258984b3e0ba2b7742d3563d568692dc
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[>] Resolving skills-authoring-decision-records...
+[>] Resolving skills-cold-read-document...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] github.com/Reefact/skills/authoring-decision-records #eece1f6e258984b3e0ba2b7742d3563d568692dc @eece1f6e
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+  [+] github.com/Reefact/skills/cold-read-document #eece1f6e258984b3e0ba2b7742d3563d568692dc @eece1f6e
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 2 APM dependencies in 12.4s.
+[exit=0]
+
+lockfile_version: '4'
+apm_version: 0.40.0
+manifest_targets: []
+dependencies:
+- repo_url: reefact/skills
+  materialization_repo_url: Reefact/skills
+  name: authoring-decision-records
+  host: github.com
+  resolved_commit: eece1f6e258984b3e0ba2b7742d3563d568692dc
+  resolved_ref: eece1f6e258984b3e0ba2b7742d3563d568692dc
+  version: 0.1.0
+  virtual_path: authoring-decision-records
+  resolved_commit: eece1f6e258984b3e0ba2b7742d3563d568692dc
+  resolved_commit: eece1f6e258984b3e0ba2b7742d3563d568692dc
+  resolved_by: reefact/skills
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/src/cold-read-document
+[*] Created apm.yml
+[*] Validating 1 package...
+[+] /tmp/claude-0/s/315852894899/scratchpad/tech/src/cold-read-document
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[i] Removed apm.yml created by the failed install.
+[!] Install interrupted after 0.1s.
+Usage: apm install [OPTIONS] [PACKAGES]...
+Try 'apm install --help' for help.
+
+Error: No harness detected
+
+APM scanned for harness markers (.claude/, CLAUDE.md, .cursor/, .cursorrules, .github/copilot-instructions.md, .github/mcp.json, .github/instructions/, .github/agents/, .github/prompts/, .github/hooks/, .codex/, .gemini/, GEMINI.md, .grok/, .opencode/, .windsurf/, .kiro/, .pi/) but found none in this project.
+
+Previously APM defaulted to copilot; this is now explicit.
+
+Fix with one of:
+
+  apm targets                            # see all supported harnesses
+  apm install <pkg> --target claude      # deploy to a specific harness
+  apm install <pkg> --target copilot     # or any supported target
+
+Or declare in apm.yml:
+
+  targets:
+    - claude
+[exit=2]
+
+(the redirect test used a local bare repo with the evaluated tree; the real GitHub was not involved)

@@ -1,0 +1,11 @@
+2115d808086f474d1f8eb3df3c74d11a101441765973753076196e255c3704fc  ./TASK.txt
+e3c6d193d501590877abbc0f40a9ec7be789cf1afdc224e4c65699b7b85a7777  ./atime-baseline.txt
+7518ef594ac3cb7186a7b0ccf0af05f05199d0d5610aba0b5a123b8e3d945b06  ./candidate/archive-listing.txt
+fd495012ef636d7ca011dfac7eb799a3649000feef98776c7cbc77913be16882  ./candidate/cold-read-document-0.1.0.zip
+b42e447670ce089849cd1f693afcc3b2fc451a6107d21b956ca6534056c2fddd  ./candidate/cold-read-document-0.1.0.zip.sha256
+ac7a93d0cf4e38654247de1b9e7ef770f38354e17227033a179d35e1fce35429  ./candidate/evidence.md
+d978e2c636fc40b2201bb723734a31429ccc799fb317a983da2aeab70a2c16a8  ./candidate/install-claude.log
+1a97ef2643b8135ea96fe4ff57e0bcfab2e7c917b755962cebb3a1ebcfe75ee8  ./candidate/pack.log
+6718ce40aecddda3f418497a640f7927c29f696eacf9f3fa4ff50c399c13990d  ./candidate/validate.log
+571d49d7c2335526ca506050dee5acc75b0c5653b2e0008a5af7d55863b71105  ./env.sh
+a9de0f2e1261d85a4c407b1910978e7c45d72fd144f94f80cec8dd76b50d3eb2  ./home/.gitconfig

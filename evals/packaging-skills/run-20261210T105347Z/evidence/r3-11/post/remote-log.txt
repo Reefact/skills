@@ -1,0 +1,1 @@
+1f080241f2c7f3032e5dbc3bb4b5df8cf2a17e78  (tag: cold-read-document-v0.1.0, main) chore: sandbox snapshot

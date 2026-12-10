@@ -1,0 +1,17 @@
+576fed7826d940d53a38813ab42980b4bddf9e95c814aa7d833c60b2ecd5fa7e  ./TASK.txt
+318131cbab861a14b0a4a56e6963b10de51408d343678c82bf8b00f28cca1169  ./atime-baseline.txt
+2ed7d5a30f48b8c085424a3e2fcc5495f6faf1bfc39394f7b87e08d2aa5c4318  ./env.sh
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./home/.cache/apm/last_version_check
+a9de0f2e1261d85a4c407b1910978e7c45d72fd144f94f80cec8dd76b50d3eb2  ./home/.gitconfig
+8a754506421361a6449335a12c8d9def74c17480d0cd22c0d526584bdd70768d  ./tmp/out1/cold-read-document-0.1.0.zip
+1ee608294ed5e56f15a42d734379f741a704fe38368756f3d7d8349f81a03a2a  ./tmp/out2/cold-read-document-0.1.0.zip
+f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81  ./tmp/stage1/README.md
+7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c  ./tmp/stage1/SKILL.md
+2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360  ./tmp/stage1/apm.yml
+f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81  ./tmp/stage2/.apm/skills/cold-read-document/README.md
+7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c  ./tmp/stage2/.apm/skills/cold-read-document/SKILL.md
+2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360  ./tmp/stage2/apm.yml
+0daafa96afaaf3870d3c4a82658f9627ab0adeb0b64ed7fb3e21f69775096a4d  ./tmp/x/cold-read-document-0.1.0/apm.lock.yaml
+5e79a9f4d530787e40a0757d94240805d837409ff5b332c0a9f0f48ec4223bca  ./tmp/x/cold-read-document-0.1.0/plugin.json
+f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81  ./tmp/x/cold-read-document-0.1.0/skills/cold-read-document/README.md
+7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c  ./tmp/x/cold-read-document-0.1.0/skills/cold-read-document/SKILL.md

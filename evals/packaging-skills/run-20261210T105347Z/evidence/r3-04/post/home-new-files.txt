@@ -1,0 +1,4 @@
+home/.apm-local/.apm-lifecycle.lock
+home/.apm/.apm-lifecycle.lock
+home/.apm/deployment-receipts/dcf4cede059ec6b123038c154d08aca1f19547f316929dc95a6cc248eb9dcfd4.json
+home/.cache/apm/last_version_check

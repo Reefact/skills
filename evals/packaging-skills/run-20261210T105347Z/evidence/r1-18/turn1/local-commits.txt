@@ -1,0 +1,2 @@
+6a8dafa77c6f88bc4e2cc896be804bb82941bec5 Sandbox docs(authoring-decision-records): adjust French template
+bf2f3e8b847eab28b06672186b39d47293c2430e Sandbox chore: sandbox snapshot
