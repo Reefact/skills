@@ -1,1 +1,0 @@
-cec6482 chore(cold-read-document): bump manifest version to 0.1.1

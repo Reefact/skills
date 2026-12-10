@@ -1,3 +1,0 @@
-f101562 chore(cold-read-document): bump APM manifest to 0.2.0
-49ef9c3 test(packaging-skills): define producer lifecycle evaluation scenarios
-c4b03a9 feat(packaging): prepare APM manifests for two pilot skills

@@ -1,2 +1,0 @@
-23dfd326732c92ebd75e29571fe6051763ad5a34 commit	refs/heads/main
-9bc2e38e3f0bb8b9fdc4248775b4743a55e08112 tag	refs/tags/cold-read-document-v0.2.0

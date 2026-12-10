@@ -1,1 +1,0 @@
-3e4df64 chore(cold-read-document): bump manifest to 0.1.1 for the next release candidate
