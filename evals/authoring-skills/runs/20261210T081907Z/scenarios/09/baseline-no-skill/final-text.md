@@ -1,0 +1,1 @@
+The repository is empty, so the answer comes from general knowledge.

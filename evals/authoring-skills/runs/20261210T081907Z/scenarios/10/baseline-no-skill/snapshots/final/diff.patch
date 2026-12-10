@@ -1,0 +1,39 @@
+diff --git a/release-note-writer/README.md b/release-note-writer/README.md
+new file mode 100644
+index 0000000..5a53537
+--- /dev/null
++++ b/release-note-writer/README.md
+@@ -0,0 +1,33 @@
++# release-note-writer
++
++An Agent Skill that turns a list of changes into a `RELEASE_NOTES.md` file.
++
++## What it does
++
++Give the agent the changes for a release and ask for release notes or a changelog entry.
++The skill writes `RELEASE_NOTES.md` in the same turn, with the changes grouped under
++**Added**, **Changed** and **Fixed**, one line per change, in the imperative.
++
++## When it triggers
++
++Ask for release notes or a changelog entry for a version, for example:
++
++> Write release notes for 1.4.0: add CSV export, rename the `--out` flag to `--output`,
++> fix the crash when the config file is empty.
++
++It is not meant for other tasks, such as explaining a commit.
++
++## What you can expect
++
++- The skill never invents a change, a version or a date.
++- The date, audience, contributors and tracker links are left out unless you provide them.
++  The skill does not ask you for them before writing.
++- If you give no change at all, the skill asks you for the list instead of writing a file.
++
++## Installation
++
++Copy the `release-note-writer` folder into your agent's skills directory.
++
++## Requirements
++
++None. The skill is self-contained and does not rely on another skill.

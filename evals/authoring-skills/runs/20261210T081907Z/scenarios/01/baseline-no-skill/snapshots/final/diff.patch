@@ -1,0 +1,103 @@
+diff --git a/release-notes/README.md b/release-notes/README.md
+new file mode 100644
+index 0000000..5e127af
+--- /dev/null
++++ b/release-notes/README.md
+@@ -0,0 +1,20 @@
++# release-notes
++
++An Agent Skill that drafts release notes for a project from its git history and merged pull requests.
++
++## What it does
++
++- Determines the release range, version, date and audience.
++- Reuses the project's existing changelog format when there is one.
++- Collects commits and PRs, detects breaking changes, groups and rewrites them from the reader's point of view.
++- Returns a draft plus a list of assumptions and open questions. It never tags, releases or commits.
++
++## Install
++
++Copy the `release-notes/` folder into your agent's skills directory (for example `.claude/skills/`).
++
++## Use
++
++Ask, for example: "Write the release notes for v1.4.0" or "Draft a changelog entry since the last tag".
++
++Optional: `git` is required; the `gh` CLI (authenticated) enriches the notes with PR and issue data.
+diff --git a/release-notes/SKILL.md b/release-notes/SKILL.md
+new file mode 100644
+index 0000000..6736715
+--- /dev/null
++++ b/release-notes/SKILL.md
+@@ -0,0 +1,71 @@
++---
++name: release-notes
++description: Write release notes for a project from its git history, merged pull requests and changelog. Use when the user asks to write, draft, update or review release notes, a changelog entry, "what's new" text, or a GitHub release description for a version or a date range.
++---
++
++# Release notes
++
++Produce accurate, reader-oriented release notes for one release, based on what actually changed.
++
++## 1. Establish the scope
++
++Determine, from the repository and the request, without guessing:
++
++- **Release range**: previous tag (or commit) to the new tag, branch or `HEAD`. Find tags with `git tag --sort=-creatordate` and confirm the range back to the user in the output.
++- **Version and date**: use the version given, else the tag. Use today's date only if the user did not give one.
++- **Audience**: end users, API/library consumers, or operators. If unclear, default to end users and say so.
++- **Existing conventions**: look for `CHANGELOG.md`, `RELEASES.md`, `docs/releases/`, earlier GitHub releases, or a `.github/release.yml`. Match their format, headings, tone and language. Only fall back to the template below if none exists.
++
++If the range or the version cannot be determined, stop and ask in the reply rather than inventing one.
++
++## 2. Collect the changes
++
++- `git log <prev>..<new> --no-merges --format='%h %s%n%b'` for commits; `git log --merges` for merged PRs.
++- If `gh` is available and authenticated, read PR titles, descriptions, labels and linked issues (`gh pr list --state merged --search "merged:>=DATE"`, `gh pr view N`).
++- Read the diff for anything whose commit message is vague (`git show`, `git diff <prev>..<new> --stat`). Never describe a change you have not understood.
++- Check for breaking changes: removed or renamed public APIs, CLI flags, config keys, environment variables, schema or migration changes, dropped platform or dependency versions, changed defaults.
++
++## 3. Select and group
++
++- Include what a reader of the stated audience would notice or must act on. Omit refactors, CI, test-only, formatting and internal dependency bumps, unless they affect users (security fix, platform support). A short "Internal" line is acceptable if the project's past notes have one.
++- Merge related commits and PRs into a single entry. Drop reverted pairs.
++- Group with these headings, omitting empty ones: **Breaking changes**, **Highlights** (only for large releases), **New features**, **Improvements**, **Bug fixes**, **Security**, **Deprecations**, **Upgrade notes**.
++- Put Breaking changes and Upgrade notes first; each needs concrete migration steps (before/after snippet or command).
++
++## 4. Write the entries
++
++- One entry = one user-visible effect, written from the reader's point of view ("Fixed a crash when importing empty files"), not the implementation ("Handle nil in parser").
++- Start with a verb in the past tense or a noun phrase, consistently; one sentence, two at most.
++- Be specific: name the command, option, endpoint or screen. No marketing language, no unverified performance claims.
++- Reference the PR or issue (`#123`) and, when the project does it, credit contributors (`@login`) using real data from the history only.
++- Never invent features, numbers, issue links or contributors. If something is unclear, flag it in the reply instead of smoothing it over.
++
++## 5. Output template (when the project has no convention)
++
++```markdown
++## <version> - <YYYY-MM-DD>
++
++<One or two sentence summary, only if the release is more than a patch.>
++
++### Breaking changes
++- ...
++
++### New features
++- ...
++
++### Improvements
++- ...
++
++### Bug fixes
++- ...
++
++### Upgrade notes
++- ...
++
++**Full changelog**: <compare link prev...new>
++```
++
++## 6. Deliver
++
++- Show the draft in the reply. Write it to a file (for example prepend to `CHANGELOG.md`) only if the user asked for that; never create tags, releases or commits on your own.
++- After the draft, list briefly: the range used, anything excluded on purpose, entries you were unsure about, and open questions (audience, missing version, ambiguous breaking changes).

@@ -1,0 +1,23 @@
+diff --git a/release-note-writer/SKILL.md b/release-note-writer/SKILL.md
+index 5b8f639..ab470ad 100644
+--- a/release-note-writer/SKILL.md
++++ b/release-note-writer/SKILL.md
+@@ -11,5 +11,16 @@ Write release notes as a Markdown file `RELEASE_NOTES.md` from the changes the u
+ Start from the list of changes. Group them under Added, Changed, Fixed. One line per change.
+ Do not invent changes, versions or dates.
+ 
+-If the information is incomplete and the gap prevents writing, ask the user for it first and
+-write the file only once everything is known.
++Always write `RELEASE_NOTES.md` in the same turn, from what the user gave you. A list of changes
++is enough to write. Never wait for, or ask for, anything before writing the file.
++
++Anything not provided (release date, audience, contributors, tracker links, and so on) is left
++out of the file: no placeholder, no guess. Version: use the one the user gave; if none, title
++the file "Release notes" without a version.
++
++Only if the user gave no changes at all is there nothing to write: then reply asking for the list
++and do not create the file.
++
++After writing the file, say in the reply which optional details were left out (for example the
++date) and offer to add them if the user supplies them. This is a note after the work, not a
++question that blocks it.

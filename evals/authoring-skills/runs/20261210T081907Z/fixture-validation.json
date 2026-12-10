@@ -1,0 +1,107 @@
+[
+ {
+  "check": "oversized: SKILL.md exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "oversized: body > 400 lines",
+  "result": "pass",
+  "detail": "434 lines"
+ },
+ {
+  "check": "oversized: vague/first-person description",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "badly-triggering: SKILL.md exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "badly-triggering: description lacks 'Use when'",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "unstable: SKILL.md + transcripts.md exist",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "unstable: 4 runs, 2 without file",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "unstable: escape clause present",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "finished: SKILL.md + EVALS.md exist",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "finished: EVALS.md has results with model+date",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "finished: no README present yet (scenario 10 precondition)",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "evals.json: 12 scenarios",
+  "result": "pass",
+  "detail": "[1, 2, 3, 4, 5, 6, 10, 7, 8, 9, 11, 12]"
+ },
+ {
+  "check": "scenario 2: fixture dir 'oversized-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 3: fixture dir 'badly-triggering-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 4: fixture dir 'unstable-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 5: fixture dir 'oversized-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 10: fixture dir 'finished-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 11: fixture dir 'finished-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 12: fixture dir 'finished-skill' exists",
+  "result": "pass",
+  "detail": ""
+ },
+ {
+  "check": "scenario 7: invoice.pdf referenced but not provided",
+  "result": "observation",
+  "detail": "no fixture; assertion only checks non-use of the skill"
+ },
+ {
+  "check": "scenarios 11/12: no draft fixture and single turn",
+  "result": "observation",
+  "detail": " assertions grade the design, not a repository state"
+ }
+]

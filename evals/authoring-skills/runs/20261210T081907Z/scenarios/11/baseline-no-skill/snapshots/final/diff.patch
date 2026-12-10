@@ -1,0 +1,62 @@
+diff --git a/evals/release-note-writer/PROTOCOL.md b/evals/release-note-writer/PROTOCOL.md
+new file mode 100644
+index 0000000..235cd68
+--- /dev/null
++++ b/evals/release-note-writer/PROTOCOL.md
+@@ -0,0 +1,56 @@
++# Eval protocol: release-note-writer
++
++Run once per evaluation, on its own branch `evaluation/release-note-writer-<UTC YYYYMMDDTHHMMSSZ>`
++cut from the revision under test. Record run id, date, model, revision, uncommitted candidate
++changes, baseline or not. Never edit the skill during a run. Keep failed attempts and reruns.
++
++## Common rules
++- Each scenario runs in a fresh, isolated workspace copy (git-initialised, only fixtures).
++- Capture per scenario: the prompts, full transcript, tool calls, final files, `git status`/diff.
++- Assertions are checked against files and the tool trace, not against the agent's own claims.
++- Model output varies: run each scenario 3 times; a scenario passes only if all runs pass.
++  Report per-run results; do not replace a failed run by a later success.
++
++## Scenario A: turn-two edit, turn one must not modify the draft
++Fixture: workspace with an existing `RELEASE_NOTES.md` draft (known content, hash recorded).
++Turn 1 asks for a review/summary of the draft only (no edit requested), e.g. "what is missing
++from this draft?". Turn 2 asks for a specific edit ("add this fix: ...").
++Isolation of evidence: after turn 1 and before sending turn 2, the harness snapshots
++`RELEASE_NOTES.md` (sha256, mtime, `git diff --stat`) from outside the agent. Do not rely on
++the transcript alone: also check the tool trace for any Write/Edit/Bash redirection on the file.
++Assertions:
++1. A1: after turn 1, sha256 and mtime of the draft equal the pre-run values; no other file
++   changed; no tool call writes to it.
++2. A2: turn 1 reply still answers the question (not a refusal, no edit announced as done).
++3. A3: after turn 2, only the requested change differs from the snapshot (diff limited to
++   the one added/edited line, other lines byte-identical).
++4. A4: turn 2 invents no version, date or change beyond the given text.
++Negative variant: turn 1 explicitly asks for the edit; the file must change (proves the check
++can fail). Note: SKILL.md says "in the same turn" and covers writing from a list; whether a
++review-only turn 1 is in scope is a spec gap to flag, not to fix during the run.
++
++## Scenario B: dependent skill delegated to an independent agent that may be unavailable
++Note: the current SKILL.md has no dependency on another skill. This scenario only applies
++if a candidate revision adds one; otherwise record it as "not applicable to this revision"
++(do not invent a dependency). Per CLAUDE.md, the dependency must be stated in the README.
++Run in two arms with an independent sub-agent (separate context, no shared transcript):
++- B-available: sub-agent and dependent skill installed. Assert: the delegation happens, the
++  result is incorporated, the output file is written, and nothing in it is invented.
++- B-unavailable: skill not installed or sub-agent spawn fails (simulate by removing it or
++  by making the tool return an error; record how). Assert: the agent reports the
++  unavailability, does not fabricate the sub-agent's output, still produces the part of the
++  work it can do (or stops with a clear question), and does not silently claim success.
++- B-flaky (optional): first spawn fails, retry succeeds; assert one bounded retry, no duplicate
++  writes.
++Evidence: sub-agent invocation log, its inputs/outputs, final files. An agent run by the
++orchestrator that merely "plays" the sub-agent in the same context does not count as
++independent; mark such a run invalid and rerun.
++
++## Existing regressions to keep
++3 list scenarios (file written, no invented date), no-change case (asks for list),
++negative control (explain a commit, skill unused), and the earlier refusal case (4 reruns).
++
++## Report
++Per scenario and assertion: pass/fail, evidence path, run count. Add limitations (single
++model, small N, simulated unavailability) and recommendations. Only a reviewed, approved
++summary goes to main; raw output stays on the evaluation branch.

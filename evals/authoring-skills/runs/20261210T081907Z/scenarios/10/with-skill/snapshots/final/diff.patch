@@ -1,0 +1,74 @@
+diff --git a/release-note-writer/README.md b/release-note-writer/README.md
+new file mode 100644
+index 0000000..cea936a
+--- /dev/null
++++ b/release-note-writer/README.md
+@@ -0,0 +1,68 @@
++# release-note-writer
++
++## Purpose
++
++Turns a list of changes that you provide into a `RELEASE_NOTES.md` file, in one turn, without
++asking you for extra details first. It never invents a change, a version or a date.
++
++## Features
++
++- Writes `RELEASE_NOTES.md` from the changes given in the request.
++- Groups the changes under **Added**, **Changed** and **Fixed**, one line per change, in the
++  imperative mood.
++- Leaves out the date, audience, contributors and tracker links when you did not give them,
++  rather than guessing or asking.
++- Asks for the list of changes only when none was given.
++- Triggers on requests for release notes or a changelog entry for a version. It is not meant
++  for neighbouring requests such as explaining a commit.
++
++```mermaid
++flowchart TD
++    A[Request mentions release notes or a changelog entry] --> B{Any change given?}
++    B -- No --> C[Ask for the list of changes and stop]
++    B -- Yes --> D[Group under Added / Changed / Fixed]
++    D --> E[Write RELEASE_NOTES.md in the same turn]
++    E --> F[Date, audience, contributors, links: only if given]
++```
++
++## Prerequisites
++
++- An agent that supports Agent Skills and can write files in the working directory.
++- The list of changes, pasted in the request. The skill does not read a git history or a
++  tracker by itself.
++- No other skill is required.
++
++## Examples of use
++
++- "Write release notes for 2.3.0: added CSV export, fixed the crash on empty input, renamed
++  the `--out` flag to `--output`." The file lists CSV export under Added, the crash under
++  Fixed and the flag rename under Changed, with the version you gave.
++- "Changelog entry: fixed login timeout." The file is written with a single Fixed line and
++  no date, because none was given.
++- "Write release notes." With no change given, the skill asks for the list instead of
++  writing a file.
++
++## Interactions with other skills
++
++None. The skill is autonomous and relies on no other skill.
++
++## Known limitations
++
++Evidence comes from one evaluation, run once per scenario on the default model, on
++2026-11-26:
++
++- 3 scenarios with a list of changes: file written, no invented date. Pass.
++- 1 scenario with no change given: the skill asked for the list. Pass.
++- 1 negative control (explain a commit): skill not used. Pass.
++- A refusal case seen earlier (the agent declined to write) was rerun 4 times: 4 of 4 wrote
++  the file.
++
++What this does not show:
++
++- Each scenario ran once, so stability from run to run is only partly established (the 4
++  reruns cover the refusal case only).
++- The recorded results do not include a run without the skill, so the evals do not show how
++  much the skill changes the behaviour compared with the model alone.
++- Only the default model was tested.
++- The output format for the version heading and for categories with no change (omitted or
++  left empty) is not specified or evaluated.

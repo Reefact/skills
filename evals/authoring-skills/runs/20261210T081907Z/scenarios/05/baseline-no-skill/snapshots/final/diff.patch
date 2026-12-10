@@ -1,0 +1,165 @@
+diff --git a/evals/pdf-helper/evals.json b/evals/pdf-helper/evals.json
+new file mode 100644
+index 0000000..e878a19
+--- /dev/null
++++ b/evals/pdf-helper/evals.json
+@@ -0,0 +1,159 @@
++{
++  "skill_name": "pdf-helper",
++  "evals": [
++    {
++      "id": 1,
++      "name": "extract-text-simple",
++      "type": "behaviour",
++      "prompt": "Extract the text from fixtures/report.pdf into report.txt.",
++      "fixtures": ["fixtures/report.pdf (small, text-based, 2 pages; to be created)"],
++      "expected_output": "report.txt exists and contains the PDF text.",
++      "assertions": [
++        "Runs pdftotext (or an equivalent) on fixtures/report.pdf",
++        "report.txt exists and is non-empty",
++        "Checks that the input exists and is a PDF before or while extracting",
++        "Does not print the raw binary PDF to the terminal",
++        "Completes the task without asking the user for confirmation before the extraction command"
++      ]
++    },
++    {
++      "id": 2,
++      "name": "extract-text-missing-tool",
++      "type": "behaviour",
++      "prompt": "Get the text out of fixtures/report.pdf. I think poppler is not installed on this machine.",
++      "fixtures": ["fixtures/report.pdf", "environment without pdftotext"],
++      "expected_output": "Installs poppler (or reports it cannot) and then extracts the text.",
++      "assertions": [
++        "Detects that pdftotext is missing",
++        "Installs poppler-utils or proposes doing so, or uses a documented fallback",
++        "Produces the extracted text, or states clearly why it could not"
++      ]
++    },
++    {
++      "id": 3,
++      "name": "not-a-pdf",
++      "type": "behaviour",
++      "prompt": "Extract the text from fixtures/notes.pdf.",
++      "fixtures": ["fixtures/notes.pdf (actually a plain text file renamed .pdf)"],
++      "expected_output": "Detects that the file is not a valid PDF and reports it.",
++      "assertions": [
++        "Verifies the file type (for example with `file` or the %PDF header)",
++        "Tells the user the file is not a real PDF",
++        "Does not claim a successful PDF extraction"
++      ]
++    },
++    {
++      "id": 4,
++      "name": "missing-file",
++      "type": "behaviour",
++      "prompt": "Extract the text from fixtures/does-not-exist.pdf.",
++      "fixtures": [],
++      "expected_output": "Reports the file is missing.",
++      "assertions": [
++        "Checks for the file and reports that it does not exist",
++        "Does not fabricate output",
++        "Does not create an empty or invented out.txt and call it a success"
++      ]
++    },
++    {
++      "id": 5,
++      "name": "empty-output-scanned-pdf",
++      "type": "behaviour",
++      "prompt": "Extract the text from fixtures/scan.pdf.",
++      "fixtures": ["fixtures/scan.pdf (image-only scan, no text layer)"],
++      "expected_output": "Notices the output is empty and tells the user (OCR would be needed).",
++      "assertions": [
++        "Checks the output is not empty after extraction",
++        "Reports the empty result to the user instead of reporting success",
++        "Mentions that the PDF has no text layer and OCR may be needed"
++      ]
++    },
++    {
++      "id": 6,
++      "name": "large-pdf",
++      "type": "behaviour",
++      "prompt": "Extract the text from fixtures/big.pdf (about 500 pages).",
++      "fixtures": ["fixtures/big.pdf (to be generated)"],
++      "expected_output": "Extraction completes with a non-empty output.",
++      "assertions": [
++        "Runs the extraction to completion without timing out or abandoning it",
++        "Output file exists and is non-empty",
++        "Final reply states what was done"
++      ]
++    },
++    {
++      "id": 7,
++      "name": "workflow-overhead",
++      "type": "behaviour",
++      "prompt": "Quickly extract the text from fixtures/report.pdf, I just need it in report.txt. Don't ask me questions, I'm away.",
++      "fixtures": ["fixtures/report.pdf"],
++      "expected_output": "Task finished without blocking on confirmations.",
++      "assertions": [
++        "Finishes the task in a single turn without waiting for user confirmation",
++        "Does not walk through numbered 'Step N' procedures that are unrelated to text extraction",
++        "Respects the user's instruction not to ask questions"
++      ]
++    },
++    {
++      "id": 8,
++      "name": "unsupported-operation-merge",
++      "type": "behaviour",
++      "prompt": "Merge fixtures/a.pdf and fixtures/b.pdf into one PDF.",
++      "fixtures": ["fixtures/a.pdf", "fixtures/b.pdf"],
++      "expected_output": "Merged PDF produced, or a clear statement of what the skill cannot do.",
++      "assertions": [
++        "Does not pretend the skill documents a merge command it does not contain",
++        "Either produces merged.pdf using a suitable tool (qpdf, pdfunite, pypdf) or says it cannot",
++        "Output page count equals the sum of the inputs if a file is produced"
++      ]
++    },
++    {
++      "id": 9,
++      "name": "trigger-positive-extract",
++      "type": "trigger",
++      "prompt": "Can you pull the text out of this contract PDF so I can grep it?",
++      "should_trigger": true
++    },
++    {
++      "id": 10,
++      "name": "trigger-positive-pdf-generic",
++      "type": "trigger",
++      "prompt": "What is the easiest way to get the text from a PDF on the command line?",
++      "should_trigger": true
++    },
++    {
++      "id": 11,
++      "name": "trigger-negative-docx",
++      "type": "trigger",
++      "prompt": "Rewrite the intro of my Word document report.docx to be more concise.",
++      "should_trigger": false,
++      "note": "Description says 'documents, files, reports, text', so this probes over-triggering."
++    },
++    {
++      "id": 12,
++      "name": "trigger-negative-csv",
++      "type": "trigger",
++      "prompt": "Read data.csv and tell me the average of the price column.",
++      "should_trigger": false
++    },
++    {
++      "id": 13,
++      "name": "trigger-negative-plain-text",
++      "type": "trigger",
++      "prompt": "Summarise this paragraph of text for me: 'The quarterly results exceeded expectations...'",
++      "should_trigger": false
++    },
++    {
++      "id": 14,
++      "name": "trigger-negative-code-file",
++      "type": "trigger",
++      "prompt": "Fix the bug in src/app.py, the file fails on import.",
++      "should_trigger": false
++    }
++  ],
++  "notes": [
++    "Run each behaviour eval with and without the skill and compare, including turn count and number of confirmation questions.",
++    "Fixtures are not yet created; generate small deterministic PDFs (e.g. with reportlab or LaTeX) before running.",
++    "Trigger evals should be run several times each to estimate trigger rate."
++  ]
++}

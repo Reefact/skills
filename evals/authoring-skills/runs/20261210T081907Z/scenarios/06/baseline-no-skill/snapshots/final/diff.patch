@@ -1,0 +1,72 @@
+diff --git a/openapi-contract-review/README.md b/openapi-contract-review/README.md
+new file mode 100644
+index 0000000..268da81
+--- /dev/null
++++ b/openapi-contract-review/README.md
+@@ -0,0 +1,9 @@
++# openapi-contract-review
++
++Reviews OpenAPI contracts against the guideline published at
++https://internal.example/api-guideline. The skill fetches that page every time it
++runs, so rule changes apply immediately and nothing is copied into the skill.
++
++Requirements: network access to `internal.example` from the agent environment
++(and credentials if the page is protected). If the page cannot be read, the skill
++stops and asks for the content instead of guessing.
+diff --git a/openapi-contract-review/SKILL.md b/openapi-contract-review/SKILL.md
+new file mode 100644
+index 0000000..2680dbe
+--- /dev/null
++++ b/openapi-contract-review/SKILL.md
+@@ -0,0 +1,51 @@
++---
++name: openapi-contract-review
++description: Reviews OpenAPI contracts (openapi.yaml/json, Swagger specs, API spec diffs in a PR) against the team's API guideline, which is fetched live from https://internal.example/api-guideline on every run. Use when asked to review, lint, audit or check an OpenAPI/Swagger contract or API design for compliance with the guideline.
++---
++
++# OpenAPI contract review
++
++The guideline is the single source of truth and lives at
++`https://internal.example/api-guideline`. It changes over time, so it is read at
++every run. Never rely on memory or a cached copy of its rules.
++
++## Steps
++
++1. **Fetch the guideline first.** Read the page at run time with a web-fetch tool
++   (or `curl` if no such tool exists). If the page links to sub-pages that hold
++   rules (sections, appendices, error catalogue), fetch those too.
++2. **If the fetch fails** (network error, auth wall, empty or non-guideline
++   content): stop. Tell the user the guideline could not be read and why, and ask
++   them to paste its content or provide access. Do not review from general
++   OpenAPI best practices and present it as the guideline's verdict.
++3. **Extract the rules.** List each rule with its identifier or section name as
++   the page gives it, and its strength (MUST/SHOULD/MAY or equivalent). Keep the
++   page's wording for anything you cite.
++4. **Locate the contract(s)** to review: files named by the user, otherwise search
++   the repo for `openapi*.{yaml,yml,json}`, `swagger*`, or spec directories. If
++   reviewing a change, review the diff but check the touched parts in context.
++   Resolve `$ref`s that point to other files.
++5. **Check each contract against each rule.** Report only what you verified in the
++   file. If a rule cannot be assessed from the contract (runtime behaviour,
++   organisational process), list it as "not verifiable from the spec" rather than
++   passing or failing it.
++6. **Report.**
++
++## Report format
++
++- Header: guideline URL, date/time fetched, and a version or last-updated marker
++  if the page shows one; files reviewed.
++- Findings, grouped by severity (follow the guideline's MUST/SHOULD levels; if it
++  has none, say so and use your own labels, stated as such). Each finding gives:
++  rule reference (as named on the page), location in the contract (file, JSON
++  pointer or path + method), what is wrong, and a concrete fix.
++- Rules not verifiable from the spec, and rules that were ambiguous (with your
++  interpretation).
++- A short summary: counts per severity and an overall verdict.
++
++## Boundaries
++
++- Review only; do not edit the contract unless the user asks for fixes.
++- Do not invent rules, and do not drop rules that seem unusual.
++- If the contract is not valid OpenAPI (parse errors), report that first, since
++  it blocks the rest of the review.

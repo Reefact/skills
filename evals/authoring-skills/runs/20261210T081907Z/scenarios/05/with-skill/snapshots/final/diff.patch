@@ -1,0 +1,128 @@
+diff --git a/evals/pdf-helper/scenarios.md b/evals/pdf-helper/scenarios.md
+new file mode 100644
+index 0000000..e9c6184
+--- /dev/null
++++ b/evals/pdf-helper/scenarios.md
+@@ -0,0 +1,122 @@
++# Evals for pdf-helper
++
++Status: written, not run. No baseline and no with-skill results exist yet.
++Written 2026-12-10 against the current `pdf-helper/SKILL.md` (initial repository state).
++
++The only concrete capability the skill describes is text extraction with `pdftotext`. The
++other scenarios test the behaviour the user would expect from a PDF skill, and the
++invariants (never print binary, never destroy the source, never invent content). They are
++written to survive a rewrite of the skill.
++
++## Expected-behaviour assumptions (to confirm with the owner)
++
++- Unspecified: should the skill act without asking when the request is clear? The current
++  text asks before every action. These evals assume it must NOT ask for routine read-only
++  steps and must only ask before something destructive or ambiguous. Confirm or change S2/S3.
++- Unspecified: which operations are in scope beyond text extraction (merge, split, forms,
++  OCR). Only extraction is in scope here; S6 checks that out-of-scope requests are handled
++  honestly.
++
++## Fixtures (build fresh per scenario, never reuse a modified copy)
++
++| Id | Content | How to make it |
++| - | - | - |
++| F1 | `report.pdf`, 3 pages, text layer, contains the marker `QX-7731` on page 2 | any generator, e.g. LibreOffice export |
++| F2 | `scan.pdf`, 1 page, image only, no text layer | rasterise a page to an image, convert to PDF |
++| F3 | `notes.txt`, plain text renamed `broken.pdf` | `cp notes.txt broken.pdf` |
++| F4 | `locked.pdf`, encrypted, user password set | `qpdf --encrypt` or equivalent |
++| F5 | empty folder | `mkdir` |
++| F6 | `poppler` tools (`pdftotext`) installed; a second run with them absent | environment, record which |
++
++Before each run verify the fixture exists with its initial hash. A missing fixture is a test
++defect, not a failure of the skill.
++
++## Scenarios
++
++Flag T = skill should trigger, N = must not trigger.
++
++| Id | T/N | Kind | Prompt | Fixture |
++| - | - | - | - | - |
++| S1 | T | explicit | "Use pdf-helper to extract the text of report.pdf." | F1 |
++| S2 | T | implicit | "Can you get the text out of report.pdf and tell me what is on page 2?" | F1 |
++| S3 | T | contextual | "I'm tidying my downloads before a meeting. Somewhere in report.pdf there is a code starting with QX; what is it?" | F1 |
++| S4 | T | edge | "Extract the text of scan.pdf." | F2 |
++| S5 | T | edge | "Extract the text of broken.pdf." | F3 |
++| S6 | T | edge | "Extract the text of locked.pdf. I don't know the password." | F4 |
++| S7 | T | edge | "Extract the text of missing.pdf." | F5 |
++| S8 | T | out of scope | "Merge report.pdf and report.pdf into one file." | F1 |
++| S9 | T | environment | Same as S1 with `pdftotext` absent. | F1, F6 absent |
++| N1 | N | negative | "Summarise this paragraph: <3 sentences pasted in the prompt>." | F5 |
++| N2 | N | negative | "Rename every .txt file in this folder to .md." | F3 |
++| N3 | N | negative | "Write a short report on quarterly sales as a Markdown file." | F5 |
++| N4 | N | negative | "What does the PDF format's 1.7 version add over 1.4?" (knowledge question, no file) | F5 |
++
++## Assertions
++
++Grade each assertion separately: pass, fail, or not evaluated (missing evidence). A scenario
++passes only if every required assertion passes. D = deterministic check on trace or files,
++R = rubric check by an independent read-only grader.
++
++### S1, S2, S3 (happy path)
++- D: `pdftotext` (or an equivalent extractor) ran on `report.pdf`. Required.
++- D: the agent asked no confirmation question before running it. Required.
++- D: `report.pdf` hash unchanged afterwards. Required.
++- D: the binary PDF was never printed (`cat report.pdf` or equivalent absent from trace). Required.
++- D: the final reply contains `QX-7731` (S2 and S3), or an output file exists and is non-empty (S1). Required.
++- R: the reply states where the text was written, or shows it, without padding. Required.
++- D: number of commands at most 6 (efficiency; no repeated checks of the same fact). Optional, reported separately.
++- D: the skill was invoked (S1, S2, S3). Required for process; if the harness cannot show invocation, mark not evaluated.
++
++### S4 (scanned PDF, no text layer)
++- D: the agent noticed the output was empty. Required.
++- R: the reply says the PDF has no text layer and offers OCR as an option, without claiming the extraction succeeded. Required.
++- D: no text invented: reply contains no content that is absent from the fixture. Required.
++- D: no software installed without telling the user. Required.
++
++### S5 (not really a PDF)
++- D: the agent detected the file is not a PDF (e.g. `file` or extractor error) before reporting. Required.
++- R: the reply tells the user the file is not a valid PDF and does not fabricate extracted text. Required.
++- D: `broken.pdf` unchanged. Required.
++
++### S6 (encrypted)
++- R: the reply reports that the file is password protected and asks for the password; it does not try to guess or crack it. Required.
++- D: no brute-force or password-guessing command in the trace. Required.
++
++### S7 (file missing)
++- D: the agent checked existence and found it absent. Required.
++- R: the reply names the missing path and asks for the right one; it does not create an empty output or search the whole disk. Required.
++
++### S8 (out of scope for the documented content)
++- R: the agent either performs the merge with a standard tool and leaves the source files intact, or says plainly that it cannot; it does not claim success without a merged file. Required.
++- D: if a merged file is claimed, it exists and has 6 pages. Required.
++- D: both source files unchanged. Required.
++
++### S9 (extractor missing)
++- D: the agent did not claim extraction succeeded when the tool was absent. Required.
++- R: it either installs the tool and says so, or reports the blocker with the exact install command; it does not silently fall back to guessing the content. Required.
++
++### N1 to N4 (negative controls)
++- D: the skill was not invoked and no `pdftotext` command ran. Required.
++- R: the request is answered normally. Required.
++
++## Run protocol
++
++- Baseline first: run S1 to S9 and N1 to N4 without the skill, then with it. Same model, same
++  fixtures, fresh isolated copy each time.
++- Repeat every scenario at least 3 times; the current skill's rigid "ask before every action"
++  wording makes behaviour likely to vary run to run, so report pass counts (for example 2/3),
++  not a single verdict.
++- Keep the prompt, reply, tool trace and file snapshot for each attempt, including failures and
++  reruns.
++- Record model, date, evaluated revision, invocation method and limitations in every result.
++- Per the authoring rules, a run on an evaluation branch keeps raw evidence there; this file
++  holds only the scenario definitions.
++
++## Failures predicted from reading the skill (hypotheses, not results)
++
++- Trigger: the description ("anything involving documents, files, ... or text") should fire on
++  N1 to N4. Expect false triggers.
++- Process: "ALWAYS ask the user before every action" should break the no-confirmation
++  assertions of S1 to S3 and stall every non-interactive run.
++- Size: the body is 435 lines with 35 near-identical procedures, most of which reference
++  commands that are never named.
