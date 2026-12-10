@@ -1,0 +1,1 @@
+fixture=custom-glossary files=8 config=yes

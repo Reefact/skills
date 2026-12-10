@@ -1,0 +1,1 @@
+fixture=cold-read-draft files=5 config=yes

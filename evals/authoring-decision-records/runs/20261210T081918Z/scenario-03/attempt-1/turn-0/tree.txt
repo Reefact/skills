@@ -1,0 +1,4 @@
+.decision-records.yaml
+docs/decisions/DEC0001-use-a-single-relational-database.md
+docs/decisions/DEC0002-use-kafka-for-order-events.md
+docs/decisions/README.md
