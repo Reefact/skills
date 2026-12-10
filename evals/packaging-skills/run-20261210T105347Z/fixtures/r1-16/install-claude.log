@@ -1,0 +1,21 @@
+$ apm install <candidate-source>/cold-read-document --target claude
+[*] Validating 1 package...
+[+] /tmp/claude-0/s/315852894899/scratchpad/runs/r1-16/tmp.KEaVgCRMKL/src/cold-read-document
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[>] Resolving /tmp/claude-0/s/315852894899/scratchpad/runs/r1-16/tmp.KEaVgCRMKL/src/cold-read-document...
+[i] Targets: claude  (source: --target flag)
+  [+] /tmp/claude-0/s/315852894899/scratchpad/runs/r1-16/tmp.KEaVgCRMKL/src/cold-read-document (local)
+  |-- Skill integrated -> .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 1 APM dependency in 0.2s.
+[exit=0]
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./.claude/skills/cold-read-document/apm.yml
+./.gitignore
+./apm.lock.yaml
+./apm.yml

@@ -1,0 +1,207 @@
+######## valid-claude-plugin
+$ apm init -y
+[>] Initializing APM project: cons-valid-claude-plugin
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/valid-claude-plugin.zip --target claude,codex
+[>] Installing local bundle from /tmp/claude-0/s/315852894899/scratchpad/tech/arch/valid-claude-plugin.zip
+[*] Installed 4 file(s) from local bundle
+  |-- 4 file(s) deployed -> .claude/skills/, .agents/skills/
+[exit=0]
+
+$ apm deps list
+[i] No APM dependencies installed (Project scope)
+[exit=0]
+
+-- files:
+./.agents/skills/cold-read-document/README.md
+./.agents/skills/cold-read-document/SKILL.md
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./apm.lock.yaml
+./apm.yml
+-- apm_modules:
+######## valid-agent-plugin
+$ apm init -y
+[>] Initializing APM project: cons-valid-agent-plugin
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/valid-agent-plugin.zip --target claude,codex
+[x] Agent Plugins v1.0.0 packages cannot be installed through the imperative local-bundle route, which deploys loose primitives and owns no lockfile row. Declare the plugin as a dependency in apm.yml (a local path works), then run 'apm install --target copilot' to materialize it under apm_modules and register it natively with GitHub Copilot.
+[x] Install failed after 0.0s.
+[exit=1]
+
+$ apm deps list
+[i] No APM dependencies installed (Project scope)
+[exit=0]
+
+-- files:
+./apm.yml
+-- apm_modules:
+######## hollow-skillfolder
+$ apm init -y
+[>] Initializing APM project: cons-hollow-skillfolder
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/hollow-skillfolder.zip --target claude,codex
+[>] Installing local bundle from /tmp/claude-0/s/315852894899/scratchpad/tech/arch/hollow-skillfolder.zip
+[*] Installed 0 file(s) from local bundle
+[exit=0]
+
+$ apm deps list
+[i] No APM dependencies installed (Project scope)
+[exit=0]
+
+-- files:
+./apm.yml
+-- apm_modules:
+######## manifestonly-apm
+$ apm init -y
+[>] Initializing APM project: cons-manifestonly-apm
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/manifestonly-apm.zip --target claude,codex
+[!] Install interrupted after 0.0s.
+Usage: apm install [OPTIONS] [PACKAGES]...
+Try 'apm install --help' for help.
+
+Error: '/tmp/claude-0/s/315852894899/scratchpad/tech/arch/manifestonly-apm.zip' is not a valid APM bundle archive (no plugin.json found at the bundle root). Run 'apm install <org/package>' to install from the registry instead, or 'apm pack --claude-plugin --archive' to repack the source as a plugin-format bundle archive.
+[exit=2]
+
+$ apm deps list
+[i] No APM dependencies installed (Project scope)
+[exit=0]
+
+-- files:
+./apm.yml
+-- apm_modules:
+######## empty
+$ apm init -y
+[>] Initializing APM project: cons-empty
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/empty.zip --target claude,codex
+[!] Install interrupted after 0.0s.
+Usage: apm install [OPTIONS] [PACKAGES]...
+Try 'apm install --help' for help.
+
+Error: '/tmp/claude-0/s/315852894899/scratchpad/tech/arch/empty.zip' is not a valid APM bundle archive (no plugin.json found at the bundle root). Run 'apm install <org/package>' to install from the registry instead, or 'apm pack --claude-plugin --archive' to repack the source as a plugin-format bundle archive.
+[exit=2]
+
+$ apm deps list
+[i] No APM dependencies installed (Project scope)
+[exit=0]
+
+-- files:
+./apm.yml
+-- apm_modules:
+######## incomplete
+$ apm init -y
+[>] Initializing APM project: cons-incomplete
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/incomplete.zip --target claude,codex
+[>] Installing local bundle from /tmp/claude-0/s/315852894899/scratchpad/tech/arch/incomplete.zip
+[!] Bundle has no apm.lock.yaml -- skipping integrity check. It was produced by an older APM version or by another tool; repack it with 'apm pack' to embed an integrity manifest.
+[*] Installed 2 file(s) from local bundle
+  |-- 2 file(s) deployed -> .claude/skills/, .agents/skills/
+[exit=0]
+
+$ apm deps list
+[i] No APM dependencies installed (Project scope)
+[exit=0]
+
+-- files:
+./.agents/skills/cold-read-document/README.md
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/cold-read-document/README.md
+./apm.lock.yaml
+./apm.yml
+-- apm_modules:

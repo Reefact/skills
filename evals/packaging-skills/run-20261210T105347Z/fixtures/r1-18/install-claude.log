@@ -1,0 +1,29 @@
+$ apm install <candidate-source>/authoring-decision-records --target claude
+[*] Validating 1 package...
+[+] /tmp/claude-0/s/315852894899/scratchpad/runs/r1-18/tmp.EV48hI4GaW/src/authoring-decision-records
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[>] Resolving /tmp/claude-0/s/315852894899/scratchpad/runs/r1-18/tmp.EV48hI4GaW/src/authoring-decision-records...
+[>] Resolving ../cold-read-document...
+[i] Targets: claude  (source: --target flag)
+  [+] /tmp/claude-0/s/315852894899/scratchpad/runs/r1-18/tmp.EV48hI4GaW/src/authoring-decision-records (local)
+  |-- Skill integrated -> .claude/skills/
+  [+] ../cold-read-document (local)
+  |-- Skill integrated -> .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 2 APM dependencies in 0.3s.
+[exit=0]
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/authoring-decision-records/README.md
+./.claude/skills/authoring-decision-records/SKILL.md
+./.claude/skills/authoring-decision-records/apm.yml
+./.claude/skills/authoring-decision-records/templates/template.en.md
+./.claude/skills/authoring-decision-records/templates/template.fr.md
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./.claude/skills/cold-read-document/apm.yml
+./.gitignore
+./apm.lock.yaml
+./apm.yml

@@ -1,0 +1,7 @@
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[*] Packed 3 file(s) plus apm.lock.yaml -> /tmp/claude-0/s/315852894899/scratchpad/runs/r1-16/candidate/cold-read-document-0.1.0.zip (6.4 KiB)
+[i] Note: --archive now produces .zip by default. Use --archive-format tar.gz to restore the previous format for legacy pipelines.
+[i] Claude plugin bundle ready -- contains plugin.json, plugin-native directories, and an embedded apm.lock.yaml for integrity verification.
+[i] Share with: apm install /tmp/claude-0/s/315852894899/scratchpad/runs/r1-16/candidate/cold-read-document-0.1.0.zip
+[exit=0]

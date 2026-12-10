@@ -1,0 +1,16 @@
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/runs/r1-04/tmp/out2/cold-read-document-0.1.0.zip --target claude,codex
+[>] Installing local bundle from /tmp/claude-0/s/315852894899/scratchpad/runs/r1-04/tmp/out2/cold-read-document-0.1.0.zip
+[*] Installed 4 file(s) from local bundle
+  |-- 4 file(s) deployed -> .claude/skills/, .agents/skills/
+[exit=0]
+
+./.agents/skills/cold-read-document/README.md
+./.agents/skills/cold-read-document/SKILL.md
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./apm.lock.yaml
+./apm.yml
+7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c  .claude/skills/cold-read-document/SKILL.md
+7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c  /tmp/claude-0/s/315852894899/scratchpad/runs/r1-04/repo/cold-read-document/SKILL.md

@@ -1,0 +1,41 @@
+$ apm pack --dry-run
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[i] [dry-run] Would pack 3 file(s) plus apm.lock.yaml -> build/cold-read-document-0.1.0
+  skills/cold-read-document/README.md
+  skills/cold-read-document/SKILL.md
+  plugin.json
+[exit=0]
+
+$ apm pack --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgA
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[*] Packed 3 file(s) plus apm.lock.yaml -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgA/cold-read-document-0.1.0.zip (6.4 KiB)
+[i] Note: --archive now produces .zip by default. Use --archive-format tar.gz to restore the previous format for legacy pipelines.
+[i] Claude plugin bundle ready -- contains plugin.json, plugin-native directories, and an embedded apm.lock.yaml for integrity verification.
+[i] Share with: apm install /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgA/cold-read-document-0.1.0.zip
+[exit=0]
+
+$ apm pack --format agent-plugin --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgA-ap
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[*] Packed 5 file(s) -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgA-ap/cold-read-document-0.1.0.zip (6.7 KiB)
+[i] Note: --archive now produces .zip by default. Use --archive-format tar.gz to restore the previous format for legacy pipelines.
+[i] Agent Plugin bundle ready -- contains canonical plugin.json, mcp.json, supported skills/, and an embedded apm.lock.yaml for integrity verification.
+[i] Share: consumers add the bundle path under dependencies.apm in apm.yml, then run 'apm install --target copilot' to deploy the bundle.
+[exit=0]
+
+$ apm install --target claude,codex
+[>] Installing dependencies from apm.yml...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] <project root> (local)
+  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Updated local content in 0.5s.
+[exit=0]
+
+$ apm pack --format apm --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgA-apm
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[!] No deployed files found -- empty bundle created
+[exit=0]
+

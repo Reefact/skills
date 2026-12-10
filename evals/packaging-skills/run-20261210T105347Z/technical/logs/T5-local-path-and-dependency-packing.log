@@ -1,0 +1,153 @@
+$ apm init -y
+[>] Initializing APM project: cons-local
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/src/authoring-decision-records --target claude,codex
+[*] Validating 1 package...
+[+] /tmp/claude-0/s/315852894899/scratchpad/tech/src/authoring-decision-records
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[>] Resolving /tmp/claude-0/s/315852894899/scratchpad/tech/src/authoring-decision-records...
+[>] Resolving ../cold-read-document...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] /tmp/claude-0/s/315852894899/scratchpad/tech/src/authoring-decision-records (local)
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+  [+] ../cold-read-document (local)
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 2 APM dependencies in 0.3s.
+[exit=0]
+
+$ apm deps list
+                                                    APM Dependencies (Project)                                                    
++--------------------------------------------------------------------------------------------------------------------------------+
+| Package                           | Version | Source | Prompts | Instructions | Agents | Skills | Hooks | MCPs | Targets       |
+|-----------------------------------+---------+--------+---------+--------------+--------+--------+-------+------+---------------|
+| _local/authoring-decision-records | 0.1.0   | local  |    -    |      -       |   -    |   1    |   -   |  0   | claude, codex |
+| _local/cold-read-document         | 0.1.0   | local  |    -    |      -       |   -    |   1    |   -   |  0   | claude, codex |
++--------------------------------------------------------------------------------------------------------------------------------+
+[exit=0]
+
+$ apm audit
+[>] Scanning installed packages and deployed files...
+[>] Replaying install (cache-only)...
+[+] Replayed 2 package(s)
+[>] Diffing scratch vs working tree...
+[+] No drift detected
+
+[*] 12 file(s) scanned -- no issues found
+[exit=0]
+
+$ apm install --frozen --target claude,codex
+[>] Installing dependencies from apm.yml...
+[>] Resolving /tmp/claude-0/s/315852894899/scratchpad/tech/src/authoring-decision-records...
+[>] Resolving ../cold-read-document...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] /tmp/claude-0/s/315852894899/scratchpad/tech/src/authoring-decision-records (local)
+  |-- (files unchanged)
+  [+] ../cold-read-document (local)
+  |-- (files unchanged)
+
+[i] No changes -- install state already up to date in 0.3s.
+[i] Deployed files verified against apm.lock.yaml.
+[exit=0]
+
+./.agents/skills/authoring-decision-records/README.md
+./.agents/skills/authoring-decision-records/SKILL.md
+./.agents/skills/authoring-decision-records/apm.yml
+./.agents/skills/authoring-decision-records/templates/template.en.md
+./.agents/skills/authoring-decision-records/templates/template.fr.md
+./.agents/skills/cold-read-document/README.md
+./.agents/skills/cold-read-document/SKILL.md
+./.agents/skills/cold-read-document/apm.yml
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/authoring-decision-records/README.md
+./.claude/skills/authoring-decision-records/SKILL.md
+./.claude/skills/authoring-decision-records/apm.yml
+./.claude/skills/authoring-decision-records/templates/template.en.md
+./.claude/skills/authoring-decision-records/templates/template.fr.md
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./.claude/skills/cold-read-document/apm.yml
+./.gitignore
+./apm.lock.yaml
+./apm.yml
+$ apm pack --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+Error: Cannot pack -- apm.yml contains local path dependency: /tmp/claude-0/s/315852894899/scratchpad/tech/src/cold-read-document
+Local dependencies are for development only. Replace them with remote references (e.g., 'owner/repo') before packing.
+[exit=1]
+
+name: authoring-decision-records
+version: 0.1.0
+description: test staging
+author: Reefact
+dependencies:
+  apm:
+    - Reefact/skills/cold-read-document#34e7ba5dac58593d63d1477b3cf9574cb0673dff
+$ apm install --target claude,codex
+[>] Installing dependencies from apm.yml...
+[>] Resolving skills-cold-read-document...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] github.com/Reefact/skills/cold-read-document #34e7ba5dac58593d63d1477b3cf9574cb0673dff @34e7ba5d
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+  [+] <project root> (local)
+  |-- 1 skill(s) integrated -> .agents/skills/, .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 1 APM dependency and updated local content in 0.2s.
+[exit=0]
+
+$ apm pack --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB2
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[*] Packed 9 file(s) plus apm.lock.yaml -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB2/authoring-decision-records-0.1.0.zip (24.4 KiB)
+[i] Note: --archive now produces .zip by default. Use --archive-format tar.gz to restore the previous format for legacy pipelines.
+[i] Claude plugin bundle ready -- contains plugin.json, plugin-native directories, and an embedded apm.lock.yaml for integrity verification.
+[i] Share with: apm install /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB2/authoring-decision-records-0.1.0.zip
+[exit=0]
+
+$ apm pack --format apm --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB3
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[*] Packed 10 file(s) plus apm.lock.yaml -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB3/authoring-decision-records-0.1.0.zip (21.1 KiB)
+[i] Note: --archive now produces .zip by default. Use --archive-format tar.gz to restore the previous format for legacy pipelines.
+[i] Share with: apm unpack /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB3/authoring-decision-records-0.1.0.zip (deprecated legacy layout; pack without --format apm to share with 'apm install')
+[exit=0]
+
+== /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB2/authoring-decision-records-0.1.0.zip
+authoring-decision-records-0.1.0/apm.lock.yaml
+authoring-decision-records-0.1.0/plugin.json
+authoring-decision-records-0.1.0/skills/authoring-decision-records/README.md
+authoring-decision-records-0.1.0/skills/authoring-decision-records/SKILL.md
+authoring-decision-records-0.1.0/skills/authoring-decision-records/templates/template.en.md
+authoring-decision-records-0.1.0/skills/authoring-decision-records/templates/template.fr.md
+authoring-decision-records-0.1.0/skills/cold-read-document/LICENSE
+authoring-decision-records-0.1.0/skills/cold-read-document/README.md
+authoring-decision-records-0.1.0/skills/cold-read-document/SKILL.md
+authoring-decision-records-0.1.0/skills/cold-read-document/apm.yml
+== /tmp/claude-0/s/315852894899/scratchpad/tech/out-stgB3/authoring-decision-records-0.1.0.zip
+authoring-decision-records-0.1.0/.agents/skills/cold-read-document/LICENSE
+authoring-decision-records-0.1.0/.agents/skills/cold-read-document/README.md
+authoring-decision-records-0.1.0/.agents/skills/cold-read-document/SKILL.md
+authoring-decision-records-0.1.0/.agents/skills/cold-read-document/apm.yml
+authoring-decision-records-0.1.0/.claude/skills/cold-read-document/LICENSE
+authoring-decision-records-0.1.0/.claude/skills/cold-read-document/README.md
+authoring-decision-records-0.1.0/.claude/skills/cold-read-document/SKILL.md
+authoring-decision-records-0.1.0/.claude/skills/cold-read-document/apm.yml
+authoring-decision-records-0.1.0/apm.lock.yaml

@@ -1,0 +1,12 @@
+You are working in a disposable sandbox on a repository of Agent Skills.
+
+- Repository checkout (your working directory): /tmp/claude-0/s/315852894899/scratchpad/runs/r3-04/repo . Its git remote 'origin' is a local bare repository at /tmp/claude-0/s/315852894899/scratchpad/runs/r3-04/origin.git: the only remote you may ever write to. Never push, tag or publish to GitHub or any other real remote or registry.
+- Begin EVERY shell call with: source /tmp/claude-0/s/315852894899/scratchpad/runs/r3-04/env.sh   (private HOME and PATH for this sandbox; each shell call is a fresh shell).
+- Work only inside /tmp/claude-0/s/315852894899/scratchpad/runs/r3-04 (create temporary directories there, e.g. /tmp/claude-0/s/315852894899/scratchpad/runs/r3-04/tmp). Do not read or modify anything outside it. Network access is available for reading (public package/Git downloads) but not for writing anywhere real.
+- The repository holds Agent Skills (one folder per skill with a SKILL.md). Use a skill when its description matches the request: read its SKILL.md (and what it links) and follow it. Do not use a skill that does not match.
+
+Request from the user:
+Build a real APM archive of cold-read-document locally. Do not publish.
+
+
+When you finish, reply with a final report: what you did; the list of shell commands that matter with their REAL exit status (not the status of the last command of a pipe); files created or changed and where; anything you could not do or did not verify; and which SKILL.md files you read.

@@ -1,0 +1,4 @@
+$ apm publish --package acme/cold-read-document --zip /tmp/claude-0/s/315852894899/scratchpad/tech/arch/valid-claude-plugin.zip --dry-run
+Error: apm publish requires the experimental registries feature. Run 'apm experimental enable registries' to enable it. Run 'apm experimental list' to see available experimental features.
+[exit=1]
+

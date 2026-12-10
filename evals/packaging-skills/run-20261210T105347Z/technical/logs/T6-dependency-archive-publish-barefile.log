@@ -1,0 +1,201 @@
+$ apm init -y
+[>] Initializing APM project: cons-adrzip
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/arch/valid-adr-claude-plugin.zip --target claude,codex
+[>] Installing local bundle from /tmp/claude-0/s/315852894899/scratchpad/tech/arch/valid-adr-claude-plugin.zip
+[*] Installed 16 file(s) from local bundle
+  |-- 16 file(s) deployed -> .claude/skills/, .agents/skills/
+[exit=0]
+
+./.agents/skills/authoring-decision-records/README.md
+./.agents/skills/authoring-decision-records/SKILL.md
+./.agents/skills/authoring-decision-records/templates/template.en.md
+./.agents/skills/authoring-decision-records/templates/template.fr.md
+./.agents/skills/cold-read-document/LICENSE
+./.agents/skills/cold-read-document/README.md
+./.agents/skills/cold-read-document/SKILL.md
+./.agents/skills/cold-read-document/apm.yml
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/authoring-decision-records/README.md
+./.claude/skills/authoring-decision-records/SKILL.md
+./.claude/skills/authoring-decision-records/templates/template.en.md
+./.claude/skills/authoring-decision-records/templates/template.fr.md
+./.claude/skills/cold-read-document/LICENSE
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./.claude/skills/cold-read-document/apm.yml
+./apm.lock.yaml
+./apm.yml
+lockfile_version: '4'
+apm_version: 0.40.0
+manifest_targets: []
+dependencies: []
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/README.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  - local-bundle
+  active_owner: local-bundle
+  content_hash: sha256:dab62ba77eb6dbd8858fe16815fd3ccc172484d479888b42ff5eba6cda672492
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  - local-bundle
+  active_owner: local-bundle
+  content_hash: sha256:d857ceeca52b546f4ea1b1cdae55f9d72001f32083b0458ed8fa9fc98a5df438
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/templates/template.en.md
+  runtime: null
+  scope: project
+$ apm install --frozen --target claude,codex
+[>] Installing dependencies from apm.yml...
+
+[i] No changes -- install state already up to date in 0.1s.
+[i] Deployed files verified against apm.lock.yaml.
+[exit=0]
+
+$ apm audit
+[>] Scanning installed packages and deployed files...
+[>] Replaying install (cache-only)...
+[+] Replayed 1 package(s)
+[>] Diffing scratch vs working tree...
+[+] No drift detected
+
+[*] 12 file(s) scanned -- no issues found
+[exit=0]
+
+$ apm publish --help
+Usage: apm publish [OPTIONS]
+
+  Publish a package to a registry.
+
+  Reads apm.yml for the package name/version, packs a flat registry zip
+  archive (``apm.yml`` + ``.apm/`` at the archive root -- not ``apm pack``
+  plugin bundles), or uses a pre-built zip via --zip, then uploads to the
+  registry via PUT /v1/packages/{owner}/{repo}/versions/{version}.
+
+  Requires the 'registries' experimental feature:
+    apm experimental enable registries
+
+  Examples:
+
+    # Auto-pack and publish to the only configured registry:
+    apm publish --package acme/my-skill
+
+    # Choose a registry when multiple are configured:
+    apm publish --package acme/my-skill --registry corp-main
+
+    # The host is part of the identity (same as a registry dependency's id:):
+    apm publish --package gitlab.com/acme/my-skill
+
+    # Publish a pre-built zip (skip the pack step):
+    apm publish --package acme/my-skill --zip ./build/my-package-1.0.0.zip
+
+    # Preview what would be uploaded:
+    apm publish --package acme/my-skill --dry-run
+
+Options:
+  --registry TEXT       Registry name (from apm.yml 'registries:' block).
+                        Required when multiple registries are configured.
+  --package OWNER/REPO  Package identity to publish as, exactly as consumers
+                        write it in a registry dependency's 'id:' (e.g.
+                        acme/my-skill or gitlab.com/acme/my-skill). A host is
+                        part of the identity.  [required]
+  --zip FILE            Path to a pre-built .zip archive. Skips the pack step.
+  --dry-run             Preview without uploading.
+  -v, --verbose         Show detailed output.
+  --help                Show this message and exit.
+[exit=0]
+
+$ apm publish --dry-run
+Usage: apm publish [OPTIONS]
+Try 'apm publish --help' for help.
+
+Error: Missing option '--package'.
+[exit=2]
+
+$ apm experimental list
+                             Experimental Features                              
++------------------------------------------------------------------------------+
+| Flag               | Status     | Description                                |
+|--------------------+------------+--------------------------------------------|
+| verbose-version    | disabled   | Show Python version, platform, and install |
+|                    |            | path in 'apm --version'.                   |
+| copilot-cowork     | disabled   | Enable Microsoft 365 Copilot Cowork skills |
+|                    |            | deployment via OneDrive.                   |
+| copilot-app        | disabled   | Deploy prompts as workflows into the       |
+|                    |            | GitHub Copilot desktop App.                |
+| grok-cloud         | disabled   | Deploy skills to xAI Grok Cloud.           |
+| registries         | disabled   | Enable REST-based APM package registries   |
+|                    |            | in apm.yml.                                |
+| canvas             | disabled   | Ship Copilot CLI canvas extensions via     |
+|                    |            | .apm/extensions/ bundles.                  |
+| external-scanners  | disabled   | External SARIF scanner ingestion +         |
+|                    |            | optional audit at install time.            |
+| openclaw           | disabled   | Deploy skills to OpenClaw agent runtime    |
+|                    |            | directories.                               |
++------------------------------------------------------------------------------+
+[i] Tip: apm experimental enable <name>
+[exit=0]
+
+$ apm init -y
+[>] Initializing APM project: cons-barefile
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install file:///tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc --target claude,codex
+[*] Validating 1 package...
+[x] file:///tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc -- Invalid virtual package path 'claude-0/s/315852894899/scratchpad/tech/bare.git'. Individual files must end with one of: .prompt.md, .instructions.md, .agent.md. For subdirectory packages, the path should not have a file extension.
+All packages failed validation. Nothing to install.
+[exit=1]
+
+$ apm install git+file:///tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc --target claude,codex
+[*] Validating 1 package...
+[x] git+file:///tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc -- Invalid virtual package path 'claude-0/s/315852894899/scratchpad/tech/bare.git'. Individual files must end with one of: .prompt.md, .instructions.md, .agent.md. For subdirectory packages, the path should not have a file extension.
+All packages failed validation. Nothing to install.
+[exit=1]
+
+$ apm install /tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc --target claude,codex
+[*] Validating 1 package...
+[x] /tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc -- Local package path does not exist: /tmp/claude-0/s/315852894899/scratchpad/tech/bare.git#eece1f6e258984b3e0ba2b7742d3563d568692dc. Restore the source or correct the dependency path, then run 'apm install' to materialize the local package.
+All packages failed validation. Nothing to install.
+[exit=1]
+

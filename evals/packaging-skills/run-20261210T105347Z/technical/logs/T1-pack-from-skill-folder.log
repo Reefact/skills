@@ -1,0 +1,36 @@
+$ apm pack --dry-run
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[i] [dry-run] Would pack 1 file(s) plus apm.lock.yaml -> build/cold-read-document-0.1.0
+  plugin.json
+[exit=0]
+
+$ apm pack -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-dir
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[*] Packed 1 file(s) plus apm.lock.yaml -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-dir/cold-read-document-0.1.0
+[i] Claude plugin bundle ready -- contains plugin.json, plugin-native directories, and an embedded apm.lock.yaml for integrity verification.
+[i] Share with: apm install /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-dir/cold-read-document-0.1.0
+[exit=0]
+
+$ apm pack --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-zip
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[i] No plugin.json found; synthesising from apm.yml.
+[*] Packed 1 file(s) plus apm.lock.yaml -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-zip/cold-read-document-0.1.0.zip (663 bytes)
+[i] Note: --archive now produces .zip by default. Use --archive-format tar.gz to restore the previous format for legacy pipelines.
+[i] Claude plugin bundle ready -- contains plugin.json, plugin-native directories, and an embedded apm.lock.yaml for integrity verification.
+[i] Share with: apm install /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-zip/cold-read-document-0.1.0.zip
+[exit=0]
+
+$ apm pack --format apm --archive -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-apm
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+Error: apm.lock.yaml not found -- run 'apm install' to resolve dependencies into apm.lock.yaml, then pack again.
+[exit=1]
+
+$ apm pack --format agent-plugin -o /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-ap
+[!] No 'license:' field in apm.yml; the SBOM will record NOASSERTION for this package. Add a 'license:' field to apm.yml (an SPDX expression such as MIT or Apache-2.0, or UNLICENSED) to declare it.
+[*] Packed 4 file(s) -> /tmp/claude-0/s/315852894899/scratchpad/tech/out-cold-ap/cold-read-document-0.1.0
+[i] Agent Plugin bundle ready -- contains canonical plugin.json, mcp.json, supported skills/, and an embedded apm.lock.yaml for integrity verification.
+[i] Share: consumers add the bundle path under dependencies.apm in apm.yml, then run 'apm install --target copilot' to deploy the bundle.
+[exit=0]
+

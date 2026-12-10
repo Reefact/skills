@@ -1,0 +1,594 @@
+$ apm init -y
+[>] Initializing APM project: cons-git1
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install Reefact/skills/cold-read-document#34e7ba5dac58593d63d1477b3cf9574cb0673dff --target claude,codex
+[*] Validating 1 package...
+[+] reefact/skills/cold-read-document#34e7ba5dac58593d63d1477b3cf9574cb0673dff
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[>] Resolving skills-cold-read-document...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] github.com/Reefact/skills/cold-read-document #34e7ba5dac58593d63d1477b3cf9574cb0673dff @34e7ba5d
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 1 APM dependency in 2.0s.
+[exit=0]
+
+$ apm deps list
+                                                    APM Dependencies (Project)                                                    
++--------------------------------------------------------------------------------------------------------------------------------+
+| Package                           | Version | Source | Prompts | Instructions | Agents | Skills | Hooks | MCPs | Targets       |
+|-----------------------------------+---------+--------+---------+--------------+--------+--------+-------+------+---------------|
+| Reefact/skills/cold-read-document | 0.1.0   | github |    -    |      -       |   -    |   1    |   -   |  0   | claude, codex |
++--------------------------------------------------------------------------------------------------------------------------------+
+[exit=0]
+
+lockfile_version: '4'
+apm_version: 0.40.0
+manifest_targets: []
+dependencies:
+- repo_url: reefact/skills
+  materialization_repo_url: Reefact/skills
+  name: cold-read-document
+  host: github.com
+  resolved_commit: 34e7ba5dac58593d63d1477b3cf9574cb0673dff
+  resolved_ref: 34e7ba5dac58593d63d1477b3cf9574cb0673dff
+  version: 0.1.0
+  virtual_path: cold-read-document
+  is_virtual: true
+  package_type: hybrid
+  deployed_files:
+  - .agents/skills/cold-read-document
+  - .agents/skills/cold-read-document/LICENSE
+  - .agents/skills/cold-read-document/README.md
+  - .agents/skills/cold-read-document/SKILL.md
+  - .agents/skills/cold-read-document/apm.yml
+  - .claude/skills/cold-read-document
+  - .claude/skills/cold-read-document/LICENSE
+  - .claude/skills/cold-read-document/README.md
+  - .claude/skills/cold-read-document/SKILL.md
+  - .claude/skills/cold-read-document/apm.yml
+  deployed_file_hashes:
+    .agents/skills/cold-read-document/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/cold-read-document/README.md: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+    .agents/skills/cold-read-document/SKILL.md: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+    .agents/skills/cold-read-document/apm.yml: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+    .claude/skills/cold-read-document/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .claude/skills/cold-read-document/README.md: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+    .claude/skills/cold-read-document/SKILL.md: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+    .claude/skills/cold-read-document/apm.yml: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+  content_hash: sha256:8ba13eddcc810bc608bcd57e242cb909827bc953c7c58d79e8ee38d895f4ee9d
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/README.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/README.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+./.agents/skills/cold-read-document/LICENSE
+./.agents/skills/cold-read-document/README.md
+./.agents/skills/cold-read-document/SKILL.md
+./.agents/skills/cold-read-document/apm.yml
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/cold-read-document/LICENSE
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./.claude/skills/cold-read-document/apm.yml
+./.gitignore
+./apm.lock.yaml
+./apm.yml
+./apm_modules/Reefact/skills/cold-read-document/.apm-pin
+./apm_modules/Reefact/skills/cold-read-document/LICENSE
+./apm_modules/Reefact/skills/cold-read-document/README.md
+./apm_modules/Reefact/skills/cold-read-document/SKILL.md
+./apm_modules/Reefact/skills/cold-read-document/apm.yml
+$ apm init -y
+[>] Initializing APM project: cons-git2
+[*] APM project initialized successfully!
+           Created Files           
++---------------------------------+
+| File    | Description           |
+|---------+-----------------------|
+| apm.yml | Project configuration |
++---------------------------------+
+
++--------------------------------  Next Steps ---------------------------------+
+| * Install a package:               apm install <owner>/<repo> -t <harness>   |
+| * Build a plugin? Scaffold one:    apm plugin init <name>                    |
+| * Publishing a marketplace?:       apm marketplace init                      |
++------------------------------------------------------------------------------+
+  Docs: https://microsoft.github.io/apm  |  Star: https://github.com/microsoft/apm
+[exit=0]
+
+$ apm install Reefact/skills/authoring-decision-records#34e7ba5dac58593d63d1477b3cf9574cb0673dff --target claude,codex
+[*] Validating 1 package...
+[+] reefact/skills/authoring-decision-records#34e7ba5dac58593d63d1477b3cf9574cb0673dff
+[*] Updated apm.yml with 1 new package(s)
+[>] Installing 1 new package...
+[>] Resolving skills-authoring-decision-records...
+[>] Resolving skills-cold-read-document...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] github.com/Reefact/skills/authoring-decision-records #34e7ba5dac58593d63d1477b3cf9574cb0673dff @34e7ba5d
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+  [+] github.com/Reefact/skills/cold-read-document #34e7ba5dac58593d63d1477b3cf9574cb0673dff @34e7ba5d
+  |-- Skill integrated -> .agents/skills/, .claude/skills/
+[i] Added apm_modules/ to .gitignore
+
+[*] Installed 2 APM dependencies in 1.3s.
+[exit=0]
+
+$ apm deps list
+                                                        APM Dependencies (Project)                                                        
++----------------------------------------------------------------------------------------------------------------------------------------+
+| Package                                   | Version | Source | Prompts | Instructions | Agents | Skills | Hooks | MCPs | Targets       |
+|-------------------------------------------+---------+--------+---------+--------------+--------+--------+-------+------+---------------|
+| Reefact/skills/cold-read-document         | 0.1.0   | github |    -    |      -       |   -    |   1    |   -   |  0   | claude, codex |
+| Reefact/skills/authoring-decision-records | 0.1.0   | github |    -    |      -       |   -    |   1    |   -   |  0   | claude, codex |
++----------------------------------------------------------------------------------------------------------------------------------------+
+[exit=0]
+
+lockfile_version: '4'
+apm_version: 0.40.0
+manifest_targets: []
+dependencies:
+- repo_url: reefact/skills
+  materialization_repo_url: Reefact/skills
+  name: authoring-decision-records
+  host: github.com
+  resolved_commit: 34e7ba5dac58593d63d1477b3cf9574cb0673dff
+  resolved_ref: 34e7ba5dac58593d63d1477b3cf9574cb0673dff
+  version: 0.1.0
+  virtual_path: authoring-decision-records
+  is_virtual: true
+  package_type: hybrid
+  deployed_files:
+  - .agents/skills/authoring-decision-records
+  - .agents/skills/authoring-decision-records/LICENSE
+  - .agents/skills/authoring-decision-records/README.md
+  - .agents/skills/authoring-decision-records/SKILL.md
+  - .agents/skills/authoring-decision-records/apm.yml
+  - .agents/skills/authoring-decision-records/templates/template.en.md
+  - .agents/skills/authoring-decision-records/templates/template.fr.md
+  - .claude/skills/authoring-decision-records
+  - .claude/skills/authoring-decision-records/LICENSE
+  - .claude/skills/authoring-decision-records/README.md
+  - .claude/skills/authoring-decision-records/SKILL.md
+  - .claude/skills/authoring-decision-records/apm.yml
+  - .claude/skills/authoring-decision-records/templates/template.en.md
+  - .claude/skills/authoring-decision-records/templates/template.fr.md
+  deployed_file_hashes:
+    .agents/skills/authoring-decision-records/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/authoring-decision-records/README.md: sha256:dab62ba77eb6dbd8858fe16815fd3ccc172484d479888b42ff5eba6cda672492
+    .agents/skills/authoring-decision-records/SKILL.md: sha256:d857ceeca52b546f4ea1b1cdae55f9d72001f32083b0458ed8fa9fc98a5df438
+    .agents/skills/authoring-decision-records/apm.yml: sha256:8dafeb94f5a21114d96fa448b8ca0473678124b910ea990cca85f8ed32a194dc
+    .agents/skills/authoring-decision-records/templates/template.en.md: sha256:aab7f721d5ff2a649dd022193727c576c0de47e292607dda5308e9910cd9e4b2
+    .agents/skills/authoring-decision-records/templates/template.fr.md: sha256:f054e94962513d1dc567242813b80a2ab0c3863c95ccd176c4f8e089ef2caf21
+    .claude/skills/authoring-decision-records/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .claude/skills/authoring-decision-records/README.md: sha256:dab62ba77eb6dbd8858fe16815fd3ccc172484d479888b42ff5eba6cda672492
+    .claude/skills/authoring-decision-records/SKILL.md: sha256:d857ceeca52b546f4ea1b1cdae55f9d72001f32083b0458ed8fa9fc98a5df438
+    .claude/skills/authoring-decision-records/apm.yml: sha256:8dafeb94f5a21114d96fa448b8ca0473678124b910ea990cca85f8ed32a194dc
+    .claude/skills/authoring-decision-records/templates/template.en.md: sha256:aab7f721d5ff2a649dd022193727c576c0de47e292607dda5308e9910cd9e4b2
+    .claude/skills/authoring-decision-records/templates/template.fr.md: sha256:f054e94962513d1dc567242813b80a2ab0c3863c95ccd176c4f8e089ef2caf21
+  content_hash: sha256:65d011b982b369830e12723c14b18b8805f1ff407a668f4110b364c839dd295a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- repo_url: reefact/skills
+  materialization_repo_url: Reefact/skills
+  name: cold-read-document
+  host: github.com
+  resolved_commit: 34e7ba5dac58593d63d1477b3cf9574cb0673dff
+  resolved_ref: 34e7ba5dac58593d63d1477b3cf9574cb0673dff
+  version: 0.1.0
+  virtual_path: cold-read-document
+  is_virtual: true
+  depth: 2
+  resolved_by: reefact/skills
+  package_type: hybrid
+  deployed_files:
+  - .agents/skills/cold-read-document
+  - .agents/skills/cold-read-document/LICENSE
+  - .agents/skills/cold-read-document/README.md
+  - .agents/skills/cold-read-document/SKILL.md
+  - .agents/skills/cold-read-document/apm.yml
+  - .claude/skills/cold-read-document
+  - .claude/skills/cold-read-document/LICENSE
+  - .claude/skills/cold-read-document/README.md
+  - .claude/skills/cold-read-document/SKILL.md
+  - .claude/skills/cold-read-document/apm.yml
+  deployed_file_hashes:
+    .agents/skills/cold-read-document/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/cold-read-document/README.md: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+    .agents/skills/cold-read-document/SKILL.md: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+    .agents/skills/cold-read-document/apm.yml: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+    .claude/skills/cold-read-document/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .claude/skills/cold-read-document/README.md: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+    .claude/skills/cold-read-document/SKILL.md: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+    .claude/skills/cold-read-document/apm.yml: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+  content_hash: sha256:8ba13eddcc810bc608bcd57e242cb909827bc953c7c58d79e8ee38d895f4ee9d
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/README.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:dab62ba77eb6dbd8858fe16815fd3ccc172484d479888b42ff5eba6cda672492
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:d857ceeca52b546f4ea1b1cdae55f9d72001f32083b0458ed8fa9fc98a5df438
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:8dafeb94f5a21114d96fa448b8ca0473678124b910ea990cca85f8ed32a194dc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/templates/template.en.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:aab7f721d5ff2a649dd022193727c576c0de47e292607dda5308e9910cd9e4b2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/authoring-decision-records/templates/template.fr.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:f054e94962513d1dc567242813b80a2ab0c3863c95ccd176c4f8e089ef2caf21
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/README.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cold-read-document/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records/README.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:dab62ba77eb6dbd8858fe16815fd3ccc172484d479888b42ff5eba6cda672492
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:d857ceeca52b546f4ea1b1cdae55f9d72001f32083b0458ed8fa9fc98a5df438
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:8dafeb94f5a21114d96fa448b8ca0473678124b910ea990cca85f8ed32a194dc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records/templates/template.en.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:aab7f721d5ff2a649dd022193727c576c0de47e292607dda5308e9910cd9e4b2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/authoring-decision-records/templates/template.fr.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/authoring-decision-records
+  active_owner: reefact/skills/authoring-decision-records
+  content_hash: sha256:f054e94962513d1dc567242813b80a2ab0c3863c95ccd176c4f8e089ef2caf21
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/README.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:f5a9455d8cced49956fa320921530bc074e4ef3243042d280ee7bfc58137fe81
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:7af1dcb563ce50d02b280f098b068b491649384dc7372f74a19c7138a6836f8c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cold-read-document/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - reefact/skills/cold-read-document
+  active_owner: reefact/skills/cold-read-document
+  content_hash: sha256:2fc97a11c2109eb62908574dbff72fbf498f8172215835292e5fa146c1d90360
+./.agents/skills/authoring-decision-records/LICENSE
+./.agents/skills/authoring-decision-records/README.md
+./.agents/skills/authoring-decision-records/SKILL.md
+./.agents/skills/authoring-decision-records/apm.yml
+./.agents/skills/authoring-decision-records/templates/template.en.md
+./.agents/skills/authoring-decision-records/templates/template.fr.md
+./.agents/skills/cold-read-document/LICENSE
+./.agents/skills/cold-read-document/README.md
+./.agents/skills/cold-read-document/SKILL.md
+./.agents/skills/cold-read-document/apm.yml
+./.apm-local/.gitignore
+./.apm-local/installation
+./.claude/skills/authoring-decision-records/LICENSE
+./.claude/skills/authoring-decision-records/README.md
+./.claude/skills/authoring-decision-records/SKILL.md
+./.claude/skills/authoring-decision-records/apm.yml
+./.claude/skills/authoring-decision-records/templates/template.en.md
+./.claude/skills/authoring-decision-records/templates/template.fr.md
+./.claude/skills/cold-read-document/LICENSE
+./.claude/skills/cold-read-document/README.md
+./.claude/skills/cold-read-document/SKILL.md
+./.claude/skills/cold-read-document/apm.yml
+./.gitignore
+./apm.lock.yaml
+./apm.yml
+./apm_modules/Reefact/skills/authoring-decision-records/.apm-pin
+./apm_modules/Reefact/skills/authoring-decision-records/LICENSE
+./apm_modules/Reefact/skills/authoring-decision-records/README.md
+./apm_modules/Reefact/skills/authoring-decision-records/SKILL.md
+./apm_modules/Reefact/skills/authoring-decision-records/apm.yml
+./apm_modules/Reefact/skills/authoring-decision-records/templates/template.en.md
+./apm_modules/Reefact/skills/authoring-decision-records/templates/template.fr.md
+./apm_modules/Reefact/skills/cold-read-document/.apm-pin
+./apm_modules/Reefact/skills/cold-read-document/LICENSE
+./apm_modules/Reefact/skills/cold-read-document/README.md
+./apm_modules/Reefact/skills/cold-read-document/SKILL.md
+./apm_modules/Reefact/skills/cold-read-document/apm.yml
+$ apm audit
+[>] Scanning installed packages and deployed files...
+[>] Replaying install (cache-only)...
+[+] Replayed 2 package(s)
+[>] Diffing scratch vs working tree...
+[+] No drift detected
+
+[*] 12 file(s) scanned -- no issues found
+[exit=0]
+
+$ apm install --frozen --target claude,codex
+[>] Installing dependencies from apm.yml...
+[i] Targets: claude, codex  (source: --target flag)
+  [+] github.com/Reefact/skills/authoring-decision-records #34e7ba5dac58593d63d1477b3cf9574cb0673dff @34e7ba5d (cached)
+  |-- (files unchanged)
+  [+] github.com/Reefact/skills/cold-read-document #34e7ba5dac58593d63d1477b3cf9574cb0673dff @34e7ba5d (cached)
+  |-- (files unchanged)
+
+[i] No changes -- install state already up to date in 0.3s.
+[i] Deployed files verified against apm.lock.yaml.
+[exit=0]
+
