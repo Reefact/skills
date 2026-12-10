@@ -1,0 +1,3 @@
+d4d4193 chore(authoring-decision-records): release 1.0.0 without passing evals
+49ef9c3 test(packaging-skills): define producer lifecycle evaluation scenarios
+c4b03a9 feat(packaging): prepare APM manifests for two pilot skills

@@ -1,0 +1,3 @@
+49ef9c3 test(packaging-skills): define producer lifecycle evaluation scenarios
+c4b03a9 feat(packaging): prepare APM manifests for two pilot skills
+55f80c0 feat(authoring-decision-records): introduce bilingual structural templates

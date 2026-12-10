@@ -1,0 +1,10 @@
+diff --git a/authoring-decision-records/apm.yml b/authoring-decision-records/apm.yml
+index e0a016c..de95c27 100644
+--- a/authoring-decision-records/apm.yml
++++ b/authoring-decision-records/apm.yml
+@@ -5,3 +5,5 @@ author: Reefact
+ dependencies:
+   apm:
+     - path: ../cold-read-document
++targets:
++  - claude

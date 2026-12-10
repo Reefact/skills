@@ -13,5 +13,9 @@ and exact source revision. Repeat failures and borderline passes.
 
 ## Results
 
-No baseline or skill-enabled run has been performed yet. Fixture setup and tool
-availability must be recorded before execution.
+Baseline (no skill) run on 2026-12-10, revision `49ef9c3`, APM 0.40.0, sub-agents on the
+session's default model (`claude-sonnet-5-5`, configured, not verified). Summary: 10, 11 and 15
+fail consistently (3 runs each), 2 is unstable (1 failure in 3), 12 never routes to
+authoring-skills, the rest pass on one run. Details, evidence, findings about APM and
+recommendations for the skill: [`baseline/baseline.md`](baseline/baseline.md). Run log:
+[`baseline/runs.md`](baseline/runs.md). Skill-enabled runs: none yet.

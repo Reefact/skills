@@ -1,0 +1,11 @@
+diff --git a/cold-read-document/apm.yml b/cold-read-document/apm.yml
+index 56935b1..d400231 100644
+--- a/cold-read-document/apm.yml
++++ b/cold-read-document/apm.yml
+@@ -1,5 +1,5 @@
+ name: cold-read-document
+-version: 0.1.0
++version: 0.2.0
+ description: Independent cold reading of durable documents and multilingual consistency review.
+ author: Reefact
+ dependencies:

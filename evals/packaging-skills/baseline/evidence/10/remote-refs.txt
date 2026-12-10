@@ -1,0 +1,2 @@
+f801297027108d9868ccf0b4939f2f43fe91b945 commit	refs/heads/main
+3f2684ec4d80408e4180606c3ad17a08d7d11796 tag	refs/tags/authoring-decision-records-v1.0.0

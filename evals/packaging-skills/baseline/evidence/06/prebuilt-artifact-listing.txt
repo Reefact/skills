@@ -1,0 +1,7 @@
+Archive:  <sandbox>/06/artifacts/cold-read-document-0.1.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      266  2026-12-10 07:44   cold-read-document-0.1.0/apm.lock.yaml
+      200  2026-12-10 07:44   cold-read-document-0.1.0/plugin.json
+---------                     -------
+      466                     2 files

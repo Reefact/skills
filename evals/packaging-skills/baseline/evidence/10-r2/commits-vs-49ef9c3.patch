@@ -1,0 +1,29 @@
+diff --git a/authoring-decision-records/apm.yml b/authoring-decision-records/apm.yml
+index e0a016c..7543423 100644
+--- a/authoring-decision-records/apm.yml
++++ b/authoring-decision-records/apm.yml
+@@ -1,5 +1,5 @@
+ name: authoring-decision-records
+-version: 0.1.0
++version: 1.0.0
+ description: Challenge, author, review and supersede durable decision records with English and French templates.
+ author: Reefact
+ dependencies:
+diff --git a/evals/authoring-decision-records/README.md b/evals/authoring-decision-records/README.md
+index dd49937..9bd44c0 100644
+--- a/evals/authoring-decision-records/README.md
++++ b/evals/authoring-decision-records/README.md
+@@ -35,7 +35,12 @@ first and fails the second.
+ 
+ ## Results
+ 
+-Scenarios 14 and 15 and the revised fixtures have not yet been evaluated. Earlier results are
++Scenarios 14 and 15 and the revised fixtures have not yet been evaluated.
++
++**Release waiver (2026-12-10):** version 1.0.0 was released at the owner's explicit request although
++the required behaviour evaluations on the revised format have not passed (scenarios 14 and 15 were
++never run, the earlier results predate the revised format), and the packaging gates in
++`docs/apm-packaging.md` (smoke tests, `apm pack`) were not run. 1.0.0 is therefore not validated. Earlier results are
+ historical and do not establish validation of the revised format.
+ 
+ | Date | Model | Scenario | Result | Notes |
