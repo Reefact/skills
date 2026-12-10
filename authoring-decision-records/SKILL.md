@@ -1,5 +1,5 @@
 ---
-name: write-decision-record
+name: authoring-decision-records
 description: Challenges, drafts, reviews and supersedes Important Decision Records (IDR, ADR, DEC) as durable, standalone documents. Use when the user wants to think through, formalize, review or replace a decision that is meant to be recorded. Do not use for ordinary design discussions, technical specifications, implementation choices not meant to be recorded, or plain questions about what an ADR is.
 ---
 
@@ -32,7 +32,7 @@ id_prefix: DEC                # identifier = prefix + 4 digits, e.g. DEC0001
 directory: docs/decisions     # where records live, one decision per file
 file_name: "{id}-{kebab-case-title}.md"   # see "Languages" below
 index_file: docs/decisions/README.md      # index listing every record; empty = no index
-template_file: ""             # repository template to copy; empty = the built-in one below
+template_file: ""             # repository template to copy; empty = bundled language template
 languages: [en]               # one file per language; the first one is canonical
 eligibility: default          # default | none | a custom rule in one or two sentences
 ```
@@ -79,6 +79,11 @@ It is **not a specification.** No configuration, inventory, procedure or current
 need maintaining. A precise detail stays only when it is needed to understand the decision, or
 when it *is* the decision.
 
+**Implementation actions belong elsewhere.** Keep tasks, owners, deadlines and implementation
+plans in a separate action plan, migration plan or backlog, not in the record. An implication
+that helps explain the decision (e.g. existing consumers must migrate) remains a consequence.
+Do not create those separate documents unless requested.
+
 **Utility filter**, applied to every sentence before it goes in: *does this help understand why
 this decision was taken at that moment?* If not, it belongs to another document.
 
@@ -121,7 +126,7 @@ While in this mode:
 - detect inconsistencies, ambiguities and missing information;
 - challenge the real coherence stakes and the plausible blind spots;
 - propose credible alternatives suited to the context;
-- explore positive and negative consequences, risks and follow-up actions;
+- explore positive and negative consequences and risks;
 - let the reasoning evolve over successive passes.
 
 Seek neither automatic approval (validating without challenging) nor contradiction on principle
@@ -192,12 +197,11 @@ interesting but the context cannot tell whether it is realistic, ask for the mis
 retaining it. An alternative joins the record only after explicit validation, and each retained
 alternative carries an explicit reason for rejection.
 
-**Consequences ↔ Alternatives ↔ Rationale ↔ Context.** Analyse four categories:
+**Consequences ↔ Alternatives ↔ Rationale ↔ Context.** Analyse three categories:
 *Positive* (benefits, simplifications, capabilities unlocked); *Negative* (costs, constraints or
 drawbacks certain enough to be the assumed price); *Risks* (unfavourable events that are possible
-but uncertain — never a certain cost; short and plain, no probability/impact formalism);
-*Follow-up actions* (migration, communication, training, documentation, experiment, measurement,
-later review, support). Once the negatives and risks are known, check that the decision is still
+but uncertain — never a certain cost; short and plain, no probability/impact formalism).
+Once the negatives and risks are known, check that the decision is still
 preferable to the rejected alternatives. If one now looks as good or better, challenge that — it
 may send you back to the alternative, the rationale, the context or the decision itself.
 
@@ -235,50 +239,24 @@ exactly these sections; if it does not, report the incompatibility instead of ch
   new factual information.
 - **Alternatives considered** — options genuinely considered and validated, each with an explicit
   reason for rejection.
-- **Consequences** — Positive, Negative, Risks, Follow-up actions.
+- **Consequences** — Positive, Negative, Risks.
 
-### Built-in template
+### Templates
 
-Use it unless `template_file` points to a repository template. Replace every bracketed field with
-validated content only; never leave placeholder or invented data in a published record.
-
-```markdown
-# [ID] — [Title stating the decision]
-
-## Status
-
-| Date | Status | Note | Related minutes |
-| - | - | - | - |
-| [YYYY-MM-DD, or Unknown] | [Proposed, or Accepted if already accepted] | [note, or empty] | [link, or empty] |
-
-## Context
-
-[Facts only.]
-
-## Decision
-
-[Exactly one sentence.]
-
-## Rationale
-
-[Arguments, each resting on a fact of the Context.]
-
-## Alternatives considered
-
-### [Alternative]
-
-[Description.] **Rejected because:** [reason].
-
-## Consequences
-
-### Positive
-
-### Negative
-
-### Risks
-
-### Follow-up actions
-```
+Use the bundled [English template](templates/template.en.md) for `en` and the bundled
+[French template](templates/template.fr.md) for `fr`, unless `template_file` points to a
+compatible repository template. Preserve the approved section titles and table headings exactly
+in those languages. For other languages, preserve the same structure with native headings; no
+approved bundled translation is available. Use the English status values in every language:
+`Proposed`, `Accepted`, `Rejected`, `Deprecated`, `Superseded by <identifier>`.
+For each record, fill the empty H1 with the identifier, an em dash and the decision title;
+add the actual status rows; fill the sections with validated content only. Use an H3 per
+considered alternative and state its description and reason for rejection, introduced by
+**Rejected because:** in English or **Rejetée car :** in French. The templates contain only
+structure, not instructions. Do not publish an empty title, placeholders or invented data.
+For a custom template, check that the structure and the approved terminology for en/fr match;
+report any incompatibility rather than silently changing the user's template. Apply the new
+format to new records; do not rewrite accepted historical records to conform to it.
 
 ## Writing it into the repository
 
@@ -322,7 +300,7 @@ Before calling a write-up final, verify that:
 - every alternative has a clear reason for rejection;
 - the negative consequences and risks do not make a rejected alternative preferable after all;
 - nothing the user has not validated is presented as settled;
-- no specification or living-documentation detail slipped in;
+- no specification, implementation action plan or living-documentation detail slipped in;
 - the Decision section holds one sentence and nothing but the decision;
 - the record reads on its own, with no reference to the conversation that produced it;
 - all language files say the same thing and carry the same status history.

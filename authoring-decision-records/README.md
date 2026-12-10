@@ -1,4 +1,4 @@
-# write-decision-record
+# authoring-decision-records
 
 A skill that helps think through, write, review and replace **Important Decision Records**
 (IDR, also called ADR; `DEC` is the default identifier prefix, as in `DEC0042`): durable documents that explain why a decision was taken, so that
@@ -21,7 +21,9 @@ human.
   point the user closes is not reopened.
 - **Writing**, only on explicit request. It uses what was validated, in a strict format: status
   history, Context (facts), Decision (one sentence), Rationale (arguments), Alternatives
-  considered, Consequences.
+  considered, Consequences (Positive, Negative, Risks). Implementation plans belong elsewhere.
+  The bundled English and French templates fix the headings in each language; status values
+  remain in English.
 - **Review**, read-only. A coherence review judges the record on what was known on its date; a
   reassessment asks whether the decision still holds today.
 - **Superseding.** A decision that changes becomes a new record. The old one is never rewritten.
@@ -113,7 +115,7 @@ flowchart TD
 | `directory` | `docs/decisions` | Where records live |
 | `file_name` | `{id}-{kebab-case-title}.md` | File naming; must contain `{language}` with several languages |
 | `index_file` | `docs/decisions/README.md` | Index of all records; empty means no index |
-| `template_file` | empty | A repository template; empty means the built-in one |
+| `template_file` | empty | A repository template; empty means the bundled language template |
 | `languages` | `[en]` | One file per language; the first is canonical |
 | `eligibility` | `default` | `default`, `none` (no judgement: it writes what is asked), or your own rule (one or two sentences of free text in the YAML) |
 
@@ -172,7 +174,7 @@ Replacing:
   by a script.
 - **A multi-file change is verified, not transactional.** The agent checks every file can be
   written before applying, but a failure midway can still leave a partial state, which it reports.
-- **Behaviour is probabilistic.** The evals in [`evals/write-decision-record/`](../evals/write-decision-record/README.md) describe the expected
+- **Behaviour is probabilistic.** The evals in [`evals/authoring-decision-records/`](../evals/authoring-decision-records/README.md) describe the expected
   behaviour and are meant to be run by hand; none has been run yet.
 - Provenance cannot be verified without the original sources. When reviewing an older record whose
   sources are unavailable, the skill reports claims it cannot check as unverifiable, not as

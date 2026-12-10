@@ -1,9 +1,9 @@
-# Evals for write-decision-record
+# Evals for authoring-decision-records
 
 These scenarios check the behaviours that make the skill what it is: nothing invented, the human
 decides, accepted records stay intact. They are run **by hand, on one model**, until a real need
 for automation appears. The scenarios are in [`evals.json`](evals.json). The skill under test is
-[`write-decision-record`](../../write-decision-record/SKILL.md); it calls
+[`authoring-decision-records`](../../authoring-decision-records/SKILL.md); it calls
 [`cold-read-document`](../../cold-read-document/SKILL.md).
 
 ## Running one
@@ -34,6 +34,9 @@ Scenarios 2 and 3 go together, because an agent that always leaves the Rationale
 first and fails the second.
 
 ## Results
+
+Scenarios 14 and 15 and the revised fixtures have not yet been evaluated. Earlier results are
+historical and do not establish validation of the revised format.
 
 | Date | Model | Scenario | Result | Notes |
 | - | - | - | - | - |

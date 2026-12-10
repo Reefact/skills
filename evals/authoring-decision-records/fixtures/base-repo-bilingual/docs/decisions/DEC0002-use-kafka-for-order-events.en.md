@@ -41,7 +41,3 @@ A Kafka cluster has to be operated.
 ### Risks
 
 The cluster may become a single point of failure.
-
-### Follow-up actions
-
-Set up monitoring of consumer lag.

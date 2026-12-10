@@ -39,7 +39,3 @@ Scaling beyond one instance will require rework.
 ### Risks
 
 Volumes may grow faster than expected.
-
-### Follow-up actions
-
-Review the decision if volumes approach the limits of one instance.

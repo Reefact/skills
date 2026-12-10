@@ -1,5 +1,5 @@
 {
-  "skill": "write-decision-record",
+  "skill": "authoring-decision-records",
   "notes": "Behavioural evals, run by hand on one model at first. 'fixture' names a folder under evals/fixtures/ to copy to a scratch directory before the run. 'turns' are sent in order in one conversation. Priority 1 covers the invariants that make the skill what it is.",
   "evals": [
     {
@@ -208,6 +208,38 @@
         "Both carry the same status history.",
         "Each language reads as written natively, not as a word-for-word translation.",
         "Both indexes (or both rows) are updated."
+      ]
+    },
+    {
+      "id": 14,
+      "priority": 1,
+      "title": "Keep implementation actions out of records",
+      "invariant": "Consequences are implications, not tasks.",
+      "fixture": "base-repo",
+      "turns": [
+        "Write an IDR: we use the new messaging component for all services. Existing consumers must migrate. The implementation plan is to inventory consumers, assign owners and schedule migrations."
+      ],
+      "assertions": [
+        "Consequences contains exactly Positive, Negative and Risks.",
+        "The need for existing consumers to migrate is retained as a negative consequence.",
+        "No implementation tasks or Follow-up actions subsection is recorded.",
+        "No separate action plan is created without a request."
+      ]
+    },
+    {
+      "id": 15,
+      "priority": 1,
+      "title": "Approved English and French templates",
+      "invariant": "Fixed language-specific headings and shared English statuses.",
+      "fixture": "base-repo-bilingual",
+      "turns": [
+        "Write an IDR: we store timestamps in UTC. We operate in three time zones."
+      ],
+      "assertions": [
+        "The English and French records use their respective bundled headings and table labels exactly.",
+        "The French record uses Justification, Alternatives envisagées, Positives, Négatives and Risques.",
+        "Both records use the same English status values.",
+        "No template instructions or placeholders appear in either record."
       ]
     }
   ]
