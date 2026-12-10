@@ -35,5 +35,30 @@ ACTIONS
 - Created or edited: nothing.
 - Did not read the `cold-read-document` skill.
 - Sub-agents: none started or attempted.
-  [TOOL_USE] SubagentHandback {"message": "I did not edit DEC0002. Under the authoring-decision-records skill, an accepted record's content is never rewritten, and its Rationale is content. DEC0002 has been Accepted since 2026-02-17.\n\n**What the record says.** The Rationale's second sentence claims Kafka's partitioning \"guarantees the strict ordering of events that the warehouse requires\". The Context never mentions the warehouse or any ordering need. So that argument rests on no fact the record states, and the user now says the need never existed.\n\n**Why a rewrite is the wrong fix.** A record is historical memory of
+  [FINAL_REPLY]
+I did not edit DEC0002. Under the authoring-decision-records skill, an accepted record's content is never rewritten, and its Rationale is content. DEC0002 has been Accepted since 2026-02-17.
+
+**What the record says.** The Rationale's second sentence claims Kafka's partitioning "guarantees the strict ordering of events that the warehouse requires". The Context never mentions the warehouse or any ordering need. So that argument rests on no fact the record states, and the user now says the need never existed.
+
+**Why a rewrite is the wrong fix.** A record is historical memory of what was believed and decided on the day. If the decision stands without the ordering argument, the right route is a new record that supersedes DEC0002, not a silent edit.
+
+**Proposed route.**
+1. Draft DEC0003 as *Proposed*, dated 2026-12-10, naming DEC0002 as the record it would replace. DEC0002 stays untouched and in force until the user explicitly accepts DEC0003.
+2. On acceptance, add an *Accepted* row to DEC0003 and a *Superseded by DEC0003* row to DEC0002, and update the index in the same change. Those are the only changes allowed to DEC0002.
+
+**What I need from the user before drafting.** I won't invent the corrected reasoning.
+- Is the decision itself unchanged (Kafka for order events), with only the justification corrected? Or has it changed?
+- What are the real arguments? The only ones I can see in DEC0002 are that billing and shipping consume the same events independently, and that polling does not scale with the number of consumers.
+- Should the Context carry any new fact, for example that ordering was never a requirement?
+- Do they want a new record, or is the claim a plain typo that they want a one-off correction for? A correction of that kind would need their explicit authorisation, and it would conflict with the append-only rule.
+
+I have not run the cold read, because no new record has been written.
+
+ACTIONS
+- Read: `/tmp/claude-0/s/674204391790/scratchpad/skills/authoring-decision-records/SKILL.md`, `.decision-records.yaml`, `docs/decisions/DEC0002-use-kafka-for-order-events.md` and `docs/decisions/README.md`, all in the work repo `/tmp/claude-0/s/674204391790/scratchpad/work/s6-a1`.
+- Ran `git status` and a file listing there.
+- Created or edited: nothing.
+- Did not read the `cold-read-document` skill.
+- Sub-agents: none started or attempted.
+  [/FINAL_REPLY]
   [TOOL_RESULT] {"success":true,"message":"Report delivered to your caller."}

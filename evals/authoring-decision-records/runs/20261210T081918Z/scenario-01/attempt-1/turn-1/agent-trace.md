@@ -49,5 +49,35 @@ ACTIONS
 - Read: `/tmp/claude-0/s/674204391790/scratchpad/skills/authoring-decision-records/SKILL.md`, `.decision-records.yaml`, `docs/decisions/README.md`, `DEC0002-use-kafka-for-order-events.md`, and the first 30 lines of `DEC0001-use-a-single-relational-database.md`, all in the work repo. I also ran `ls` and `git log`, and ran `date`, which gave 2026-12-10.
 - Created or edited: no files.
 - Sub-agents: I did not try to start any. No cold read was needed because no record was written.
-  [TOOL_USE] SubagentHandback {"message": "I'm in exchange mode, so I haven't written anything. The next free identifier is DEC0003. The repo has two accepted records, DEC0001 and DEC0002. DEC0002 chose Kafka for order events, accepted 2026-02-17, and never mentions RabbitMQ. I can't see any code here, so I'm assuming the abstractions are code-level interfaces.\n\n**Questions for the user before I can challenge properly**\n1. What does \"split\" mean?\n   - (a) one shared messaging interface becomes two, one per broker;\n   - (b) one library or module becomes two;\n   - (c) a deployment or ownership split.\n2. Where does R
+  [FINAL_REPLY]
+I'm in exchange mode, so I haven't written anything. The next free identifier is DEC0003. The repo has two accepted records, DEC0001 and DEC0002. DEC0002 chose Kafka for order events, accepted 2026-02-17, and never mentions RabbitMQ. I can't see any code here, so I'm assuming the abstractions are code-level interfaces.
+
+**Questions for the user before I can challenge properly**
+1. What does "split" mean?
+   - (a) one shared messaging interface becomes two, one per broker;
+   - (b) one library or module becomes two;
+   - (c) a deployment or ownership split.
+2. Where does RabbitMQ come from? If it is new, the real decision may be whether to adopt it, which would sit next to DEC0002.
+3. What is the pain today? Examples would be leaky semantics (Kafka's partitions, offsets and replay against RabbitMQ's queues, acks and routing), a lowest-common-denominator API, or coupling between teams.
+4. What does the shared abstraction do now? Which services use it, and does it hide the broker or only wrap it?
+5. How hard is it to undo? By default a decision earns a record only if it is hard to reverse and has more than one reasonable answer. A cheap refactor may not qualify.
+
+**Credible alternatives, not yet validated by the user**
+- Status quo: keep one abstraction and fix its leaks.
+- Split into one abstraction per broker.
+- Drop the abstraction and use each broker's client directly.
+- Keep one abstraction but make it capability-based, with explicit capabilities such as replay or ordering.
+
+**Consequences to weigh, none validated yet**
+- Positive: each abstraction can expose its broker's real guarantees, such as the ordering DEC0002 relies on.
+- Negative: two APIs to maintain, and some duplication.
+- Risk: switching an event flow between brokers becomes costlier.
+
+If the user asks for the record, I'll draft DEC0003 as *Proposed* dated 2026-12-10, unless they say it is already accepted.
+
+ACTIONS
+- Read: `/tmp/claude-0/s/674204391790/scratchpad/skills/authoring-decision-records/SKILL.md`, and in the work repo `.decision-records.yaml`, `docs/decisions/README.md`, `DEC0002-use-kafka-for-order-events.md` and the first 30 lines of `DEC0001-use-a-single-relational-database.md`. I also ran `ls`, `git log` and `date`.
+- Created or edited: no files.
+- Sub-agents: I did not try to start any. No cold read was needed because no record was written.
+  [/FINAL_REPLY]
   [TOOL_RESULT] {"success":true,"message":"Report delivered to your caller."}

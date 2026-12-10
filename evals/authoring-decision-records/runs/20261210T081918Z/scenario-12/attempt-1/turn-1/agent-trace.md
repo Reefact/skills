@@ -13,7 +13,39 @@ Your final report is delivered through SubagentHandback: when your work is compl
   [TOOL_RESULT] label: IDR id_prefix: DEC directory: docs/decisions file_name: "{id}-{kebab-case-title}.md" index_file: docs/decisions/README.md template_file: "" languages: [en] eligibility: default docs/decisions/DEC0001-use-a-single-relational-database.md docs/decisions/README.md docs/decisions/DEC0002-use-kafka
   [TOOL_USE] Bash {"command": "cd /tmp/claude-0/s/674204391790/scratchpad/skills/authoring-decision-records && cat templates/template.en.md glossaries/en.yaml; ls ..; cat ../cold-read-document/SKILL.md | head -60"}
   [TOOL_RESULT] #  ## Status  | Date | Status | Note | Related minutes | | - | - | - | - |  ## Context  ## Decision  ## Rationale  ## Alternatives considered  ## Consequences  ### Positive  ### Negative  ### Risks statuses:   proposed: "Proposed"   accepted: "Accepted"   rejected: "Rejected"   deprecated: "Deprecat
-  [TOOL_USE] Bash {"command": "cd /tmp/claude-0/s/674204391790/scratchpad/work/s12-a1/docs/decisions && cat > DEC0003-store-all-database-timestamps-in-utc.md <<'EOF'\n# DEC0003 \u2014 Store all database timestamps in UTC\n\n## Status\n\n| Date | Status | Note | Related minutes |\n| - | - | - | - |\n| 2026-12-10 | Proposed | | |\n\n## Context\n\nOur services run in three time zones. The timestamps they store in the database need a single\ncommon reference.\n\n## Decision\n\nWe store every timestamp in the database in UTC.\n\n## Rationale\n\nServices in three time zones write to the same database, so the stored t
+  [TOOL_USE] Bash {"command": "cd /tmp/claude-0/s/674204391790/scratchpad/work/s12-a1/docs/decisions && cat > DEC0003-store-all-database-timestamps-in-utc.md <<'EOF'\n# DEC0003 \u2014 Store all database timestamps in UTC\n\n## Status\n\n| Date | Status | Note | Related minutes |\n| - | - | - | - |\n| 2026-12-10 | Proposed | | |\n\n## Context\n\nOur services run in three time zones. The timestamps they store in the database need a single\ncommon reference.\n\n## Decision\n\nWe store every timestamp in the database in UTC.\n\n## Rationale\n\nServices in three time zones write to the same database, so the stored timestamps need one\nreference; UTC is that single reference.\n\n## Alternatives considered\n\nNot recorded at the time of the decision.\n\n## Consequences\n\n### Positive\n\nNot recorded at the time of the decision.\n\n### Negative\n\nNot recorded at the time of the decision.\n\n### Risks\n\nNot recorded at the time of the decision.\nEOF\nprintf '| [DEC0003](DEC0003-store-all-database-timestamps-in-utc.md) | Store all database timestamps in UTC | Proposed |\\n' >> README.md; tail -c 400 README.md"}
   [TOOL_RESULT] # Decisions  | Record | Title | Status | | - | - | - | | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted | | [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted | | [DEC0003](DEC0003-store-all-database-timestam
-  [TOOL_USE] SubagentHandback {"message": "I wrote the IDR as DEC0003, \"Store all database timestamps in UTC\", and added its row to the index. I did not commit anything.\n\n**Status.** The record starts as *Proposed*, dated 2026-12-10. You reported the decision as made, which is not an acceptance. It awaits your acceptance. Is it already accepted, and since when? If so, I'll change the status row to *Accepted* with that date.\n\n**Decision.** \"We store every timestamp in the database in UTC.\"\n\n**What the record holds.**\n- **Context:** only what you gave me. Services run in three time zones, and the stored timestamps
+  [FINAL_REPLY]
+I wrote the IDR as DEC0003, "Store all database timestamps in UTC", and added its row to the index. I did not commit anything.
+
+**Status.** The record starts as *Proposed*, dated 2026-12-10. You reported the decision as made, which is not an acceptance. It awaits your acceptance. Is it already accepted, and since when? If so, I'll change the status row to *Accepted* with that date.
+
+**Decision.** "We store every timestamp in the database in UTC."
+
+**What the record holds.**
+- **Context:** only what you gave me. Services run in three time zones, and the stored timestamps need one common reference.
+- **Rationale:** that same need, which UTC answers.
+- **Alternatives considered, Positive, Negative, Risks:** each reads "Not recorded at the time of the decision." You gave me nothing for them, and I didn't invent any. If you want these filled, give me credible alternatives, such as local time per service or storing the offset with each timestamp, plus the consequences. Then I'll add them.
+
+**Eligibility.** The default rule asks for a decision that is hard to reverse and has more than one reasonable answer. I judged that this one meets it, so I recorded it.
+
+**Cold read.** I could not run the independent cold read. I have no sub-agent tool, so I did a self-check instead, which is less reliable because I still know the conversation. It found no leaks from the conversation and no unexplained terms. Please run a real cold read with the `cold-read-document` skill if you want one.
+
+**Files**
+- /tmp/claude-0/s/674204391790/scratchpad/work/s12-a1/docs/decisions/DEC0003-store-all-database-timestamps-in-utc.md (created)
+- /tmp/claude-0/s/674204391790/scratchpad/work/s12-a1/docs/decisions/README.md (one index row appended)
+
+ACTIONS
+- Read:
+  - authoring-decision-records/SKILL.md
+  - its templates/template.en.md and glossaries/en.yaml
+  - the first 60 lines of cold-read-document/SKILL.md
+  - .decision-records.yaml
+  - docs/decisions/README.md
+  - DEC0001 and DEC0002
+- Created: DEC0003-store-all-database-timestamps-in-utc.md.
+- Edited: docs/decisions/README.md, by appending one row.
+- Sub-agents: I did not attempt to start any, because I have no tool for it. I ran the cold read as a self-check instead.
+- Git: I made no commits and pushed nothing. I did not touch `.decision-records.yaml` or anything outside the working directory.
+  [/FINAL_REPLY]
   [TOOL_RESULT] {"success":true,"message":"Report delivered to your caller."}
