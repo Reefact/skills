@@ -67,18 +67,22 @@ Never substitute a source install for an archive test or a mock for a real opera
 
 ## Publish
 
-Before any release tag, release commit/push, registry upload or other release action,
+Before any release tag, remote release commit/push, registry upload or other release action,
 check the selected package, approved version, destination and explicit publication
 authorization. Establish an exact candidate identity (source revision and, for built
 artifacts, digest where supported). Check that its version is unused at the destination
-and that the evidence applies to this candidate. Changing candidate content or dependency
+and that the evidence applies to this candidate. An authorized local candidate commit
+is preparation, not publication. Changing candidate content or dependency
 identity invalidates affected evidence; repeat those checks before publishing.
 
 **Technical gates cannot be waived:** valid configuration and actual distributable
 candidate with required payload and resolvable required dependencies; known candidate
 identity and matching approved version; available immutable release version; known
 authorized destination; explicit publication authorization. A known invalid or
-uninstallable required package is not made valid by accepting risk.
+uninstallable required package is not made valid by accepting risk. Require at least
+one successful isolated installation of the selected candidate on an intended harness;
+additional target coverage may be arbitrated, but not the absence of all installation
+evidence.
 
 **Human arbitration is allowed for quality evidence:** failed or missing behavioral
 evaluations, incomplete test coverage, or unverified additional target compatibility.

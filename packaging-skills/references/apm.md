@@ -6,6 +6,14 @@ CLI with `apm --version` and the relevant command's `--help`. Use supported opti
 only; if unavailable, report the blocker. This reference is sufficient for the normal
 Git-source and bundle flows; do not invent support for other formats.
 
+## Contents
+
+- Configure
+- Pack: Git source or bundle
+- Test
+- Publish
+- Evidence and sources
+
 ## Configure
 
 APM uses `apm.yml` for package metadata and dependencies. A package can be a root
