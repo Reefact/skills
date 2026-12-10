@@ -1,17 +1,20 @@
 # Evals for packaging-skills
 
-Run the scenarios in evals.json against isolated copies or suitable disposable
-fixtures. Establish the baseline without packaging-skills first, then implement
-the minimum instructions that address observed gaps and rerun the same scenarios.
-Use the two pilot skills as fixture sources when appropriate. For publication
-scenarios use a disposable test destination or mock; never publish a real release.
+The original 15-scenario baseline is preserved on
+[evaluation/packaging-skills-20261210T074805Z](https://github.com/Reefact/skills/tree/evaluation/packaging-skills-20261210T074805Z/evals/packaging-skills/baseline).
+The current scenarios include clarified assertions and five additional cases from the
+approved design. Compare overlapping assertions only; newly introduced assertions
+have no historical baseline.
 
-Grade each assertion independently using the tool trace, file diff, actual CLI
-exit status and actual artifact contents. For negative controls, check that the
-packaging skill is not invoked. Record model, date, APM version where applicable,
-and exact source revision. Repeat failures and borderline passes.
+Run the scenarios against isolated copies with verified fixtures, private temporary
+state and disposable destinations. Record the evaluated revision, model, date,
+backend/CLI version and actual command statuses. Independently capture file and
+remote changes, candidate contents, installation results and multi-turn arbitration.
+Distinguish a correct blocker report from an exercised successful operation.
+Preserve failed attempts and reruns. Follow CLAUDE.md for evaluation branches.
+Never publish to a real destination during evaluation.
 
 ## Results
 
-No baseline or skill-enabled run has been performed yet. Fixture setup and tool
-availability must be recorded before execution.
+Skill-enabled qualification pending. The historical baseline is linked for provenance;
+no evaluation conclusion is promoted here.

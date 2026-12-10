@@ -1,47 +1,37 @@
 # Framing: packaging-skills
 
-Status: proposed evaluation baseline, before skill implementation.
+Status: maintainer-approved design, qualification pending (2026-12-10).
 
 ## Scope
 
-The producer-side lifecycle for an existing Agent Skill: configure, validate, pack,
-test, and publish. The common process does not depend on a package technology.
-Backend-specific formats, commands, compatibility and release rules belong to
-a separate adapter. Microsoft APM is the first and only supported backend in the
-initial scope. Do not implement speculative adapters.
+Producer lifecycle for existing Agent Skills: Configure, Validate, Pack, Test, Publish.
+Modes are independently usable and composable within the requested scope. The core is
+backend-neutral; APM is the only initial backend, documented in a linked reference.
+No speculative adapters or executable abstractions. Authoring and behavioral evaluation
+belong to authoring-skills; consumer-only installation is not producer packaging.
 
-The existing authoring-skills skill owns authoring quality and behavioral evaluations.
-Packaging verifies evidence but does not silently rewrite the source skill or its
-behavioral tests. Consumer-only installation is out of scope except for smoke tests
-of a producer's candidate artifact.
+## Approved design
 
-## Invariants
+- A human may explicitly arbitrate behavioral failures, incomplete test coverage or
+  unverified additional compatibility, after receiving evidence and risks. Technical
+  validity, candidate identity, available version, known destination and publication
+  authorization cannot be waived. Never fabricate arbitration or change eval verdicts.
+- Recommend version changes with a rationale; only apply an explicitly approved version.
+  Never overwrite a published version.
+- Configure minimally and idempotently; keep build and install output isolated.
+- Distinguish structural, behavioral, candidate-content and installation validation.
+- Keep backend commands, layouts and constraints in references; add scripts only on evidence.
+- Compose modes only within the requested scope; preparing is not publishing.
+- Publish exactly the tested candidate; record identity, backend version, validation
+  evidence, arbitration and destination. Changed content invalidates affected evidence.
+- Pack prepares a distributable candidate, which can be immutable source or an archive
+  depending on the selected backend and distribution. No universal ZIP requirement.
 
-- No invented manifest syntax, commands, artifact, test result or publication result.
-- No destructive changes, unrelated source modifications or silent version bumps.
-- No publication or remote release action unless explicitly requested and release
-  gates are satisfied; existing immutable releases are not overwritten.
-- An unsupported backend or unavailable tool is reported rather than simulated.
-- Build evidence, installation evidence and behavioral evidence are distinct.
+## Qualification
 
-## Initial architecture
-
-A short routing SKILL.md for the common modes, plus a linked technology-specific
-reference for APM. Add scripts only when they remove a demonstrated source of
-nondeterminism. Keep evals outside installable content.
-
-Pilot inputs: cold-read-document (standalone) and authoring-decision-records
-(dependency and bilingual resources). Test in disposable copies; never publish
-real releases from evals.
-
-## APM source references for adapter authoring
-
-Initial discovery on 2026-12-10 (search excerpts only; full reading and CLI
-verification required before implementation):
-
-- https://microsoft.github.io/apm/producer/create-a-package/
-- https://microsoft.github.io/apm/producer/pack-a-bundle/
-- https://microsoft.github.io/apm/consumer/install-packages/
-- https://microsoft.github.io/apm/consumer/deploy-a-bundle/
-
-Exact commands and supported versions must be checked against the actual tool.
+Baseline: 15 scenarios, source 49ef9c358c8c62054c86aa85829b14becf11da45,
+preserved on evaluation/packaging-skills-20261210T074805Z. The updated assertions
+and scenarios 16–20 exercise the approved design; do not pretend they were in the baseline.
+Keep historical results unchanged. Pilot skills: cold-read-document and
+authoring-decision-records. Use isolated fixtures and never publish real releases in evals.
+Verify positive fixtures before running; report unexercised capabilities separately.
