@@ -31,18 +31,24 @@ label: IDR                    # what a record is called: IDR, ADR...
 id_prefix: DEC                # identifier = prefix + 4 digits, e.g. DEC0001
 directory: docs/decisions     # where records live, one decision per file
 file_name: "{id}-{kebab-case-title}.md"   # see "Languages" below
-index_file: docs/decisions/README.md      # index listing every record; empty = no index
+index_file: docs/decisions/README.md      # use {language} for several languages; empty = no index
 template_file: ""             # repository template to copy; empty = bundled language template
-languages: [en]               # one file per language; the first one is canonical
+languages: [en]               # first language is the source of truth
+glossary_files: {}            # optional language -> repository-relative YAML override
 eligibility: default          # default | none | a custom rule in one or two sentences
 ```
 
 The values shown are the defaults.
 
-**Languages.** When `languages` has several entries, `file_name` must contain `{language}` (default
-`"{id}-{kebab-case-title}.{language}.md"`), and every language gets its own file and its own index
-row, with the same identifier. The identifier is that of the *decision*, not of one of its
-translations.
+**Languages.** The first entry in `languages` is the sole authoritative language. For several
+languages, use `{language}` in `file_name` and in a nonempty `index_file` (for example
+`docs/decisions/README.{language}.md`). There is one record file and one index per language,
+never one shared multilingual index. Translate the canonical record and index after validating
+and cold-reading the canonical content; preserve meaning, identifiers and status history, using
+links to the corresponding translated records. Never invent missing historical translations or
+silently migrate a legacy shared index: report the gap and ask before migrating it. A single-language
+repository retains its current paths. Optional `glossary_files` defaults to `{}` when absent;
+see "Glossaries" below.
 
 ### When to read and create it
 
@@ -102,7 +108,7 @@ this decision was taken at that moment?* If not, it belongs to another document.
   which may be given for several items at once. Faithful rewording, restructuring and style
   improvement need no validation, but must never add a fact, a reason or a causal link. Never
   invent a date, a status, a note, a linked record or a link. When a section has nothing to carry,
-  say so ("Not recorded at the time of the decision.").
+  say so using the applicable glossary entry `not_recorded`.
 - **Context holds facts; Rationale holds arguments drawn from those facts.** This strict
   separation is the heart of the method. Facts come from the user. A claim is not supported just
   because it appears in the Context you generated: a coherent Rationale built on a fact you made
@@ -132,9 +138,14 @@ While in this mode:
 Seek neither automatic approval (validating without challenging) nor contradiction on principle
 (challenging for the sake of it). The goal is a solid record, not an exhaustive exercise.
 
-**Local arbitrations.** The user may close any point at any time. That point is then
-*arbitrated*: stop challenging it spontaneously, but keep analysing its effects on the rest of the
-record. The user may reopen it at any time.
+**Local arbitrations.** Distinguish an announced choice from a confirmed arbitration. When the
+user announces a choice, present its relevant positive and negative consequences and risks
+objectively, distinguish known facts from proposals, and ask for confirmation. Do not ask again
+if the user has already explicitly confirmed the choice with its implications. Once confirmed,
+respect it: no direct or indirect challenge, no alternative framed to undo the choice, and no
+repeated confirmation. Analyse effects without reopening it. The user may reopen it; genuinely
+new material information may be flagged explicitly with its impact and a request to reconsider,
+not used to reopen the decision unilaterally.
 
 **Never block progress** on the grounds that a subject could be explored further. Flag what looks
 weak or incomplete, then let the user decide.
@@ -201,9 +212,9 @@ alternative carries an explicit reason for rejection.
 *Positive* (benefits, simplifications, capabilities unlocked); *Negative* (costs, constraints or
 drawbacks certain enough to be the assumed price); *Risks* (unfavourable events that are possible
 but uncertain — never a certain cost; short and plain, no probability/impact formalism).
-Once the negatives and risks are known, check that the decision is still
-preferable to the rejected alternatives. If one now looks as good or better, challenge that — it
-may send you back to the alternative, the rationale, the context or the decision itself.
+Before confirmation, check whether the decision remains preferable to the rejected alternatives.
+If an alternative looks as good or better, explain why. After confirmation, apply the local
+arbitration rule instead: do not reopen the choice merely because a known trade-off exists.
 
 ## Mandatory format
 
@@ -229,7 +240,7 @@ exactly these sections; if it does not, report the incompatibility instead of ch
   - The user asks to document a decision **already accepted**: the record starts directly with
     *Accepted*, dated with the acceptance date the user gives. Do not create an artificial
     *Proposed* row.
-  - The user confirms the decision was accepted but does not know when: write `Unknown` as the
+  - The user confirms the decision was accepted but does not know when: write the glossary value `unknown_date` as the
     date. Never invent one.
 - **Context** — facts only, of any relevant nature, forming the decision space without yet
   defending the chosen solution. Usually the longest section.
@@ -247,26 +258,46 @@ Use the bundled [English template](templates/template.en.md) for `en` and the bu
 [French template](templates/template.fr.md) for `fr`, unless `template_file` points to a
 compatible repository template. Preserve the approved section titles and table headings exactly
 in those languages. For other languages, preserve the same structure with native headings; no
-approved bundled translation is available. Use the English status values in every language:
-`Proposed`, `Accepted`, `Rejected`, `Deprecated`, `Superseded by <identifier>`.
+approved bundled translation is available. Render the five semantic statuses using the applicable
+language glossary, not a hard-coded English label.
 For each record, fill the empty H1 with the identifier, an em dash and the decision title;
 add the actual status rows; fill the sections with validated content only. Use an H3 per
 considered alternative and state its description and reason for rejection, introduced by
-**Rejected because:** in English or **Rejetée car :** in French. The templates contain only
+the glossary value `rejection_prefix` in the applicable language. When the rejection reason is
+missing, use `rejection_reason_not_recorded`. The templates contain only
 structure, not instructions. Do not publish an empty title, placeholders or invented data.
 For a custom template, check that the structure and the approved terminology for en/fr match;
 report any incompatibility rather than silently changing the user's template. Apply the new
 format to new records; do not rewrite accepted historical records to conform to it.
 
+### Glossaries
+
+Read the bundled [English glossary](glossaries/en.yaml) or [French glossary](glossaries/fr.yaml).
+`glossary_files` maps language codes to optional repository-relative YAML files; merge supplied
+keys over the corresponding bundled defaults. A language without a bundled glossary requires a
+complete user-approved glossary before writing in that language. Validate the same schema,
+nonempty strings, distinct status labels and exactly one `{identifier}` placeholder in `superseded`.
+Reject unknown keys and ambiguous labels; never edit the installed skill or user configuration
+without permission. Use the same resolved glossary for records and indexes. The keys represent
+stable meanings; their display strings are configurable, including English labels in French.
+Existing historical status rows are never rewritten merely to change labels. Recognise previous
+labels only when their meaning is unambiguous; report any migration need rather than guessing.
+The glossaries cover only conventional filling phrases and status labels, not domain terminology
+or section headings (the latter belong to templates).
+
 ## Writing it into the repository
 
-1. Create the file(s) under `directory`, named from `file_name`. One decision per file and per
-   language. If `languages` has several entries, write **every** language in the same pass — a
-   record that exists in one language only is incomplete. Write each language as native text from
-   the validated content, not as a word-for-word translation; the first language is canonical and
-   all carry the same status history.
-2. If `index_file` is set, add one row for the record and keep its status equal to the record's
-   latest status row. Do the same in each language's index if the repository keeps several.
+1. Draft the canonical record under `directory`, using the first language, and prepare its index
+   update. Run the final coherence check and canonical cold read before deriving translations.
+   Obtain user validation of the canonical content (not a status transition); already explicit
+   validation of the same content is sufficient. A request to write with missing information
+   remains valid: mark gaps, do not invent. Keep drafts provisional until validation.
+2. Translate the validated canonical record and its index update into each configured secondary
+   language, using the appropriate template and glossary. Use native phrasing without changing
+   meaning; preserve the identifier, semantic status history and dates. Each language index has
+   one row per decision with its own translated title, label and corresponding local file link.
+   If `index_file` is empty, do not create indexes. Cold-read translations against the canonical
+   source as described below before reporting the multilingual change complete.
 3. **Superseding.** The new record is drafted as *Proposed* and names the record it proposes to
    replace; the old record is untouched and stays in force. Only when the user explicitly
    accepts the new one do you apply both transitions together: an *Accepted* row on the new
@@ -284,7 +315,7 @@ format to new records; do not rewrite accepted historical records to conform to 
   Never renumber a published record.
 - **Record to replace not found:** do not apply any transition; say so.
 - **Index missing or malformed:** report it; do not rebuild it unless asked.
-- **Acceptance date unknown:** write `Unknown`; never invent a date.
+- **Acceptance date unknown:** use the glossary value `unknown_date`; never invent a date.
 - **Change touching several files** (several languages, a supersession, indexes): check that every
   affected file can be written before applying anything, then apply. Never report success if a
   required update is incomplete; say exactly what was done and what was not.
@@ -298,7 +329,7 @@ Before calling a write-up final, verify that:
   Rationale;
 - the alternatives are credible in that context, and the status quo was considered where relevant;
 - every alternative has a clear reason for rejection;
-- the negative consequences and risks do not make a rejected alternative preferable after all;
+- the negative consequences and risks are accurately represented; respect confirmed arbitrations;
 - nothing the user has not validated is presented as settled;
 - no specification, implementation action plan or living-documentation detail slipped in;
 - the Decision section holds one sentence and nothing but the decision;
@@ -316,19 +347,22 @@ conversation. So once the final coherence check passes, hand the record to an in
 
 1. **Always run it.** The cold read is part of finishing a record, not an option: a record is not
    delivered as final before it. Tell the user the record is going through it.
-2. **Use the `cold-read-document` skill, in a fresh sub-agent** that receives only the record
-   file(s), all language versions together — never the conversation, the draft history or your
-   notes. It reads and reports; it does not edit. If its report says it was not independent, run
-   it once more with the record alone.
+2. **Use the `cold-read-document` skill, in a fresh sub-agent** that first receives only the
+   canonical record and, when relevant, the canonical index (check clarity and consistency),
+   never the conversation, draft history or your notes. Apply findings before translation.
+   After canonical content is validated, a separate cold read compares translations of the
+   record and index with the canonical documents for fidelity, native phrasing and consistent
+   semantic statuses and links. Provide only the relevant documents and resolved glossaries
+   for that comparison. The reader reports, never edits. If not independent, retry once if possible.
 3. **Apply the findings yourself.** A finding is one of four kinds:
    - *remove*: something from the conversation that does not help understand why the decision was
      taken (references to the discussion, session shorthand, process traces);
    - *explain*: a notion the record needs but does not define;
    - *rephrase*: wording that reads as a literal translation or is not natural;
    - *mismatch*: two language versions differ in meaning, scope, obligation or certainty. Compare
-     both with what the user provided or validated. If that settles it, align the faulty version
-     (the canonical language has no automatic priority); otherwise ask the user. Never pick one
-     arbitrarily.
+     the translation against the canonical version and correct the translation. If the canonical
+     source itself conflicts with validated user content, flag it and obtain clarification before
+     updating it; never use a translation to silently change the canonical decision.
 4. **Invent nothing to fix a finding.** For *explain*, use only what the user has already
    validated, otherwise ask. A cold read never authorises new content.
 5. **Fallback.** If sub-agents or the skill are not available, run the same test yourself: read
@@ -338,8 +372,9 @@ conversation. So once the final coherence check passes, hand the record to an in
    translation. Say that the independent read could not be run and that this was a self-check, which
    is less reliable because you cannot forget the conversation.
 
-Do the cold read once. If the corrections change substantive content, show the changes to the user
-instead of re-running it automatically.
+Run each applicable cold-read stage once (canonical, then translation fidelity). If corrections
+would change substantive canonical content, show the changes to the user and obtain validation
+before propagating them. Report self-checks as fallback, never as independent cold reads.
 
 The conversation that leads to a record may be far richer than the document. The record keeps
 only what is useful to a durable understanding of the decision, and validated.

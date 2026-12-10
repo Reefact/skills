@@ -22,14 +22,13 @@ human.
 - **Writing**, only on explicit request. It uses what was validated, in a strict format: status
   history, Context (facts), Decision (one sentence), Rationale (arguments), Alternatives
   considered, Consequences (Positive, Negative, Risks). Implementation plans belong elsewhere.
-  The bundled English and French templates fix the headings in each language; status values
-  remain in English.
+  The bundled English and French templates fix the headings in each language; status labels follow the language glossary (with optional repository overrides).
 - **Review**, read-only. A coherence review judges the record on what was known on its date; a
   reassessment asks whether the decision still holds today.
 - **Superseding.** A decision that changes becomes a new record. The old one is never rewritten.
 - **Independent cold read** of every record, through
   [`cold-read-document`](../cold-read-document/).
-- **Multilingual records**, one file per language, same identifier and same status history.
+- **Multilingual records and indexes**, one canonical source followed by faithful translations; one index per language and the same semantic status history.
 - **Per-repository conventions** in a small `.decision-records.yaml`.
 
 ### What never bends
@@ -85,10 +84,14 @@ sequenceDiagram
     participant R as Cold reader (fresh sub-agent)
     U->>W: Write the record
     W->>W: Draft and final coherence check
-    W->>R: The record files only, all languages together
+    W->>R: Canonical record and index only
     R-->>W: Findings (remove, explain, rephrase, mismatch)
     W->>U: Question, if a finding needs information not yet validated
     W->>W: Apply the findings
+    W->>U: Validate canonical content
+    W->>W: Derive translations and language indexes
+    W->>R: Canonical and translated files for fidelity review
+    R-->>W: Translation findings
     W->>U: Record and what changed
 ```
 
@@ -114,9 +117,10 @@ flowchart TD
 | `id_prefix` | `DEC` | Identifier prefix, followed by four digits |
 | `directory` | `docs/decisions` | Where records live |
 | `file_name` | `{id}-{kebab-case-title}.md` | File naming; must contain `{language}` with several languages |
-| `index_file` | `docs/decisions/README.md` | Index of all records; empty means no index |
+| `index_file` | `docs/decisions/README.md` | Index of all records; use `{language}` for separate language indexes; empty means no index |
 | `template_file` | empty | A repository template; empty means the bundled language template |
-| `languages` | `[en]` | One file per language; the first is canonical |
+| `languages` | `[en]` | First language is canonical; others are translations |
+| `glossary_files` | `{}` | Optional language-to-file mapping for repository glossary overrides |
 | `eligibility` | `default` | `default`, `none` (no judgement: it writes what is asked), or your own rule (one or two sentences of free text in the YAML) |
 
 By default, a decision earns a record only if it is **hard to reverse** and admits **more than one

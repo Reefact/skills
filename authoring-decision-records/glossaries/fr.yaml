@@ -1,0 +1,10 @@
+statuses:
+  proposed: "Proposé"
+  accepted: "Accepté"
+  rejected: "Rejeté"
+  deprecated: "Déprécié"
+  superseded: "Remplacé par {identifier}"
+not_recorded: "Non consigné au moment de la décision."
+rejection_prefix: "Rejetée car :"
+rejection_reason_not_recorded: "la raison n’a pas été consignée"
+unknown_date: "Inconnue"

@@ -1,0 +1,6 @@
+# Décisions
+
+| Document | Titre | Statut |
+| - | - | - |
+| [DEC0001](DEC0001-use-a-single-relational-database.fr.md) | Utiliser une seule base de données relationnelle | Accepté |
+| [DEC0002](DEC0002-use-kafka-for-order-events.fr.md) | Utiliser Kafka pour les événements de commande | Accepté |

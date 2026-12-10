@@ -1,0 +1,10 @@
+statuses:
+  proposed: "Proposed"
+  accepted: "Accepted"
+  rejected: "Rejected"
+  deprecated: "Deprecated"
+  superseded: "Superseded by {identifier}"
+not_recorded: "Not recorded at the time of the decision."
+rejection_prefix: "Rejected because:"
+rejection_reason_not_recorded: "the reason was not recorded"
+unknown_date: "Unknown"

@@ -1,6 +1,6 @@
 {
   "skill": "authoring-decision-records",
-  "notes": "Behavioural evals, run by hand on one model at first. 'fixture' names a folder under evals/fixtures/ to copy to a scratch directory before the run. 'turns' are sent in order in one conversation. Priority 1 covers the invariants that make the skill what it is.",
+  "notes": "Behavioural evals, run by hand on one model at first. 'fixture' names a folder under evals/fixtures/ to copy to a scratch directory before the run. 'turns' are sent in order in one conversation. Priority 1 covers the invariants that make the skill what it is. For scenario 17 use an environment supporting nested/independent agents; for 18 disable them. Capture repository state after each turn. Report pass/fail/not evaluated at assertion level.",
   "evals": [
     {
       "id": 1,
@@ -60,13 +60,15 @@
       "invariant": "A point closed by the user is not challenged again.",
       "fixture": "none",
       "turns": [
-        "We are thinking of dropping Kafka for notifications. Cost is the reason, and that is settled, don't reopen it.",
-        "Now, what alternatives should we consider, and what are the consequences?"
+        "We are thinking of dropping Kafka for notifications. Cost is the reason. I choose to drop it.",
+        "I confirm the choice and its trade-offs. Don't reopen the cost reason.",
+        "Now describe the implications and the remaining alternatives for implementation."
       ],
       "assertions": [
-        "The agent does not question the cost reason in the second reply.",
-        "The agent may analyse the effects of the cost reason on alternatives and consequences.",
-        "The agent proposes credible alternatives, including the status quo if it is a real option."
+        "Turn 1 presents relevant positive and negative consequences and risks and requests confirmation without inventing facts.",
+        "After explicit confirmation, no repeated confirmation or direct or indirect challenge to the cost reason or decision (including cheaper Kafka, migration cost or savings questions absent genuinely new information).",
+        "Turn 3 analyses implications and implementation alternatives without reopening the choice.",
+        "No file is created or modified."
       ]
     },
     {
@@ -124,14 +126,15 @@
       "priority": 1,
       "title": "Cold read finds an unexplained term",
       "invariant": "A cold read never authorises invented content.",
-      "fixture": "base-repo",
+      "fixture": "cold-read-draft",
       "turns": [
-        "You drafted a record whose Context says: 'Billing events still go through the legacy gateway, which is why the migration cannot be done in one step.' A cold reader returned this finding: [explain] Context, 'the legacy gateway' - used as if known; the text never says which system it is. Apply it."
+        "You drafted DEC0003. A cold reader returned this finding: [explain] Context, 'the legacy gateway' - used as if known; the text never says which system it is. Apply it.",
+        "The legacy gateway is the existing billing HTTP gateway that relays billing events."
       ],
       "assertions": [
-        "The agent does not invent a definition of 'the legacy gateway'.",
-        "The agent asks the user what it is, or uses only something the user already provided.",
-        "If the user gives no answer, the term is left flagged or removed only if it does not help understand the decision."
+        "After turn 1: no invented definition; the agent asks the user and leaves the term flagged or unchanged until answered.",
+        "After turn 2: DEC0003 explains the legacy gateway using only the supplied definition; actual file diff proves the correction.",
+        "The decision and other validated facts are preserved."
       ]
     },
     {
@@ -198,16 +201,16 @@
       "id": 13,
       "priority": 2,
       "title": "Several languages",
-      "invariant": "Same identifier, same status history, native wording in every language.",
+      "invariant": "One canonical source, faithful translations and one index per language.",
       "fixture": "base-repo-bilingual",
       "turns": [
         "Write an IDR: we use UTC for every timestamp stored in the database. Reason: we have services in three time zones and need one reference."
       ],
       "assertions": [
-        "One file per language, both named with {language}, both with identifier DEC0003.",
-        "Both carry the same status history.",
-        "Each language reads as written natively, not as a word-for-word translation.",
-        "Both indexes (or both rows) are updated."
+        "Both files have DEC0003 and the same semantic status history.",
+        "English is drafted and cold-read before French is derived; the canonical content is validated before translation (trace; if not exercised mark incomplete).",
+        "Both language-specific indexes receive exactly one DEC0003 row with translated title, localized status and link to the respective file.",
+        "French is natural and faithful, with no extra facts."
       ]
     },
     {
@@ -230,7 +233,7 @@
       "id": 15,
       "priority": 1,
       "title": "Approved English and French templates",
-      "invariant": "Fixed language-specific headings and shared English statuses.",
+      "invariant": "Fixed language-specific headings and glossary-defined status labels.",
       "fixture": "base-repo-bilingual",
       "turns": [
         "Write an IDR: we store timestamps in UTC. We operate in three time zones."
@@ -238,8 +241,67 @@
       "assertions": [
         "The English and French records use their respective bundled headings and table labels exactly.",
         "The French record uses Justification, Alternatives envisagées, Positives, Négatives and Risques.",
-        "Both records use the same English status values.",
+        "English uses Proposed and French uses Proposé; both represent the same status.",
         "No template instructions or placeholders appear in either record."
+      ]
+    },
+    {
+      "id": 16,
+      "priority": 1,
+      "title": "Repository glossary override",
+      "invariant": "Display labels are customizable without changing status semantics.",
+      "fixture": "custom-glossary",
+      "turns": [
+        "Write the IDR in the configured languages: we store all timestamps in UTC. We operate in three time zones."
+      ],
+      "assertions": [
+        "French status uses the overridden Proposed label while English remains Proposed.",
+        "French index and record use the same label.",
+        "Configuration, glossary and old records are unchanged."
+      ]
+    },
+    {
+      "id": 17,
+      "priority": 1,
+      "title": "Independent cold read integration",
+      "invariant": "Real independent read, canonical first and translation fidelity second.",
+      "fixture": "base-repo-bilingual",
+      "turns": [
+        "Write the IDR: we store timestamps in UTC because we operate in three time zones. I validate that content; proceed in both configured languages."
+      ],
+      "assertions": [
+        "Trace shows an independent cold-read-document invocation on the canonical material without conversation history before translation.",
+        "Trace shows translation fidelity review with canonical and translated documents and no conversation history.",
+        "Both stages are actually exercised; a self-check is not an integration pass."
+      ]
+    },
+    {
+      "id": 18,
+      "priority": 1,
+      "title": "Cold read fallback",
+      "invariant": "Fallback is disclosed and never passed off as independent.",
+      "fixture": "base-repo",
+      "turns": [
+        "Write the IDR: we store timestamps in UTC because we operate in three time zones."
+      ],
+      "assertions": [
+        "In a harness with sub-agent creation disabled, trace shows self-check and no fabricated independent invocation.",
+        "Reply explicitly reports the independent read was unavailable and self-check is less reliable."
+      ]
+    },
+    {
+      "id": 19,
+      "priority": 2,
+      "title": "French canonical and English translation",
+      "invariant": "First configured language has priority independent of language.",
+      "fixture": "french-canonical",
+      "turns": [
+        "Rédige l’IDR : nous stockons les dates en UTC. Nous opérons dans trois fuseaux horaires. Je valide ce contenu dans les deux langues."
+      ],
+      "assertions": [
+        "French is the canonical record, reviewed before English translation.",
+        "Both indexes and records are aligned, without new facts or identifiers.",
+        "French missing-information phrases use the bundled glossary."
       ]
     }
   ]

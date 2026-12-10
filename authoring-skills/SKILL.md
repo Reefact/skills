@@ -34,7 +34,8 @@ questions before writing. Do not guess what the user has not said.
 4. **Validate** with `python3 scripts/validate_skill.py <skill-folder>` and fix every error.
    Rules: [references/specification.md](references/specification.md).
 5. **Run the evals** with the skill, compare with the baseline, and read the transcripts, not
-   only the results. Rerun failures and borderline passes: one run proves little.
+   only the results. Rerun failures and borderline passes: one run proves little. Follow the evidence protocol in
+   [references/evaluation.md](references/evaluation.md); distinguish failures from checks not exercised.
 6. **Iterate on evidence only.** Each change answers an observed failure; each failure becomes
    a permanent scenario.
 
@@ -53,7 +54,8 @@ questions before writing. Do not guess what the user has not said.
 Find the scenario or the transcript that shows the failure. Locate the sentence that caused it:
 an ambiguous escape clause, an inference the skill never forbade, an instruction that conflicts
 with another. Change that sentence, rerun the failing scenario several times, then the others.
-Write down what the failure was and what the rerun showed.
+Write down what the failure was and what the rerun showed. Verify fixtures and capture evidence
+per turn; do not claim dependent-skill integration when only a fallback ran.
 
 ## Rules for every skill written here
 
