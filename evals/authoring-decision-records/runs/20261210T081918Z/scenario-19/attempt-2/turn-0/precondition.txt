@@ -1,0 +1,1 @@
+fixture=french-canonical files=7 config=yes

@@ -1,0 +1,2 @@
+fixture=custom-glossary files=8 config=yes
+VARIANT (not the fixture in evals.json): docs/decisions/glossary.fr.yaml overridden to statuses.proposed: "Brouillon" to make the merge observable

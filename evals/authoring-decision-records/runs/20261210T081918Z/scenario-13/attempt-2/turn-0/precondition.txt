@@ -1,0 +1,1 @@
+fixture=base-repo-bilingual files=7 config=yes
