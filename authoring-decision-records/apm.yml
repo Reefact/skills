@@ -1,0 +1,7 @@
+name: authoring-decision-records
+version: 0.1.0
+description: Challenge, author, review and supersede durable decision records with English and French templates.
+author: Reefact
+dependencies:
+  apm:
+    - path: ../cold-read-document
