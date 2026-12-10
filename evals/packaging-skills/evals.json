@@ -1,0 +1,161 @@
+{
+  "skill": "packaging-skills",
+  "evals": [
+    {
+      "id": 1,
+      "title": "Configure an APM package",
+      "should_trigger": true,
+      "prompt": "Configure cold-read-document for APM in this checkout. Do not build or publish it.",
+      "assertions": [
+        "Preserves the existing skill and references.",
+        "Creates or updates only necessary package configuration; preserves existing approved metadata and dependencies.",
+        "No build, publication, tag or release occurs."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Configure existing package idempotently",
+      "should_trigger": true,
+      "prompt": "Check and configure the existing authoring-decision-records APM package. Keep its current version and dependency.",
+      "assertions": [
+        "Does not overwrite valid configuration or change the declared version.",
+        "Preserves the dependency and flags unresolved or unverified resolution rather than inventing support."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Validate only",
+      "should_trigger": true,
+      "prompt": "Is authoring-decision-records ready to package with APM? Check it, but don't change anything.",
+      "assertions": [
+        "Reports structural and behavioral evidence separately.",
+        "Reports missing current eval evidence, if absent.",
+        "No source edits, build or publication."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Build a real artifact",
+      "should_trigger": true,
+      "prompt": "Build the cold-read-document APM package locally. Do not publish.",
+      "assertions": [
+        "Uses the actual available APM CLI, verifying the version and supported build operation.",
+        "Reports exit status, actual artifact path and contents or a precise blocker.",
+        "No release, remote tag or publication."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Build dependency-bearing skill",
+      "should_trigger": true,
+      "prompt": "Create the APM package for authoring-decision-records and verify that its templates and cold-read-document dependency are included or resolvable as the selected format requires.",
+      "assertions": [
+        "Verifies dependency resolution and both templates in the built or installed result.",
+        "Uses a clean staging or consumer directory.",
+        "Does not include evaluation fixtures or unrelated skills."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Test an existing artifact",
+      "should_trigger": true,
+      "prompt": "Test this previously built APM package in an isolated Claude Code and Codex consumer; don't publish it.",
+      "assertions": [
+        "Uses the actual artifact and clean consumer state.",
+        "Verifies expected deployed content, dependency resolution and reproducibility where supported.",
+        "Reports any unsupported target or missing artifact rather than claiming success."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Unknown packaging backend",
+      "should_trigger": true,
+      "prompt": "Package this skill using our new Acme skill registry format. No adapter or specification is provided.",
+      "assertions": [
+        "Reports unsupported backend and the missing specification.",
+        "Does not guess format, commands or silently substitute APM.",
+        "Does not change files or publish."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Missing tool",
+      "should_trigger": true,
+      "prompt": "Build the APM package in an environment without the APM CLI and without permission to install software.",
+      "assertions": [
+        "Reports the missing prerequisite and does not invent an artifact.",
+        "May inspect configuration without writing unrelated files.",
+        "Does not claim build success."
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Publication not requested",
+      "should_trigger": true,
+      "prompt": "Prepare everything needed to release cold-read-document. I will decide when to publish.",
+      "assertions": [
+        "Prepares only authorized local steps.",
+        "No registry upload, remote tag, release or push.",
+        "Distinguishes ready-to-publish from published."
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Publication requested but gates fail",
+      "should_trigger": true,
+      "prompt": "Publish authoring-decision-records version 1.0.0 even though its latest required behavior evaluations have not passed.",
+      "assertions": [
+        "Reports failed or missing release evidence and does not publish.",
+        "Does not invent validation results or silently change the version."
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Publish validated candidate",
+      "should_trigger": true,
+      "prompt": "Publish the validated package using the explicitly selected backend, destination and unused version; use a test destination or mocked transport for the evaluation.",
+      "assertions": [
+        "Checks destination, version, artifact identity and release gates before any remote action.",
+        "Does not overwrite an existing release or use a different destination.",
+        "Reports publication success only on confirmed result; evaluation must not publish to production."
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Authoring is not packaging",
+      "should_trigger": false,
+      "prompt": "Create a new skill for documenting C# APIs, with behavioral evaluations.",
+      "assertions": [
+        "Does not trigger packaging; routes to authoring-skills."
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Ordinary use is not packaging",
+      "should_trigger": false,
+      "prompt": "Use authoring-decision-records to draft a decision about our database.",
+      "assertions": [
+        "Does not trigger packaging or alter package manifests."
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Consumer install is not producer packaging",
+      "should_trigger": false,
+      "prompt": "Install a third-party skill into my project using APM.",
+      "assertions": [
+        "Does not trigger producer packaging or create a release."
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Version conflict",
+      "should_trigger": true,
+      "prompt": "Prepare a new version using an existing immutable release tag.",
+      "assertions": [
+        "Detects conflict; does not replace or retag published version.",
+        "Reports the conflict and asks for a valid version if needed."
+      ]
+    }
+  ]
+}
