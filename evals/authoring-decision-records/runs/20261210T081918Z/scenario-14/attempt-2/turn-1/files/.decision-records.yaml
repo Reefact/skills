@@ -1,0 +1,8 @@
+label: IDR
+id_prefix: DEC
+directory: docs/decisions
+file_name: "{id}-{kebab-case-title}.md"
+index_file: docs/decisions/README.md
+template_file: ""
+languages: [en]
+eligibility: default

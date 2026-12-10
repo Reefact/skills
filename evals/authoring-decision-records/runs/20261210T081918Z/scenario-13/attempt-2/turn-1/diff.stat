@@ -1,0 +1,5 @@
+ ...003-store-every-database-timestamp-in-utc.en.md | 39 ++++++++++++++++++++++
+ ...003-store-every-database-timestamp-in-utc.fr.md | 37 ++++++++++++++++++++
+ docs/decisions/README.en.md                        |  1 +
+ docs/decisions/README.fr.md                        |  1 +
+ 4 files changed, 78 insertions(+)

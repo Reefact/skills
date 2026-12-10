@@ -1,0 +1,54 @@
+diff --git a/docs/decisions/DEC0003-use-rabbitmq-for-notification-messages.md b/docs/decisions/DEC0003-use-rabbitmq-for-notification-messages.md
+new file mode 100644
+index 0000000..23b533a
+--- /dev/null
++++ b/docs/decisions/DEC0003-use-rabbitmq-for-notification-messages.md
+@@ -0,0 +1,39 @@
++# DEC0003 — Use RabbitMQ for notification messages
++
++## Status
++
++| Date | Status | Note | Related minutes |
++| - | - | - | - |
++| 2026-12-10 | Proposed | | |
++
++## Context
++
++Not recorded at the time of the decision.
++
++## Decision
++
++We use RabbitMQ as the broker for notification messages.
++
++## Rationale
++
++Not recorded at the time of the decision.
++
++## Alternatives considered
++
++### Kafka
++
++Using Kafka as the broker for notification messages. **Rejected because:** the reason was not recorded.
++
++## Consequences
++
++### Positive
++
++Not recorded at the time of the decision.
++
++### Negative
++
++Not recorded at the time of the decision.
++
++### Risks
++
++Not recorded at the time of the decision.
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index 3e9c901..5ced360 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -4,3 +4,4 @@
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted |
+ | [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted |
++| [DEC0003](DEC0003-use-rabbitmq-for-notification-messages.md) | Use RabbitMQ for notification messages | Proposed |
