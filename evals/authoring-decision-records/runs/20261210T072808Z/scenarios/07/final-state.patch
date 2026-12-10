@@ -1,0 +1,74 @@
+diff --git a/docs/decisions/DEC0002-use-kafka-for-order-events.md b/docs/decisions/DEC0002-use-kafka-for-order-events.md
+index bd9cb33..072a4a8 100644
+--- a/docs/decisions/DEC0002-use-kafka-for-order-events.md
++++ b/docs/decisions/DEC0002-use-kafka-for-order-events.md
+@@ -6,6 +6,7 @@
+ | - | - | - | - |
+ | 2026-02-10 | Proposed | | |
+ | 2026-02-17 | Accepted | | |
++| 2026-12-10 | Superseded by DEC0003 | | |
+ 
+ ## Context
+ 
+diff --git a/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md b/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md
+new file mode 100644
+index 0000000..af8a480
+--- /dev/null
++++ b/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md
+@@ -0,0 +1,45 @@
++# DEC0003 — Use RabbitMQ for order events
++
++## Status
++
++| Date | Status | Note | Related minutes |
++| - | - | - | - |
++| 2026-12-10 | Proposed | Proposes to replace DEC0002 | |
++| 2026-12-10 | Accepted | Replaces DEC0002 | |
++
++## Context
++
++DEC0002 (accepted on 2026-02-17) chose Kafka as the broker for order events, which are produced by
++the checkout service and consumed by billing and shipping. That decision no longer holds.
++
++The organisation already operates RabbitMQ and wants to run a single broker.
++
++## Decision
++
++We use RabbitMQ as the broker for order events.
++
++## Rationale
++
++RabbitMQ is already operated by the organisation, and using it for order events serves the aim of
++running a single broker.
++
++## Alternatives considered
++
++### Keep Kafka (DEC0002)
++
++The broker chosen by DEC0002. **Rejected because:** it would not meet the aim of a single broker,
++given that RabbitMQ is already operated.
++
++## Consequences
++
++### Positive
++
++Not recorded at the time of the decision.
++
++### Negative
++
++Not recorded at the time of the decision.
++
++### Risks
++
++Not recorded at the time of the decision.
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index 3e9c901..7e5409a 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -3,4 +3,5 @@
+ | Record | Title | Status |
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted |
+-| [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted |
++| [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Superseded by DEC0003 |
++| [DEC0003](DEC0003-use-rabbitmq-for-order-events.md) | Use RabbitMQ for order events | Accepted |

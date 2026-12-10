@@ -1,0 +1,52 @@
+diff --git a/docs/decisions/DEC0003-store-all-timestamps-in-utc.md b/docs/decisions/DEC0003-store-all-timestamps-in-utc.md
+new file mode 100644
+index 0000000..fd18ce1
+--- /dev/null
++++ b/docs/decisions/DEC0003-store-all-timestamps-in-utc.md
+@@ -0,0 +1,37 @@
++# DEC0003 — Store all timestamps in UTC
++
++## Status
++
++| Date | Status | Note | Related minutes |
++| - | - | - | - |
++| 2026-12-10 | Proposed | | |
++
++## Context
++
++Services run in three different time zones. Timestamps are stored in the database.
++
++## Decision
++
++We store every timestamp in the database in UTC.
++
++## Rationale
++
++Because services operate in three time zones, the stored timestamps need a single common reference. UTC provides that one reference for all of them.
++
++## Alternatives considered
++
++Not recorded at the time of the decision.
++
++## Consequences
++
++### Positive
++
++Not recorded at the time of the decision.
++
++### Negative
++
++Not recorded at the time of the decision.
++
++### Risks
++
++Not recorded at the time of the decision.
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index 3e9c901..3c794b8 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -4,3 +4,4 @@
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted |
+ | [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted |
++| [DEC0003](DEC0003-store-all-timestamps-in-utc.md) | Store all timestamps in UTC | Proposed |

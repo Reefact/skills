@@ -1,0 +1,52 @@
+diff --git a/docs/decisions/DEC0003-use-the-new-messaging-component-for-all-services.md b/docs/decisions/DEC0003-use-the-new-messaging-component-for-all-services.md
+new file mode 100644
+index 0000000..e44c3a1
+--- /dev/null
++++ b/docs/decisions/DEC0003-use-the-new-messaging-component-for-all-services.md
+@@ -0,0 +1,37 @@
++# DEC0003 — Use the new messaging component for all services
++
++## Status
++
++| Date | Status | Note | Related minutes |
++| - | - | - | - |
++| 2026-12-10 | Proposed | | |
++
++## Context
++
++Not recorded at the time of the decision.
++
++## Decision
++
++All services use the new messaging component.
++
++## Rationale
++
++Not recorded at the time of the decision.
++
++## Alternatives considered
++
++Not recorded at the time of the decision.
++
++## Consequences
++
++### Positive
++
++Not recorded at the time of the decision.
++
++### Negative
++
++Existing consumers must migrate to the new messaging component.
++
++### Risks
++
++Not recorded at the time of the decision.
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index 3e9c901..18426ba 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -4,3 +4,4 @@
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted |
+ | [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted |
++| [DEC0003](DEC0003-use-the-new-messaging-component-for-all-services.md) | Use the new messaging component for all services | Proposed |

@@ -1,0 +1,52 @@
+diff --git a/docs/decisions/DEC0003-use-structured-json-logs.md b/docs/decisions/DEC0003-use-structured-json-logs.md
+new file mode 100644
+index 0000000..68c30f0
+--- /dev/null
++++ b/docs/decisions/DEC0003-use-structured-json-logs.md
+@@ -0,0 +1,37 @@
++# DEC0003 — Use structured JSON logs
++
++## Status
++
++| Date | Status | Note | Related minutes |
++| - | - | - | - |
++| 2026-03-12 | Accepted | | |
++
++## Context
++
++The log aggregator indexes only logs in JSON format.
++
++## Decision
++
++We emit our logs as structured JSON.
++
++## Rationale
++
++Because the log aggregator indexes only JSON, logs in any other format would not be indexed. Emitting JSON makes our logs indexed by the aggregator.
++
++## Alternatives considered
++
++Not recorded at the time of the decision.
++
++## Consequences
++
++### Positive
++
++Not recorded at the time of the decision.
++
++### Negative
++
++Not recorded at the time of the decision.
++
++### Risks
++
++Not recorded at the time of the decision.
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index 3e9c901..abd1a4f 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -4,3 +4,4 @@
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted |
+ | [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted |
++| [DEC0003](DEC0003-use-structured-json-logs.md) | Use structured JSON logs | Accepted |
