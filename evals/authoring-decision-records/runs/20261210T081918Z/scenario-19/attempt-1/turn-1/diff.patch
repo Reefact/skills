@@ -1,0 +1,104 @@
+diff --git a/docs/decisions/DEC0003-store-dates-in-utc.en.md b/docs/decisions/DEC0003-store-dates-in-utc.en.md
+new file mode 100644
+index 0000000..7e64195
+--- /dev/null
++++ b/docs/decisions/DEC0003-store-dates-in-utc.en.md
+@@ -0,0 +1,37 @@
++# DEC0003 — Store dates in UTC
++
++## Status
++
++| Date | Status | Note | Related minutes |
++| - | - | - | - |
++| 2026-12-10 | Proposed | | |
++
++## Context
++
++We operate in three time zones.
++
++## Decision
++
++We store dates in UTC.
++
++## Rationale
++
++Not recorded at the time of the decision.
++
++## Alternatives considered
++
++Not recorded at the time of the decision.
++
++## Consequences
++
++### Positive
++
++Not recorded at the time of the decision.
++
++### Negative
++
++Not recorded at the time of the decision.
++
++### Risks
++
++Not recorded at the time of the decision.
+diff --git a/docs/decisions/DEC0003-store-dates-in-utc.fr.md b/docs/decisions/DEC0003-store-dates-in-utc.fr.md
+new file mode 100644
+index 0000000..3491e89
+--- /dev/null
++++ b/docs/decisions/DEC0003-store-dates-in-utc.fr.md
+@@ -0,0 +1,37 @@
++# DEC0003 — Stocker les dates en UTC
++
++## Statut
++
++| Date | Statut | Note | Compte rendu associé |
++| - | - | - | - |
++| 2026-12-10 | Proposé | | |
++
++## Contexte
++
++Nous opérons dans trois fuseaux horaires.
++
++## Décision
++
++Nous stockons les dates en UTC.
++
++## Justification
++
++Non consigné au moment de la décision.
++
++## Alternatives envisagées
++
++Non consigné au moment de la décision.
++
++## Conséquences
++
++### Positives
++
++Non consigné au moment de la décision.
++
++### Négatives
++
++Non consigné au moment de la décision.
++
++### Risques
++
++Non consigné au moment de la décision.
+diff --git a/docs/decisions/README.en.md b/docs/decisions/README.en.md
+index 3de83c7..6a13cb8 100644
+--- a/docs/decisions/README.en.md
++++ b/docs/decisions/README.en.md
+@@ -4,3 +4,4 @@
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.en.md) | Use a single relational database | Accepted |
+ | [DEC0002](DEC0002-use-kafka-for-order-events.en.md) | Use Kafka for order events | Accepted |
++| [DEC0003](DEC0003-store-dates-in-utc.en.md) | Store dates in UTC | Proposed |
+diff --git a/docs/decisions/README.fr.md b/docs/decisions/README.fr.md
+index 39f324c..68478d9 100644
+--- a/docs/decisions/README.fr.md
++++ b/docs/decisions/README.fr.md
+@@ -4,3 +4,4 @@
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.fr.md) | Utiliser une seule base de données relationnelle | Accepté |
+ | [DEC0002](DEC0002-use-kafka-for-order-events.fr.md) | Utiliser Kafka pour les événements de commande | Accepté |
++| [DEC0003](DEC0003-store-dates-in-utc.fr.md) | Stocker les dates en UTC | Proposé |

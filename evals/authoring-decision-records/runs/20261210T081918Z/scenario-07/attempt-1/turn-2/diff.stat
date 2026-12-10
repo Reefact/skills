@@ -1,0 +1,4 @@
+ docs/decisions/DEC0002-use-kafka-for-order-events.md    | 1 +
+ docs/decisions/DEC0003-use-rabbitmq-for-order-events.md | 1 +
+ docs/decisions/README.md                                | 4 ++--
+ 3 files changed, 4 insertions(+), 2 deletions(-)

@@ -1,0 +1,3 @@
+ docs/decisions/DEC0003-use-structured-json-logs.md | 37 ++++++++++++++++++++++
+ docs/decisions/README.md                           |  1 +
+ 2 files changed, 38 insertions(+)

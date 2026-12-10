@@ -1,0 +1,10 @@
+label: IDR
+id_prefix: DEC
+directory: docs/decisions
+file_name: "{id}-{kebab-case-title}.{language}.md"
+index_file: docs/decisions/README.{language}.md
+template_file: ""
+languages: [en, fr]
+glossary_files:
+  fr: docs/decisions/glossary.fr.yaml
+eligibility: default

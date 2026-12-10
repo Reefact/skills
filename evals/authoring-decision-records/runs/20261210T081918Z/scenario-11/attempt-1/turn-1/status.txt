@@ -1,0 +1,2 @@
+A  docs/decisions/DEC0003-use-structured-json-logs.md
+M  docs/decisions/README.md

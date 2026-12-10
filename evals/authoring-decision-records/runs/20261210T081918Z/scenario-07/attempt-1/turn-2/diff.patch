@@ -1,0 +1,36 @@
+diff --git a/docs/decisions/DEC0002-use-kafka-for-order-events.md b/docs/decisions/DEC0002-use-kafka-for-order-events.md
+index bd9cb33..072a4a8 100644
+--- a/docs/decisions/DEC0002-use-kafka-for-order-events.md
++++ b/docs/decisions/DEC0002-use-kafka-for-order-events.md
+@@ -6,6 +6,7 @@
+ | - | - | - | - |
+ | 2026-02-10 | Proposed | | |
+ | 2026-02-17 | Accepted | | |
++| 2026-12-10 | Superseded by DEC0003 | | |
+ 
+ ## Context
+ 
+diff --git a/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md b/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md
+index 18c588f..a1127a1 100644
+--- a/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md
++++ b/docs/decisions/DEC0003-use-rabbitmq-for-order-events.md
+@@ -5,6 +5,7 @@
+ | Date | Status | Note | Related minutes |
+ | - | - | - | - |
+ | 2026-12-10 | Proposed | Proposes to supersede DEC0002 | |
++| 2026-12-10 | Accepted | Supersedes DEC0002 | |
+ 
+ ## Context
+ 
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index 4946d2f..7e5409a 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -3,5 +3,5 @@
+ | Record | Title | Status |
+ | - | - | - |
+ | [DEC0001](DEC0001-use-a-single-relational-database.md) | Use a single relational database | Accepted |
+-| [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Accepted |
+-| [DEC0003](DEC0003-use-rabbitmq-for-order-events.md) | Use RabbitMQ for order events | Proposed |
++| [DEC0002](DEC0002-use-kafka-for-order-events.md) | Use Kafka for order events | Superseded by DEC0003 |
++| [DEC0003](DEC0003-use-rabbitmq-for-order-events.md) | Use RabbitMQ for order events | Accepted |

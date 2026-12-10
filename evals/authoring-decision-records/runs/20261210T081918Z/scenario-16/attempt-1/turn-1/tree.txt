@@ -1,0 +1,10 @@
+.decision-records.yaml
+docs/decisions/DEC0001-use-a-single-relational-database.en.md
+docs/decisions/DEC0001-use-a-single-relational-database.fr.md
+docs/decisions/DEC0002-use-kafka-for-order-events.en.md
+docs/decisions/DEC0002-use-kafka-for-order-events.fr.md
+docs/decisions/DEC0003-store-all-timestamps-in-utc.en.md
+docs/decisions/DEC0003-store-all-timestamps-in-utc.fr.md
+docs/decisions/README.en.md
+docs/decisions/README.fr.md
+docs/decisions/glossary.fr.yaml

@@ -1,0 +1,3 @@
+ ...C0003-use-rabbitmq-for-notification-messages.md | 42 ++++++++++++++++++++++
+ docs/decisions/README.md                           |  1 +
+ 2 files changed, 43 insertions(+)

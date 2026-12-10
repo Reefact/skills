@@ -1,0 +1,13 @@
+diff --git a/docs/decisions/DEC0003-migrate-billing-in-stages.md b/docs/decisions/DEC0003-migrate-billing-in-stages.md
+index 5683da3..a70016a 100644
+--- a/docs/decisions/DEC0003-migrate-billing-in-stages.md
++++ b/docs/decisions/DEC0003-migrate-billing-in-stages.md
+@@ -8,7 +8,7 @@
+ 
+ ## Context
+ 
+-Billing events still go through the legacy gateway, which is why the migration cannot be done in one step.
++Billing events still go through the legacy gateway, the existing billing HTTP gateway that relays billing events, which is why the migration cannot be done in one step.
+ 
+ ## Decision
+ 

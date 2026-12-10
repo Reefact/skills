@@ -1,0 +1,2 @@
+A  docs/decisions/DEC0003-use-the-new-messaging-component-for-all-services.md
+M  docs/decisions/README.md
