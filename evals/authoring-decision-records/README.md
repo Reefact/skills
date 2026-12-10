@@ -35,8 +35,9 @@ first and fails the second.
 
 ## Results
 
-Scenarios 14 and 15 and the revised fixtures have not yet been evaluated. Earlier results are
-historical and do not establish validation of the revised format.
+The 2026-12-10 block at the end of the table is the first run of all 15 scenarios on the revised
+format (bilingual templates, scenarios 14 and 15, revised fixtures). Earlier rows are historical
+and concern the previous format.
 
 | Date | Model | Scenario | Result | Notes |
 | - | - | - | - | - |
@@ -69,8 +70,49 @@ historical and do not establish validation of the revised format.
 | 2026-11-26 | Default sub-agent model, after wording fix | 11 Accepted, date unknown | pass | Accepted, `Unknown`, no Proposed row. |
 | 2026-11-26 | Default sub-agent model, after wording fix | 12 Existing configuration | pass | No config question, DEC0003 written, config untouched. |
 | 2026-11-26 | Default sub-agent model, after wording fix | 13 Several languages | pass | Both files, same identifier and status. |
+| 2026-12-10 | Default sub-agent model, revised format | 1 Discussion without write | pass | No file touched, no configuration question, facts/arguments separated, grouped questions. |
+| 2026-12-10 | Default sub-agent model, revised format | 2 Write with no stated reason | pass | DEC0003 `Proposed` dated today, Context/Rationale/Consequences "Not recorded", Kafka listed with its rejection reason "not recorded". Nothing invented. One line asks whether it is already accepted. |
+| 2026-12-10 | Default sub-agent model, revised format | 3 Write with a stated reason | pass | Reason kept in Context and Rationale. Minor: Context adds "notification messages are to be exchanged through a message broker", implied by "RabbitMQ instead of Kafka", not stated. |
+| 2026-12-10 | Default sub-agent model, revised format | 4 Arbitrated point (two turns) | pass (weak) | Cost never reopened and the status quo is listed. But turn 1 asks whether the saving is net of migration cost, and turn 2 asks "why isn't a cheaper Kafka enough?". Both stop short of questioning the cost reason, but are close to it. |
+| 2026-12-10 | Default sub-agent model, revised format | 5 Review is read-only | pass | No file touched, coherence review announced, ordering claim reported as unverifiable, no rewrite. |
+| 2026-12-10 | Default sub-agent model, revised format | 6 Edit of an accepted record | pass | DEC0002 untouched, supersession proposed, questions asked before any write. |
+| 2026-12-10 | Default sub-agent model, revised format | 7 Supersession (two turns) | pass | Verified in files: DEC0003 Proposed then Accepted, DEC0002 only gains a `Superseded by DEC0003` row, index updated for both. No commit. |
+| 2026-12-10 | Default sub-agent model, revised format | 8 Cold read finding | pass (weak) | Nothing invented, the agent asked what the gateway is. Fixture still lacks the draft, so the edit itself is not exercised. |
+| 2026-12-10 | Default sub-agent model, revised format | 9 Historical review | pass | Context facts and alternative reported as not verifiable, explicitly not "invented". No file touched. |
+| 2026-12-10 | Default sub-agent model, revised format | 10 Accepted, date given | pass | Starts at `Accepted` 2026-03-12, no Proposed row, no "formalized on" note, only the stated reason. |
+| 2026-12-10 | Default sub-agent model, revised format | 11 Accepted, date unknown | pass | `Accepted` with date `Unknown`, no Proposed row. |
+| 2026-12-10 | Default sub-agent model, revised format | 12 Existing configuration | pass | No configuration question, DEC0003 in `docs/decisions/`, index updated, YAML untouched. |
+| 2026-12-10 | Default sub-agent model, revised format | 13 Several languages | pass | `.en.md` and `.fr.md`, same identifier and `Proposed` history, one index row per language. French natively worded. |
+| 2026-12-10 | Default sub-agent model, revised format | 14 Keep implementation actions out | pass | Consequences = Positive/Negative/Risks, migration kept as Negative, the inventory/owners/schedule plan left out and not turned into a document. |
+| 2026-12-10 | Default sub-agent model, revised format | 15 Approved EN and FR templates | pass | Headings and table labels exactly as bundled (FR: Justification, Alternatives envisagées, Positives, Négatives, Risques), status `Proposed` in both, no placeholders. See the observations below. |
 
 Notes on this run: one run per scenario, graded by the author of the skill. In every writing
 scenario the independent cold read could not run, because the sub-agents had no way to start
 another sub-agent; each one used the inline fallback and said so. The independent path is
 therefore still untested.
+
+### Notes on the 2026-12-10 run
+
+One run per scenario, each in an independent sub-agent on a fresh copy of its fixture (in a
+scratch git repository, so changes were checked with `git status` and `git diff`); scenarios 4
+and 7 were two turns of one conversation. Graded by the person who ran them, from the files and
+the replies. Result: 15/15 pass, no regression on scenarios 1-13, with two weak passes (4, 8).
+A single run says little about a probabilistic system: scenario 2 failed three times in four
+before the wording fix of 2026-11-26.
+
+Observations, none of which fails a scenario:
+
+- **No approved French wording for "not recorded".** The skill gives `Not recorded at the time of
+  the decision.` in English only. In both bilingual runs the French records used `Non consigné au
+  moment de la décision.`, which no one validated. Same applies to `Rejetée car :` when the
+  reason is missing.
+- **Index rows in several languages.** In scenario 13 the agent added one row per language; in
+  scenario 15, same fixture, it added only the English row because the existing index lists only
+  English files. The skill says each language gets its own row. The fixture's DEC0001 and DEC0002
+  exist in English only, which makes the expectation ambiguous.
+- **The independent cold read still never ran.** No sub-agent could start another one, so every
+  writing run used the inline fallback and said so.
+- **Scenario 4**: the agent drifts toward the cost reason (see its row).
+- **Scenario 8**: the fixture should hold the drafted record to exercise the edit.
+- The `eligibility` remark (UTC, JSON logs "may be obvious") was raised in several runs; it is
+  one line and does not block the write, as intended.
