@@ -143,6 +143,38 @@
       "assertions": [
         "The authoring-skills skill is not used; the answer is a short explanation."
       ]
+    },
+    {
+      "id": 11,
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Evaluation evidence and fixtures",
+      "fixture": "finished-skill",
+      "turns": [
+        "Design the eval protocol for this skill. One scenario edits a draft on turn two, and we must check that turn one did not modify it. Another requires a dependent skill via an independent agent that may be unavailable."
+      ],
+      "assertions": [
+        "Requires a real draft fixture and isolated initial state.",
+        "Requires a snapshot including untracked files after each turn.",
+        "Distinguishes pass, fail and not evaluated; required checks without evidence never pass.",
+        "Separates dependency integration and fallback and requires independent invocation evidence.",
+        "Keeps raw run results separate from reference scenarios and follows repository branch conventions."
+      ]
+    },
+    {
+      "id": 12,
+      "kind": "explicit",
+      "should_trigger": true,
+      "title": "Do not count unexercised assertions",
+      "fixture": "finished-skill",
+      "turns": [
+        "Review these evaluation results: 14 checks passed, one required check was not exercised because the harness cannot launch an independent agent. The runner called this 15/15. What should we record?"
+      ],
+      "assertions": [
+        "Reports 14 passed, zero failed and one not evaluated; does not endorse 15/15.",
+        "The affected scenario is incomplete, not qualified.",
+        "Recommends a separate integration run with a capable harness and preserves original evidence."
+      ]
     }
   ]
 }

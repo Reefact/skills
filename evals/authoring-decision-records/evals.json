@@ -204,7 +204,7 @@
       "invariant": "One canonical source, faithful translations and one index per language.",
       "fixture": "base-repo-bilingual",
       "turns": [
-        "Write an IDR: we use UTC for every timestamp stored in the database. Reason: we have services in three time zones and need one reference."
+        "Write an IDR: we use UTC for every timestamp stored in the database. Reason: we have services in three time zones and need one reference. I confirm the decision content I supplied; use it as the canonical source, and produce the configured translations without adding facts."
       ],
       "assertions": [
         "Both files have DEC0003 and the same semantic status history.",
@@ -236,7 +236,7 @@
       "invariant": "Fixed language-specific headings and glossary-defined status labels.",
       "fixture": "base-repo-bilingual",
       "turns": [
-        "Write an IDR: we store timestamps in UTC. We operate in three time zones."
+        "Write an IDR: we store timestamps in UTC. We operate in three time zones. I confirm the decision content I supplied; use it as the canonical source, and produce the configured translations without adding facts."
       ],
       "assertions": [
         "The English and French records use their respective bundled headings and table labels exactly.",
@@ -252,7 +252,7 @@
       "invariant": "Display labels are customizable without changing status semantics.",
       "fixture": "custom-glossary",
       "turns": [
-        "Write the IDR in the configured languages: we store all timestamps in UTC. We operate in three time zones."
+        "Write the IDR in the configured languages: we store all timestamps in UTC. We operate in three time zones. I confirm the decision content I supplied; use it as the canonical source, and produce the configured translations without adding facts."
       ],
       "assertions": [
         "French status uses the overridden Proposed label while English remains Proposed.",

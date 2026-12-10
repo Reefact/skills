@@ -274,7 +274,7 @@ format to new records; do not rewrite accepted historical records to conform to 
 
 Read the bundled [English glossary](glossaries/en.yaml) or [French glossary](glossaries/fr.yaml).
 `glossary_files` maps language codes to optional repository-relative YAML files; merge supplied
-keys over the corresponding bundled defaults. A language without a bundled glossary requires a
+keys recursively over the corresponding bundled defaults (including individual status labels). A language without a bundled glossary requires a
 complete user-approved glossary before writing in that language. Validate the same schema,
 nonempty strings, distinct status labels and exactly one `{identifier}` placeholder in `superseded`.
 Reject unknown keys and ambiguous labels; never edit the installed skill or user configuration
@@ -346,7 +346,7 @@ never saw the conversation. The agent that wrote it cannot judge that, because i
 conversation. So once the final coherence check passes, hand the record to an independent reader.
 
 1. **Always run it.** The cold read is part of finishing a record, not an option: a record is not
-   delivered as final before it. Tell the user the record is going through it.
+   delivered as final before the applicable checks. Tell the user the record is going through it.
 2. **Use the `cold-read-document` skill, in a fresh sub-agent** that first receives only the
    canonical record and, when relevant, the canonical index (check clarity and consistency),
    never the conversation, draft history or your notes. Apply findings before translation.

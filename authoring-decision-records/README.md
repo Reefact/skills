@@ -18,7 +18,7 @@ human.
 - **Exchange / challenge.** The default mode. The agent separates facts from arguments, spots
   inconsistencies and blind spots, proposes credible alternatives (the status quo included) and
   explores consequences and risks. It does not turn the target format into a questionnaire, and a
-  point the user closes is not reopened.
+  confirmed arbitration is not reopened after its consequences are presented and confirmed.
 - **Writing**, only on explicit request. It uses what was validated, in a strict format: status
   history, Context (facts), Decision (one sentence), Rationale (arguments), Alternatives
   considered, Consequences (Positive, Negative, Risks). Implementation plans belong elsewhere.
@@ -62,7 +62,7 @@ flowchart TD
 The record keeps the history of the *decision*. Git keeps the history of the *document*. Each
 status is a new row, dated the day that state was reached; the content of an accepted record is
 never rewritten. When the user confirms a decision was accepted but nobody knows when, the date is
-written `Unknown`; a date is never invented.
+written using the glossary's unknown-date label; a date is never invented.
 
 ```mermaid
 stateDiagram-v2
@@ -179,7 +179,7 @@ Replacing:
 - **A multi-file change is verified, not transactional.** The agent checks every file can be
   written before applying, but a failure midway can still leave a partial state, which it reports.
 - **Behaviour is probabilistic.** The evals in [`evals/authoring-decision-records/`](../evals/authoring-decision-records/README.md) describe the expected
-  behaviour and are meant to be run by hand; none has been run yet.
+  behaviour and are meant to be run by hand; this candidate revision has not yet been behaviourally qualified.
 - Provenance cannot be verified without the original sources. When reviewing an older record whose
   sources are unavailable, the skill reports claims it cannot check as unverifiable, not as
   invented.
