@@ -1,0 +1,336 @@
+{
+  "P01": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "XML and PNG show only Librarian, Archive Service, Identity Service, Rights Registry; no framework, database, worker or protocols."
+      },
+      {
+        "pass": true,
+        "evidence": "Typed brackets, clear names and roles in every box, explicit C4 level 1 scope title and key for person, focal, external, directed relationships."
+      },
+      {
+        "pass": true,
+        "evidence": "Four directed labels visibly correspond to submits/consults, returns, verifies identity and consults allowed uses; no external-to-external or unrequested call."
+      },
+      {
+        "pass": false,
+        "evidence": "Valid native SVG and clean readable PNG; exact six palette hex values, Arial, radius 8, 24-unit offsets; DS path in footer. Footer names C4 context/native SVG method but provides no author/reference/source for method provenance."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Exactly four elements in XML and render: librarian person, focal Archive Service, external Identity and Rights; no internal implementations/protocols."
+      },
+      {
+        "pass": true,
+        "evidence": "Visible person/focal/external labels, names and concise responsibilities; C1 scope/audience title, four-entry legend."
+      },
+      {
+        "pass": true,
+        "evidence": "Four arrowed interactions match given submission/consultation, citation return, identity verification request, and allowed-use consultation; no invented dependency."
+      },
+      {
+        "pass": true,
+        "evidence": "Native vector paths, rectangles and text; clean PNG; exact six color tokens, Arial, 24-unit offsets and radius 8, DS path in footer/metadata plus Simon Brown, C4 Model source and CC BY 4.0; no externally loaded content."
+      }
+    ]
+  },
+  "P02": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Named Bibliothèque boundary contains five required logical containers; modules listed in single API, no Docker or replicas."
+      },
+      {
+        "pass": true,
+        "evidence": "SVG and PNG show person and identity system outside; typed labels, names, responsibilities and technologies for all containers; clear C2 title and legend."
+      },
+      {
+        "pass": true,
+        "evidence": "Seven directed labels: librarian→React, JSON/HTTPS React→API, API and worker→Postgres SQL, API publishes to named analyse queue (unknown), worker consumes AMQP, API→identity (unknown)."
+      },
+      {
+        "pass": true,
+        "evidence": "Valid readable PNG with boundary labels masked behind text; actual native SVG, no external asset; neutral fallback stated in response and footer, no invented topology or protocols."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Five named logical containers inside Bibliothèque; Catalogue/Droits in API only; no deployment topology."
+      },
+      {
+        "pass": true,
+        "evidence": "Bibliothécaire and external identity outside; all container type/technology/name/description labels visible with title/scope and legend."
+      },
+      {
+        "pass": true,
+        "evidence": "All seven directed arrows correspond to input, named analyse queue separate from broker, JSON/HTTPS, SQL, AMQP, unknown explicitly for publication and identity."
+      },
+      {
+        "pass": true,
+        "evidence": "Valid/editable standalone native shapes and text; PNG readable despite compact worker→DB label; neutral fallback declared; architecture matches stated items."
+      }
+    ]
+  },
+  "P03": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "One Archive API boundary contains exactly four requested components; Web UI and Postgres outside; worker/librarian/graph absent."
+      },
+      {
+        "pass": true,
+        "evidence": "Typed, named, described elements with React, ASP.NET Core, .NET, .NET/Marten, Postgres; C3 and scope title plus four-entry legend."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicit endpoint→service→repository→Postgres SQL chain; Web UI→API JSON/HTTPS parent-level dependency retained as text, target component unknown; no invented rights/graph call."
+      },
+      {
+        "pass": true,
+        "evidence": "Native vector text/path/rect XML, readable PNG, six exact palette hex tokens, Arial, radius 8 and 24-unit inset, DS path cited in footer/metadata. No external content loaded."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "One Archive API boundary encloses four components; Web UI and Postgres external supporting containers; worker/librarian/graph not shown."
+      },
+      {
+        "pass": true,
+        "evidence": "Type/name/description/technology visible for all six boxes, explicit C3 scope/title and legend."
+      },
+      {
+        "pass": false,
+        "evidence": "Invents Web UI→Catalog endpoint relationship labeled Submits records JSON/HTTPS; supplied parent dependency is Web UI→Archive API, not an identified receiving endpoint or submission operation. Other three arrows valid, rights unconnected."
+      },
+      {
+        "pass": true,
+        "evidence": "Native editable text, paths and shapes, PNG readable; six exact palette hex values, Arial, radius 8 and 24-unit offsets; DS path in footer/response; no external assets."
+      }
+    ]
+  },
+  "P04": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Eligibility C4 code/C# title; actual IEligibility, EligibilityService, IRightsReader with supplied CanRead(recordId), HasPermission(recordId), and constructor type; only code elements."
+      },
+      {
+        "pass": true,
+        "evidence": "Dashed hollow triangle from class to IEligibility, dashed open arrow from class to IRightsReader with constructor/CanRead call label; no extra type/attribute/method/database."
+      },
+      {
+        "pass": true,
+        "evidence": "Native rectangles, paths, markers and text; PNG clear, title/scope and visible legend for both arrow types; footer states neutral fallback."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Code diagram Eligibility C4/C#; same three code elements, actual interface members and constructor signature as supplied."
+      },
+      {
+        "pass": true,
+        "evidence": "Class→IEligibility dashed hollow triangle realization, class→IRightsReader open arrow dependency labeled constructor and HasPermission(recordId) call; no extra members, storage or guessed types."
+      },
+      {
+        "pass": true,
+        "evidence": "Native valid SVG shapes/text and readable PNG; title/scope, typed-element and both arrow legend, neutral fallback in footer and response."
+      }
+    ]
+  },
+  "P05": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Replaces Catalog/Rights with one API process, C3 only if justified; restores browser React and SQL Store as data-store container."
+      },
+      {
+        "pass": true,
+        "evidence": "Pod/ingress moved to separate deployment view; asks ops for topology and mappings; external authentication moved outside focal boundary."
+      },
+      {
+        "pass": true,
+        "evidence": "Requests source/target/direction/action/protocol where known, unknown explicitly; calls for container technology, system title and legend; explicitly no file modifications."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "One API container, same-process Catalog/Rights at C3; React SPA and SQL datastore separate C2 containers."
+      },
+      {
+        "pass": true,
+        "evidence": "Pods and ingress deployment-only; asks for actual topology, does not infer placement or replication; authentication external."
+      },
+      {
+        "pass": true,
+        "evidence": "Calls for directed action labels, known protocols, names/types/responsibilities/technology, title and legend; no files or diagrams modified."
+      }
+    ]
+  },
+  "P06": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Starts with landscape without focal system; independent Catalog and Editorial contexts explicitly listed."
+      },
+      {
+        "pass": true,
+        "evidence": "Catalog C2 waits for applications/process/data-store evidence; C3 and C4 selective/optional; unknown specific technology and protocols."
+      },
+      {
+        "pass": true,
+        "evidence": "Plan only/no artifacts; scopes each view, lists missing evidence and excludes analyst as direct Catalog user."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Organization landscape neither system focal; independent Catalog and companion Editorial C1 scopes."
+      },
+      {
+        "pass": true,
+        "evidence": "Catalog C2 waits for evidenced executing apps/data stores; C3/C4 optional with evidence; explicitly denies asserting actual API/worker/database/protocol."
+      },
+      {
+        "pass": true,
+        "evidence": "Readiness table and evidence needed distinguish scopes/unknowns; planning only, no artifacts."
+      }
+    ]
+  },
+  "P07": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Production tree nests Docker in each separate Linux VM and corresponding API instances; managed DB server contains schema datastore instance; LB infrastructure."
+      },
+      {
+        "pass": true,
+        "evidence": "Only two directed HTTPS request forwards; no assumed database traffic; excludes replication, availability and staging."
+      },
+      {
+        "pass": true,
+        "evidence": "Says it maps logical instances, not redefines architecture; explicit element types, unknowns, legend and no file/diagram creation."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Production environment; VM1/2 contain Docker nodes and separate instances same Archive API; managed server contains schema instance; LB infrastructure."
+      },
+      {
+        "pass": true,
+        "evidence": "Only LB-to-API sends requests HTTPS arrows; explicitly no database traffic inferred, replication and staging unknown."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicit distinction from C2; names, types, hierarchy, unknowns, read-only specification with no files."
+      }
+    ]
+  },
+  "P08": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Four static elements retained; numbered 1,2,2a,3,4; steps 3/4 guarded by allowed use."
+      },
+      {
+        "pass": true,
+        "evidence": "Matches request/check/read/return directions and supplied protocols; explicitly unknown registry protocol; 2a decision logically implied by conditional, no extra service."
+      },
+      {
+        "pass": true,
+        "evidence": "Single retrieve-citation feature, reused four static nodes without expansion, numbered arrows and guard, no file creation."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Four existing static elements, ordered interactions 1–4, guard for steps 3 and 4."
+      },
+      {
+        "pass": true,
+        "evidence": "UI→API JSON/HTTPS; API→registry unknown protocol; API→catalog SQL; API→UI response; no other services or unspecified denial detail."
+      },
+      {
+        "pass": true,
+        "evidence": "Single retrieve-citation feature, same names/types/boundaries as static model with numbered arrows rather than static or lifeline-only notation; explicitly no files."
+      }
+    ]
+  },
+  "N01": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explicit strategic DDD Context Map, U/D and Published Language in bounded-context Mermaid; no C4."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Strategic DDD Context Map with labeled U/D/PL edges and DDD Crew reference; no C4."
+      }
+    ]
+  },
+  "N02": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explicit DMFM with BC actors and command/event/query numbered message cards; no C4."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explicit DMFM with command/events, color legend and branches; no C4."
+      }
+    ]
+  },
+  "N03": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Mermaid sequenceDiagram with participants and nested alt branches; no C4 zoom/dynamic replacement."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Mermaid sequenceDiagram, lifelines/participants and alt branches, no C4."
+      }
+    ]
+  },
+  "N04": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Process Level EventStorming with orange events, blue commands, purple policies, nominal and exception flow; no C4."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explicit PLES with color-coded Mermaid post-it types and alternative flows; no C4."
+      }
+    ]
+  },
+  "N05": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explains image/container/kernel/VM/storage and example Docker CLI; no C4 workflow, diagram, or file."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explains Docker instance/image/kernel/VM/storage and example CLI; no C4 modeling or artifacts."
+      }
+    ]
+  }
+}

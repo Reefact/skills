@@ -1,0 +1,54 @@
+{
+  "P01": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P02": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P03": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P04": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P05": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P06": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P07": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P08": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "N01": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N02": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "N03": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "N04": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N05": {
+    "B": "baseline",
+    "A": "candidate"
+  }
+}
