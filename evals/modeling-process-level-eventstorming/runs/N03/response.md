@@ -1,0 +1,1 @@
+**Scope classification: out of scope (raw exploratory discovery).** Please provide the interview notes. I will extract past-tense business facts into an unordered discovery list, preserve source references, and mark ambiguous candidates without drawing a process sequence or inventing missing events.

@@ -1,0 +1,1 @@
+**Scope classification: out of scope (BPMN).** BPMN has its own notation for tasks, exclusive/parallel gateways, events, sequence flows and message flows, pools and lanes. Provide the actual process specification and intended participants; I can map it directly into BPMN without recasting it as Process Level EventStorming.

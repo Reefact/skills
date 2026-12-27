@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1230 545" width="1230" height="545" data-diagram="process-level-eventstorming" data-scenario="EventStorming | Process | Equipment lending | S01 — Issue an eligible loan" data-ds="docs/design-system/tokens.json" data-legend="default">
+<title>EventStorming | Process | Equipment lending | S01 — Issue an eligible loan</title><desc>Entry: loan request to assess  ·  Outcome: tool issued. Editable scenario model, workshop draft.</desc><metadata>Alberto Brandolini, EventStorming, https://www.eventstorming.com/book/; workshop draft — not business validated; Source: docs/design-system/tokens.json; resolved colors, Arial, 24-unit spacing and square corners; default typed semantic palette; directed solid business relations; long-dashed information, dotted guards and candidate boundaries.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F9F1DF"/></marker></defs>
+<rect width="1230" height="545" fill="#132D39"/><rect x="24" y="24" width="1182" height="497" fill="none" stroke="#749BA5" stroke-width="1.5"/><g font-family="Arial, sans-serif">
+<text x="48" y="65" font-size="25" font-weight="700" text-anchor="start" fill="#F9F1DF">EventStorming | Process | Equipment lending | S01 — Issue an eligible loan</text>
+<text x="48" y="96" font-size="17" font-weight="400" text-anchor="start" fill="#BED2D5">Entry: loan request to assess  ·  Outcome: tool issued</text>
+<text x="1182" y="96" font-size="14" font-weight="700" text-anchor="end" fill="#E5B564">WORKSHOP DRAFT</text>
+<line x1="48" y1="116" x2="1182" y2="116" stroke="#749BA5"/>
+<text x="48" y="149" font-size="13" font-weight="700" text-anchor="start" fill="#E5B564">DECISION INFORMATION</text>
+<text x="762" y="287" font-size="13" font-weight="700" text-anchor="start" fill="#E5B564">BUSINESS PATH  ·  LEFT TO RIGHT</text>
+<g data-role="note" data-id="rm1" data-kind="read-model" id="note-rm1"><rect x="48" y="168" width="190" height="92" fill="#DDF1AA" stroke="#64747C" stroke-width="1.5"/>
+<text x="60" y="191" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">READ MODEL</text>
+<text x="60" y="217" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Available tools</text>
+</g>
+<g data-role="note" data-id="a1" data-kind="actor" id="note-a1"><rect x="286" y="160" width="130" height="76" fill="#FFF0A3" stroke="#64747C" stroke-width="1.5"/>
+<text x="298" y="183" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTOR</text>
+<text x="298" y="209" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Clerk</text>
+</g>
+<g data-role="note" data-id="c1" data-kind="command" id="note-c1"><rect x="48" y="310" width="190" height="104" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="60" y="333" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">COMMAND</text>
+<text x="60" y="359" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Approve loan</text>
+<text x="60" y="380" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">request</text>
+</g>
+<g data-role="note" data-id="e1" data-kind="event" id="note-e1"><rect x="286" y="310" width="180" height="104" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="298" y="333" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">EVENT</text>
+<text x="298" y="359" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Loan approved</text>
+</g>
+<g data-role="note" data-id="p1" data-kind="policy" id="note-p1"><rect x="514" y="310" width="200" height="104" fill="#E4D6F8" stroke="#64747C" stroke-width="1.5"/>
+<text x="526" y="333" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">POLICY</text>
+<text x="526" y="359" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">On approval,</text>
+<text x="526" y="380" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">issue the tool</text>
+</g>
+<g data-role="note" data-id="c2" data-kind="command" id="note-c2"><rect x="762" y="310" width="180" height="104" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="774" y="333" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">COMMAND</text>
+<text x="774" y="359" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Issue tool</text>
+</g>
+<g data-role="note" data-id="e2" data-kind="event" id="note-e2"><rect x="990" y="310" width="192" height="104" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="1002" y="333" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">EVENT</text>
+<text x="1002" y="359" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Tool issued</text>
+</g>
+<g data-role="note" data-id="g1" data-kind="constraint" id="note-g1"><rect x="514" y="168" width="200" height="92" fill="#ECECE6" stroke="#64747C" stroke-width="1.5"/>
+<text x="526" y="191" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">GUARD</text>
+<text x="526" y="217" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Request is eligible</text>
+</g>
+<g data-role="note" data-id="h1" data-kind="hot-spot" id="note-h1"><rect x="738" y="168" width="220" height="92" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="750" y="191" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="750" y="217" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Eligibility criteria?</text>
+</g>
+<path data-role="connector" data-from="rm1" data-to="c1" data-kind="information" d="M143 260 V310" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="7,5"/>
+<path data-role="connector" data-from="a1" data-to="c1" data-kind="initiation" d="M351 236 V270 H195 V310" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="g1" data-to="c1" data-kind="constraint" d="M614 260 V278 H226 V310" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="2,4"/>
+<path data-role="connector" data-from="c1" data-to="e1" data-kind="business" d="M238 362 H286" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="e1" data-to="p1" data-kind="business" d="M466 362 H514" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="p1" data-to="c2" data-kind="business" d="M714 362 H762" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="c2" data-to="e2" data-kind="business" d="M942 362 H990" fill="none" stroke="#F9F1DF" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<line x1="48" y1="467" x2="1182" y2="467" stroke="#749BA5"/>
+<text x="48" y="497" font-size="15" font-weight="400" text-anchor="start" fill="#BED2D5">Solid arrow: evidenced initiation/reaction/outcome  ·  Dashed: decision information  ·  Dotted: eligibility guard  ·  See response.md / S01</text>
+</g></svg>

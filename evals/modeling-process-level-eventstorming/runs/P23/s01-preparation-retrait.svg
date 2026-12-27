@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 2190 850" width="2190" height="850" data-diagram="process-level-eventstorming" data-scenario="EventStorming | Process | Préparation et retrait | S01 — Préparer puis remettre" data-ds="fallback" data-legend="default">
+<title>EventStorming | Process | Préparation et retrait | S01 — Préparer puis remettre</title><desc>Entrée : création de la réservation  ·  Sortie : matériel remis et emplacement libéré. Editable scenario model, workshop draft.</desc><metadata>Alberto Brandolini, EventStorming, https://www.eventstorming.com/book/; workshop draft — not business validated; No DS available; white fallback canvas / dark ink and Arial; default typed semantic palette; directed solid business relations; long-dashed information, dotted guards and candidate boundaries.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#19252D"/></marker></defs>
+<rect width="2190" height="850" fill="#FFFFFF"/><rect x="24" y="24" width="2142" height="802" fill="none" stroke="#7A8B92" stroke-width="1.5"/><g font-family="Arial, sans-serif">
+<text x="48" y="65" font-size="25" font-weight="700" text-anchor="start" fill="#19252D">EventStorming | Process | Préparation et retrait | S01 — Préparer puis remettre</text>
+<text x="48" y="96" font-size="17" font-weight="400" text-anchor="start" fill="#455660">Entrée : création de la réservation  ·  Sortie : matériel remis et emplacement libéré</text>
+<text x="2142" y="96" font-size="14" font-weight="700" text-anchor="end" fill="#253D49">BROUILLON ATELIER</text>
+<line x1="48" y1="116" x2="2142" y2="116" stroke="#7A8B92"/>
+<g data-role="perimeter" data-kind="system" data-members="sys1 c1 e1 c2 e2 c3 e3" data-label-note="sys1"><rect x="48" y="154" width="1210" height="575" fill="none" stroke="#595959" stroke-width="2.5" stroke-dasharray="9,7"/></g>
+<g data-role="perimeter" data-kind="candidate-bc" data-members="bc1 c1 e1" data-label-note="bc1"><rect x="64" y="272" width="385" height="432" fill="none" stroke="#404040" stroke-width="2.5" stroke-dasharray="2,4"/></g>
+<g data-role="perimeter" data-kind="candidate-bc" data-members="bc2 c2 e2" data-label-note="bc2"><rect x="460" y="272" width="386" height="432" fill="none" stroke="#404040" stroke-width="2.5" stroke-dasharray="2,4"/></g>
+<g data-role="perimeter" data-kind="candidate-bc" data-members="bc3 c3 e3" data-label-note="bc3"><rect x="857" y="272" width="385" height="432" fill="none" stroke="#404040" stroke-width="2.5" stroke-dasharray="2,4"/></g>
+<g data-role="perimeter" data-kind="candidate-bc" data-members="bc4 c4 e4 c5 e5 e6 a1 h1 h2" data-label-note="bc4"><rect x="1275" y="272" width="866" height="432" fill="none" stroke="#404040" stroke-width="2.5" stroke-dasharray="2,4"/></g>
+<g data-role="note" data-id="sys1" data-kind="system" id="note-sys1"><rect x="72" y="175" width="218" height="76" fill="#F8C8DD" stroke="#64747C" stroke-width="1.5"/>
+<text x="84" y="198" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">SYSTÈME</text>
+<text x="84" y="224" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Logiciel de gestion</text>
+</g>
+<g data-role="note" data-id="bc1" data-kind="hot-spot" id="note-bc1"><rect x="84" y="291" width="210" height="76" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="96" y="314" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="96" y="340" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">BC : Réservations ?</text>
+</g>
+<g data-role="note" data-id="bc2" data-kind="hot-spot" id="note-bc2"><rect x="480" y="291" width="190" height="76" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="492" y="314" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="492" y="340" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">BC : Matériel ?</text>
+</g>
+<g data-role="note" data-id="bc3" data-kind="hot-spot" id="note-bc3"><rect x="877" y="291" width="210" height="76" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="889" y="314" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="889" y="340" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">BC : Réservations ?</text>
+</g>
+<g data-role="note" data-id="bc4" data-kind="hot-spot" id="note-bc4"><rect x="1295" y="291" width="190" height="76" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="1307" y="314" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="1307" y="340" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">BC : Matériel ?</text>
+</g>
+<text x="72" y="140" font-size="14" font-weight="700" text-anchor="start" fill="#455660">CHRONOLOGIE DE GAUCHE À DROITE ; LES FLÈCHES INDIQUENT SEULEMENT LA CAUSALITÉ ÉTABLIE.</text>
+<g data-role="note" data-id="c1" data-kind="command" id="note-c1"><rect x="84" y="475" width="155" height="100" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="96" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTION</text>
+<text x="96" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Créer une</text>
+<text x="96" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">réservation</text>
+</g>
+<g data-role="note" data-id="e1" data-kind="event" id="note-e1"><rect x="274" y="475" width="155" height="100" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="286" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ÉVÉNEMENT</text>
+<text x="286" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Réservation</text>
+<text x="286" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">créée</text>
+</g>
+<g data-role="note" data-id="c2" data-kind="command" id="note-c2"><rect x="480" y="475" width="155" height="100" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="492" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTION</text>
+<text x="492" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Affecter le</text>
+<text x="492" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">matériel</text>
+</g>
+<g data-role="note" data-id="e2" data-kind="event" id="note-e2"><rect x="670" y="475" width="155" height="100" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="682" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ÉVÉNEMENT</text>
+<text x="682" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Matériel</text>
+<text x="682" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">affecté</text>
+</g>
+<g data-role="note" data-id="c3" data-kind="command" id="note-c3"><rect x="877" y="475" width="155" height="100" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="889" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTION</text>
+<text x="889" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Fermer le droit</text>
+<text x="889" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">de modification</text>
+</g>
+<g data-role="note" data-id="e3" data-kind="event" id="note-e3"><rect x="1067" y="475" width="155" height="100" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="1079" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ÉVÉNEMENT</text>
+<text x="1079" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Droit de</text>
+<text x="1079" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">modification</text>
+<text x="1079" y="566" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">fermé</text>
+</g>
+<g data-role="note" data-id="c4" data-kind="command" id="note-c4"><rect x="1295" y="475" width="160" height="100" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="1307" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTION</text>
+<text x="1307" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Terminer la</text>
+<text x="1307" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">préparation</text>
+</g>
+<g data-role="note" data-id="e4" data-kind="event" id="note-e4"><rect x="1490" y="475" width="154" height="100" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="1502" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ÉVÉNEMENT</text>
+<text x="1502" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Préparation</text>
+<text x="1502" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">terminée</text>
+</g>
+<g data-role="note" data-id="c5" data-kind="command" id="note-c5"><rect x="1679" y="475" width="174" height="100" fill="#CFE8FF" stroke="#64747C" stroke-width="1.5"/>
+<text x="1691" y="498" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTION</text>
+<text x="1691" y="524" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Remettre le</text>
+<text x="1691" y="545" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">matériel</text>
+</g>
+<g data-role="note" data-id="e5" data-kind="event" id="note-e5"><rect x="1933" y="424" width="183" height="100" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="1945" y="447" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ÉVÉNEMENT</text>
+<text x="1945" y="473" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Matériel remis</text>
+</g>
+<g data-role="note" data-id="e6" data-kind="event" id="note-e6"><rect x="1933" y="558" width="183" height="100" fill="#FFE0A6" stroke="#64747C" stroke-width="1.5"/>
+<text x="1945" y="581" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ÉVÉNEMENT</text>
+<text x="1945" y="607" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Emplacement</text>
+<text x="1945" y="628" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">libéré</text>
+</g>
+<g data-role="note" data-id="a1" data-kind="actor" id="note-a1"><rect x="1295" y="385" width="160" height="72" fill="#FFF0A3" stroke="#64747C" stroke-width="1.5"/>
+<text x="1307" y="408" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">ACTEUR</text>
+<text x="1307" y="434" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Magasinier</text>
+</g>
+<g data-role="note" data-id="h1" data-kind="hot-spot" id="note-h1"><rect x="1490" y="590" width="154" height="96" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="1502" y="613" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="1502" y="639" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Déclencheur</text>
+<text x="1502" y="660" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">de fin ?</text>
+</g>
+<g data-role="note" data-id="h2" data-kind="hot-spot" id="note-h2"><rect x="1679" y="291" width="242" height="100" fill="#FFC4C4" stroke="#64747C" stroke-width="1.5"/>
+<text x="1691" y="314" font-size="12" font-weight="700" text-anchor="start" fill="#19252D">HOT SPOT</text>
+<text x="1691" y="340" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Qui effectue la remise ?</text>
+<text x="1691" y="361" font-size="17" font-weight="700" text-anchor="start" fill="#19252D">Quel déclencheur ?</text>
+</g>
+<path data-role="connector" data-from="c1" data-to="e1" data-kind="business" d="M239 525 H274" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="c2" data-to="e2" data-kind="business" d="M635 525 H670" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="c3" data-to="e3" data-kind="business" d="M1032 525 H1067" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="c4" data-to="e4" data-kind="business" d="M1455 525 H1490" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="a1" data-to="c4" data-kind="initiation" d="M1375 457 V475" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="c5" data-to="e5" data-kind="business" d="M1853 510 H1893 V474 H1933" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path data-role="connector" data-from="c5" data-to="e6" data-kind="business" d="M1853 540 H1893 V608 H1933" fill="none" stroke="#19252D" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<text x="1295" y="754" font-size="16" font-weight="700" text-anchor="start" fill="#455660">Préparation indépendante de la fermeture  ·  Deux effets de remise, sans ordre établi</text>
+<line x1="48" y1="772" x2="2142" y2="772" stroke="#7A8B92"/>
+<text x="48" y="802" font-size="15" font-weight="400" text-anchor="start" fill="#455660">Contour gris tireté : système  ·  Contour gris pointillé : BC candidat (à valider)  ·  Flèche : initiation ou effet attesté  ·  Voir response.md / S01</text>
+</g></svg>

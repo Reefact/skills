@@ -1,0 +1,2 @@
+Model: GPT-6.2 (inherited agent model)
+Mode: manual invocation of candidate skill instructions; standalone textual outputs; no actual board writes or external repository edits. Scope: P12–P21, P04, P05, P06-F, P09 and N01–N06. Negative cases are manual scope classifications, not automatic trigger tests.

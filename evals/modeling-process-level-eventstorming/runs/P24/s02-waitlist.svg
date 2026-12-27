@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1152 545" width="1152" height="545" data-diagram="process-level-eventstorming" data-scenario="EventStorming | Process | Conference registration | S02 — Place applicant on waitlist" data-ds="docs/design-system/tokens.json" data-legend="unreadable">
+<title>EventStorming | Process | Conference registration | S02 — Place applicant on waitlist</title><desc>Entry: application submitted  ·  Outcome: applicant waitlisted. Editable scenario model, workshop draft.</desc><metadata>Alberto Brandolini, EventStorming, https://www.eventstorming.com/book/; workshop draft — not business validated; Source: docs/design-system/tokens.json; resolved colors, Arial, 24-unit spacing and square corners; existing local legend unavailable; typed neutral shapes; relations only in companion.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F9F1DF"/></marker></defs>
+<rect width="1152" height="545" fill="#132D39"/><rect x="24" y="24" width="1104" height="497" fill="none" stroke="#749BA5" stroke-width="1.5"/><g font-family="Arial, sans-serif">
+<text x="48" y="65" font-size="25" font-weight="700" text-anchor="start" fill="#F9F1DF">EventStorming | Process | Conference registration | S02 — Place applicant on waitlist</text>
+<text x="48" y="96" font-size="17" font-weight="400" text-anchor="start" fill="#BED2D5">Entry: application submitted  ·  Outcome: applicant waitlisted</text>
+<text x="1104" y="96" font-size="14" font-weight="700" text-anchor="end" fill="#E5B564">WORKSHOP DRAFT</text>
+<line x1="48" y1="116" x2="1104" y2="116" stroke="#749BA5"/>
+<text x="48" y="156" font-size="13" font-weight="700" text-anchor="start" fill="#E5B564">PARTICIPANTS &amp; DECISION</text>
+<text x="48" y="294" font-size="13" font-weight="700" text-anchor="start" fill="#E5B564">BUSINESS PATH  ·  LEFT TO RIGHT</text>
+<g data-role="note" data-id="e1" data-kind="event" id="note-e1"><rect x="298" y="318" width="202" height="104" fill="#203D48" stroke="#749BA5" stroke-width="1.5"/>
+<text x="310" y="341" font-size="12" font-weight="700" text-anchor="start" fill="#F9F1DF">EVENT</text>
+<text x="310" y="367" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">Application</text>
+<text x="310" y="388" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">submitted</text>
+</g>
+<text x="48" y="350" font-size="17" font-weight="700" text-anchor="start" fill="#BED2D5">Shared entry fact</text>
+<text x="48" y="374" font-size="15" font-weight="400" text-anchor="start" fill="#BED2D5">From S01</text>
+<g data-role="note" data-id="a2" data-kind="actor" id="note-a2"><rect x="548" y="174" width="194" height="82" fill="#203D48" stroke="#749BA5" stroke-width="1.5"/>
+<text x="560" y="197" font-size="12" font-weight="700" text-anchor="start" fill="#F9F1DF">ACTOR</text>
+<text x="560" y="223" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">Coordinator</text>
+</g>
+<g data-role="note" data-id="g1" data-kind="constraint" id="note-g1"><rect x="790" y="174" width="226" height="82" fill="#203D48" stroke="#749BA5" stroke-width="1.5"/>
+<text x="802" y="197" font-size="12" font-weight="700" text-anchor="start" fill="#F9F1DF">GUARD</text>
+<text x="802" y="223" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">Conference is full</text>
+</g>
+<g data-role="note" data-id="c2" data-kind="command" id="note-c2"><rect x="548" y="318" width="202" height="104" fill="#203D48" stroke="#749BA5" stroke-width="1.5"/>
+<text x="560" y="341" font-size="12" font-weight="700" text-anchor="start" fill="#F9F1DF">COMMAND</text>
+<text x="560" y="367" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">Put applicant</text>
+<text x="560" y="388" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">on waitlist</text>
+</g>
+<g data-role="note" data-id="e2" data-kind="event" id="note-e2"><rect x="798" y="318" width="306" height="104" fill="#203D48" stroke="#749BA5" stroke-width="1.5"/>
+<text x="810" y="341" font-size="12" font-weight="700" text-anchor="start" fill="#F9F1DF">EVENT</text>
+<text x="810" y="367" font-size="17" font-weight="700" text-anchor="start" fill="#F9F1DF">Applicant waitlisted</text>
+</g>
+<line x1="48" y1="467" x2="1104" y2="467" stroke="#749BA5"/>
+<text x="48" y="497" font-size="15" font-weight="400" text-anchor="start" fill="#BED2D5">Local legend unreadable: neutral type-labeled notes, no encoded connectors. See response.md for relationships and scenario map.</text>
+</g></svg>
