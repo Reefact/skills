@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" role="img" data-diagram="c4-context" data-scope="Equipment Library" data-ds="fallback">
+  <title>System context — Equipment Library</title>
+  <desc>Illustrative C4 context: a member requests equipment loans; the library asks an external membership registry to check eligibility.</desc>
+  <metadata>Original synthetic example. Method: Simon Brown, C4 Model, https://c4model.com/diagrams/system-context (CC BY 4.0). Design: fallback neutral palette, standalone SVG.</metadata>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs>
+  <rect width="1240" height="600" fill="#FFFFFF"/>
+  <g font-family="Arial, sans-serif" fill="#182532">
+    <text x="40" y="58" font-size="32" font-weight="700">System context — Equipment Library</text>
+    <text x="40" y="90" font-size="17" fill="#52616E">C1 · Example model · One software system in focus</text>
+    <path d="M40 118 H1200" fill="none" stroke="#CBD5E1"/>
+    <g data-role="element" data-id="member" data-kind="person" data-name="Member" data-description="Requests an equipment loan">
+      <rect x="50" y="190" width="270" height="150" rx="8" fill="#F4F7FA" stroke="#64748B" stroke-width="2"/>
+      <text x="70" y="220" font-size="15" fill="#4B5563">PERSON</text>
+      <text x="70" y="255" font-size="23" font-weight="700">Member</text>
+      <text x="70" y="286" font-size="16"><tspan x="70">Requests an</tspan><tspan x="70" dy="21">equipment loan</tspan></text>
+    </g>
+    <g data-role="element" data-id="library" data-kind="system" data-focal="true" data-name="Equipment Library" data-description="Records loan requests and manages equipment lending">
+      <rect x="485" y="190" width="270" height="150" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+      <text x="505" y="220" font-size="15" fill="#1E40AF">SYSTEM IN SCOPE</text>
+      <text x="505" y="255" font-size="23" font-weight="700">Equipment Library</text>
+      <text x="505" y="286" font-size="16"><tspan x="505">Records loan requests</tspan><tspan x="505" dy="21">and manages lending</tspan></text>
+    </g>
+    <g data-role="element" data-id="registry" data-kind="system" data-name="Membership Registry" data-description="Confirms membership eligibility">
+      <rect x="920" y="190" width="270" height="150" rx="8" fill="#F4F7FA" stroke="#64748B" stroke-width="2" stroke-dasharray="7 4"/>
+      <text x="940" y="220" font-size="15" fill="#4B5563">EXTERNAL SYSTEM</text>
+      <text x="940" y="255" font-size="21" font-weight="700">Membership Registry</text>
+      <text x="940" y="286" font-size="16"><tspan x="940">Confirms membership</tspan><tspan x="940" dy="21">eligibility</tspan></text>
+    </g>
+    <g data-role="relationship" data-id="requests" data-from="member" data-to="library" data-label="Requests a loan">
+      <path d="M320 265 H485" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <text x="402" y="247" text-anchor="middle" font-size="15">Requests a loan</text>
+    </g>
+    <g data-role="relationship" data-id="checks" data-from="library" data-to="registry" data-label="Checks eligibility">
+      <path d="M755 265 H920" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <text x="837" y="247" text-anchor="middle" font-size="15">Checks eligibility</text>
+    </g>
+    <path d="M40 396 H1200" stroke="#CBD5E1"/>
+    <text x="40" y="428" font-size="18" font-weight="700">Legend</text>
+    <rect x="40" y="446" width="22" height="22" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text x="75" y="463" font-size="16">Focal system</text>
+    <rect x="300" y="446" width="22" height="22" rx="3" fill="#F4F7FA" stroke="#64748B" stroke-width="2"/><text x="335" y="463" font-size="16">Person (typed label)</text>
+    <rect x="590" y="446" width="22" height="22" rx="3" fill="#F4F7FA" stroke="#64748B" stroke-width="2" stroke-dasharray="7 4"/><text x="625" y="463" font-size="16">External system</text>
+    <path d="M900 457 H955" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/><text x="970" y="463" font-size="16">Directed interaction</text>
+    <text x="40" y="552" font-size="14" fill="#52616E">Simon Brown · C4 Model · https://c4model.com/ · CC BY 4.0 · Synthetic example · Neutral fallback design</text>
+  </g>
+</svg>
