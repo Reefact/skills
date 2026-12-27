@@ -1,0 +1,6 @@
+# Baseline SVG run notes
+- UTC date: 2026-12-27 (environment clock).
+- Model: GPT-6.2, inherited parent configuration. Scope: baseline P01–P04 only. Prompt source: `/tmp/c4-eval/evals.json`; supplied design token source: `fixtures/docs/design-system/tokens.json`. No skill, candidate, repo docs, or external sources consulted.
+- Each case contains native `diagram.svg`, its Inkscape-rendered `diagram.png`, and `response.md`.
+- Checks performed: parsed all four SVGs with ElementTree; confirmed native text, no raster image, no foreignObject, fixed viewBox/width/height. Rendered all four with Inkscape; visually inspected all first-pass and final PNGs at full native dimensions. Corrected relationship label overlaps in P01–P03, clarified component styling in P03, then rerendered and inspected again. No remaining obvious clipped text or unintended line/text overlaps in final render.
+- Explicit design choices: exact supplied colors, font, radius, and 24px type-label offsets from card top on DS cases; neutral fallback on P02/P04. Worker dependency arrow points toward the named queue for consuming jobs. No unsupported publication or identity protocol assumed. P03 shows Web UI's supplied JSON/HTTPS call to the relevant catalog endpoint as submission of records; Rights endpoint remains unconnected. Simplified P04 signatures omit missing types/fields/visibility.

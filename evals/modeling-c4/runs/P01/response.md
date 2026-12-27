@@ -1,0 +1,1 @@
+Created [diagram.svg](diagram.svg), an editable standalone C4 level-1 system context for Archive Service. It includes the librarian and the two directly related external services; implementation details are intentionally out of scope. The native SVG uses the supplied design tokens from `docs/design-system/tokens.json` and has no external dependencies.

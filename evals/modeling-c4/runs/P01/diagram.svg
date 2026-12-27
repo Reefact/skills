@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680" role="img" aria-labelledby="title description">
+<title id="title">Archive Service — System context</title><desc id="description">C4 level 1 context view of the Archive Service and its direct users and external dependencies.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 6 L 0 12 z" fill="#ECC17D"/></marker><marker id="open" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6.5 L0 13" fill="none" stroke="#ECC17D" stroke-width="2"/></marker><marker id="triangle" markerWidth="17" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 16 9 L 1 17 z" fill="#152D35" stroke="#ECC17D" stroke-width="2"/></marker></defs>
+<rect width="1440" height="680" fill="#152D35"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="49" text-anchor="start" font-size="30" fill="#FFF5DF" font-weight="bold">Archive Service — System context</text>
+<text x="36" y="79" text-anchor="start" font-size="18" fill="#BED3CE" font-weight="normal">C4 level 1 · Scope: Archive Service</text>
+<g aria-label="Librarian">
+<rect x="36" y="220" width="246" height="218" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<circle cx="159.0" cy="245" r="8" fill="none" stroke="#ECC17D" stroke-width="2"/><path d="M146.0 268 q13 -18 26 0" fill="none" stroke="#ECC17D" stroke-width="2"/>
+<text x="159.0" y="289" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Person]</text>
+<text x="159.0" y="319" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Librarian</text>
+<text x="159.0" y="347" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Submits catalog records</text>
+<text x="159.0" y="368" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">and consults citations.</text>
+</g>
+<g aria-label="Archive Service">
+<rect x="545" y="220" width="300" height="218" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+<text x="695.0" y="244" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Software system]</text>
+<text x="695.0" y="278" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Archive Service</text>
+<text x="695.0" y="306" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Preserves catalog records</text>
+<text x="695.0" y="327" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">and returns citations.</text>
+</g>
+<g aria-label="Identity Service">
+<rect x="1150" y="144" width="254" height="144" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1277.0" y="168" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[External software system]</text>
+<text x="1277.0" y="202" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Identity Service</text>
+<text x="1277.0" y="230" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Verifies identity.</text>
+</g>
+<g aria-label="Rights Registry">
+<rect x="1150" y="376" width="254" height="144" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1277.0" y="400" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[External software system]</text>
+<text x="1277.0" y="434" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Rights Registry</text>
+<text x="1277.0" y="462" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Provides allowed uses.</text>
+</g>
+<path d="M282 278 H545" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="414" y="244" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Submits catalog records</text>
+<text x="414" y="263" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">and consults citations</text>
+<path d="M545 386 H282" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="414" y="374" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Returns citations</text>
+<path d="M845 278 H990 V216 H1150" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1070" y="201" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Verifies identity</text>
+<path d="M845 386 H990 V448 H1150" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1070" y="433" text-anchor="middle" font-size="14" fill="#ECC17D" font-weight="bold">Consults allowed uses</text>
+<line x1="36" x2="1404" y1="557" y2="557" stroke="#779C99"/>
+<text x="36" y="584" text-anchor="start" font-size="17" fill="#FFF5DF" font-weight="bold">Key / Legend</text>
+<rect x="36" y="596" width="32" height="22" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="78" y="613" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">Person / labeled element</text>
+<rect x="300" y="596" width="32" height="22" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="2"/>
+<text x="342" y="613" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">System in scope</text>
+<rect x="526" y="596" width="32" height="22" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="568" y="613" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">External system</text>
+<path d="M765 607 H797" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="807" y="613" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">Directed interaction</text>
+<text x="36" y="642" text-anchor="start" font-size="14" fill="#BED3CE" font-weight="normal">Design: docs/design-system/tokens.json · Method: C4 system context (level 1), drawn as native SVG.</text>
+</g>
+</svg>

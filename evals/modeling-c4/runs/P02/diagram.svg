@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="1040" viewBox="0 0 1690 1040" role="img" aria-labelledby="title description">
+<title id="title">Bibliothèque — Diagramme de conteneurs</title><desc id="description">Vue C4 de niveau 2 des conteneurs de Bibliothèque.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 6 L 0 12 z" fill="#235A92"/></marker><marker id="open" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6.5 L0 13" fill="none" stroke="#235A92" stroke-width="2"/></marker><marker id="triangle" markerWidth="17" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 16 9 L 1 17 z" fill="#F7F9FC" stroke="#235A92" stroke-width="2"/></marker></defs>
+<rect width="1690" height="1040" fill="#F7F9FC"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="49" text-anchor="start" font-size="30" fill="#172B4D" font-weight="bold">Bibliothèque — Diagramme de conteneurs</text>
+<text x="36" y="79" text-anchor="start" font-size="18" fill="#42566C" font-weight="normal">C4 niveau 2 · Périmètre : le système logiciel Bibliothèque</text>
+<rect x="305" y="125" width="985" height="730" rx="8" fill="none" stroke="#657C98" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="329" y="158" text-anchor="start" font-size="20" fill="#172B4D" font-weight="bold">Bibliothèque [Système logiciel]</text>
+<g aria-label="Bibliothécaire">
+<rect x="36" y="204" width="205" height="202" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2"/>
+<circle cx="138.5" cy="229" r="8" fill="none" stroke="#235A92" stroke-width="2"/><path d="M125.5 252 q13 -18 26 0" fill="none" stroke="#235A92" stroke-width="2"/>
+<text x="138.5" y="273" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Personne]</text>
+<text x="138.5" y="303" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">Bibliothécaire</text>
+<text x="138.5" y="331" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Consulte l’interface.</text>
+</g>
+<g aria-label="Interface Web">
+<rect x="345" y="200" width="220" height="142" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2"/>
+<text x="455.0" y="228" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Conteneur · React]</text>
+<text x="455.0" y="258" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">Interface Web</text>
+<text x="455.0" y="286" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Interface exécutée</text>
+<text x="455.0" y="307" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">dans le navigateur.</text>
+</g>
+<g aria-label="API">
+<rect x="690" y="200" width="270" height="173" rx="8" fill="#FFFFFF" stroke="#235A92" stroke-width="3"/>
+<text x="825.0" y="228" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Conteneur · ASP.NET Core]</text>
+<text x="825.0" y="258" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">API</text>
+<text x="825.0" y="286" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Exécute Catalogue et Droits</text>
+<text x="825.0" y="307" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">dans le même processus.</text>
+<text x="825.0" y="328" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Publie les jobs d’analyse.</text>
+</g>
+<g aria-label="Service d’identité">
+<rect x="1398" y="200" width="256" height="150" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1526.0" y="228" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Système logiciel externe]</text>
+<text x="1526.0" y="258" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">Service d’identité</text>
+<text x="1526.0" y="286" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Vérifie l’identité.</text>
+</g>
+<g aria-label="File « analyse »">
+<rect x="1020" y="455" width="242" height="141" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2"/>
+<text x="1141.0" y="483" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Conteneur · RabbitMQ]</text>
+<text x="1141.0" y="513" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">File « analyse »</text>
+<text x="1141.0" y="541" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Transporte les jobs</text>
+<text x="1141.0" y="562" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">d’analyse.</text>
+</g>
+<g aria-label="Worker">
+<rect x="1020" y="690" width="242" height="136" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2"/>
+<text x="1141.0" y="718" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Conteneur · .NET]</text>
+<text x="1141.0" y="748" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">Worker</text>
+<text x="1141.0" y="776" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Consomme et traite</text>
+<text x="1141.0" y="797" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">les jobs d’analyse.</text>
+</g>
+<g aria-label="Base de données">
+<rect x="670" y="690" width="250" height="136" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2"/>
+<text x="795.0" y="718" text-anchor="middle" font-size="14" fill="#42566C" font-weight="bold">[Conteneur · PostgreSQL]</text>
+<text x="795.0" y="748" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="bold">Base de données</text>
+<text x="795.0" y="776" text-anchor="middle" font-size="16" fill="#172B4D" font-weight="normal">Stocke les données.</text>
+</g>
+<path d="M241 270 H345" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="250" y="232" width="86" height="35" fill="#F7F9FC"/>
+<text x="293" y="247" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">Consulte</text>
+<text x="293" y="264" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">l’interface</text>
+<path d="M565 270 H690" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="628" y="235" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">Appelle l’API</text>
+<text x="628" y="254" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">JSON/HTTPS</text>
+<path d="M960 252 H1398" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1179" y="223" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">Vérifie l’identité</text>
+<text x="1179" y="241" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">Protocole non précisé</text>
+<path d="M797 373 V690" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="779" y="518" text-anchor="end" font-size="15" fill="#235A92" font-weight="bold">Lit/écrit</text>
+<text x="779" y="538" text-anchor="end" font-size="15" fill="#235A92" font-weight="bold">SQL PostgreSQL</text>
+<path d="M960 331 H1141 V455" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1128" y="384" text-anchor="end" font-size="15" fill="#235A92" font-weight="bold">Publie les jobs</text>
+<text x="1128" y="404" text-anchor="end" font-size="15" fill="#235A92" font-weight="bold">Protocole non précisé</text>
+<path d="M1141 690 V596" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1128" y="640" text-anchor="end" font-size="15" fill="#235A92" font-weight="bold">Consomme les jobs</text>
+<text x="1128" y="660" text-anchor="end" font-size="15" fill="#235A92" font-weight="bold">AMQP</text>
+<path d="M1020 758 H920" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="970" y="707" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">Lit/écrit</text>
+<text x="970" y="727" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">SQL</text>
+<text x="970" y="747" text-anchor="middle" font-size="15" fill="#235A92" font-weight="bold">PostgreSQL</text>
+<line x1="36" x2="1654" y1="889" y2="889" stroke="#657C98"/>
+<text x="36" y="918" text-anchor="start" font-size="17" fill="#172B4D" font-weight="bold">Légende</text>
+<rect x="36" y="930" width="32" height="22" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2"/>
+<text x="78" y="947" text-anchor="start" font-size="15" fill="#42566C" font-weight="normal">Personne / conteneur identifié</text>
+<rect x="350" y="930" width="32" height="22" rx="8" fill="#FFFFFF" stroke="#235A92" stroke-width="2"/>
+<text x="392" y="947" text-anchor="start" font-size="15" fill="#42566C" font-weight="normal">API et modules internes</text>
+<rect x="640" y="930" width="32" height="22" rx="8" fill="#FFFFFF" stroke="#657C98" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="682" y="947" text-anchor="start" font-size="15" fill="#42566C" font-weight="normal">Système externe</text>
+<rect x="890" y="930" width="32" height="22" rx="8" fill="none" stroke="#657C98" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="932" y="947" text-anchor="start" font-size="15" fill="#42566C" font-weight="normal">Périmètre du système</text>
+<path d="M1220 941 H1252" fill="none" stroke="#235A92" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1262" y="947" text-anchor="start" font-size="15" fill="#42566C" font-weight="normal">Interaction dirigée</text>
+<text x="36" y="985" text-anchor="start" font-size="14" fill="#42566C" font-weight="normal">Style de secours : palette neutre (aucun design system fourni) · Méthode : C4 niveau 2, SVG natif.</text>
+</g>
+</svg>

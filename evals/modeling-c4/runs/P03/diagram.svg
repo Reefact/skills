@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="780" viewBox="0 0 1760 780" role="img" aria-labelledby="title description">
+<title id="title">Archive API — Component diagram</title><desc id="description">C4 component diagram scoped to Archive API.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 6 L 0 12 z" fill="#ECC17D"/></marker><marker id="open" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 6.5 L0 13" fill="none" stroke="#ECC17D" stroke-width="2"/></marker><marker id="triangle" markerWidth="17" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M 1 1 L 16 9 L 1 17 z" fill="#152D35" stroke="#ECC17D" stroke-width="2"/></marker></defs>
+<rect width="1760" height="780" fill="#152D35"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="49" text-anchor="start" font-size="30" fill="#FFF5DF" font-weight="bold">Archive API — Component diagram</text>
+<text x="36" y="79" text-anchor="start" font-size="18" fill="#BED3CE" font-weight="normal">C4 level 3 · Scope: Archive API container</text>
+<rect x="323" y="132" width="1101" height="518" rx="8" fill="none" stroke="#779C99" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="347" y="163" text-anchor="start" font-size="20" fill="#FFF5DF" font-weight="bold">Archive API [Container]</text>
+<g aria-label="Web UI">
+<rect x="36" y="236" width="230" height="141" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="151.0" y="260" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Container · React]</text>
+<text x="151.0" y="294" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Web UI</text>
+<text x="151.0" y="322" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Browser interface.</text>
+</g>
+<g aria-label="Catalog endpoint">
+<rect x="358" y="236" width="260" height="150" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+<text x="488.0" y="260" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Component · ASP.NET Core]</text>
+<text x="488.0" y="294" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Catalog endpoint</text>
+<text x="488.0" y="322" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Accepts catalog records.</text>
+</g>
+<g aria-label="Catalog service">
+<rect x="748" y="236" width="256" height="150" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+<text x="876.0" y="260" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Component · .NET]</text>
+<text x="876.0" y="294" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Catalog service</text>
+<text x="876.0" y="322" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Saves records.</text>
+</g>
+<g aria-label="Catalog repository">
+<rect x="1134" y="236" width="256" height="150" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+<text x="1262.0" y="260" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Component · .NET/Marten]</text>
+<text x="1262.0" y="294" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Catalog repository</text>
+<text x="1262.0" y="322" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Writes records to Postgres.</text>
+</g>
+<g aria-label="Postgres">
+<rect x="1494" y="236" width="230" height="141" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="1609.0" y="260" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Container · Postgres]</text>
+<text x="1609.0" y="294" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Postgres</text>
+<text x="1609.0" y="322" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Stores catalog records.</text>
+</g>
+<g aria-label="Rights endpoint">
+<rect x="748" y="469" width="256" height="137" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+<text x="876.0" y="493" text-anchor="middle" font-size="14" fill="#BED3CE" font-weight="bold">[Component · .NET]</text>
+<text x="876.0" y="527" text-anchor="middle" font-size="22" fill="#FFF5DF" font-weight="bold">Rights endpoint</text>
+<text x="876.0" y="555" text-anchor="middle" font-size="16" fill="#FFF5DF" font-weight="normal">Authorizes consultation.</text>
+</g>
+<path d="M266 299 H358" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="269" y="238" width="86" height="56" fill="#152D35"/>
+<text x="312" y="253" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Submits</text>
+<text x="312" y="271" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">records</text>
+<text x="312" y="290" text-anchor="middle" font-size="13" fill="#ECC17D" font-weight="bold">JSON/HTTPS</text>
+<path d="M618 299 H748" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="683" y="273" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Calls to save</text>
+<text x="683" y="291" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">records</text>
+<path d="M1004 299 H1134" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1069" y="273" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Saves</text>
+<text x="1069" y="291" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">records</text>
+<path d="M1390 299 H1494" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1410" y="257" width="64" height="37" fill="#152D35"/>
+<text x="1442" y="273" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">Writes</text>
+<text x="1442" y="291" text-anchor="middle" font-size="15" fill="#ECC17D" font-weight="bold">SQL</text>
+<line x1="36" x2="1724" y1="672" y2="672" stroke="#779C99"/>
+<text x="36" y="699" text-anchor="start" font-size="17" fill="#FFF5DF" font-weight="bold">Key / Legend</text>
+<rect x="36" y="711" width="32" height="22" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="78" y="728" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">Supporting container</text>
+<rect x="340" y="711" width="32" height="22" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="2"/>
+<text x="382" y="728" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">Component (labeled)</text>
+<rect x="699" y="711" width="32" height="22" rx="8" fill="none" stroke="#779C99" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="741" y="728" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">API boundary</text>
+<path d="M984 722 H1016" fill="none" stroke="#ECC17D" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1026" y="728" text-anchor="start" font-size="15" fill="#BED3CE" font-weight="normal">Directed interaction</text>
+<text x="36" y="757" text-anchor="start" font-size="14" fill="#BED3CE" font-weight="normal">Design: docs/design-system/tokens.json · Method: C4 component view (level 3), native SVG.</text>
+</g>
+</svg>
