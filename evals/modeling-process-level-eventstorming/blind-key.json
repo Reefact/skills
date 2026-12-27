@@ -1,0 +1,94 @@
+{
+  "P12": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P13": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P14": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P15": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P16": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P17": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P18": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P19": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P20": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P21": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P04": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P05": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P09": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P06-F": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P22": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "P23": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "P24": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N06": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N01": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N02": {
+    "B": "baseline",
+    "A": "candidate"
+  },
+  "N03": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N04": {
+    "A": "baseline",
+    "B": "candidate"
+  },
+  "N05": {
+    "A": "baseline",
+    "B": "candidate"
+  }
+}

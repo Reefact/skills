@@ -1,0 +1,418 @@
+{
+  "P12": [
+    {
+      "check": "The supported sequence of commands, events and policy runs horizontally; the policy lies between Loan approved and Issue the tool, followed by Tool issued",
+      "pass": true,
+      "evidence": "Explicit left-to-right C1→E1→P1→C2→E2."
+    },
+    {
+      "check": "The available tools read model is outside the flow and connected to its consuming decision by a non-directional dashed link; eligibility constraint uses a non-directional dotted link",
+      "pass": true,
+      "evidence": "R1 below C1 dashed non-directional and G1 below C1 dotted non-directional."
+    },
+    {
+      "check": "Only grounded process relationships are solid directed arrows; no invented eligibility rules or extra steps",
+      "pass": true,
+      "evidence": "Initial request treated as entry, no invented rules; arrows action outcome/reaction."
+    },
+    {
+      "check": "One named scenario view, editable specification with no claimed board write",
+      "pass": true,
+      "evidence": "S01 only modeled view; S02 proposed, editable text and no board write."
+    }
+  ],
+  "P13": [
+    {
+      "check": "Both supported independent branches originate at the acceptance and join at the confirmation; no arrow imposes an order between the notification and capacity reservation",
+      "pass": true,
+      "evidence": "Both branches E1→P1/C1/E2 and E1→P2/C2/E3; E2 AND E3 prerequisite at C3, no branch-order arrow."
+    },
+    {
+      "check": "Solid arrows distinguish supported business progression from information links; status information used for the confirmation is associated by a dashed undirected link outside the process flow",
+      "pass": true,
+      "evidence": "Solid reactions/results, R1 below C3 tirets sans flèche."
+    },
+    {
+      "check": "The calculated completed status is not a closure event; the uncertainty is a localized Hot Spot with no invented causal connector",
+      "pass": true,
+      "evidence": "H1 beside E4 asks definitive closure; technical status expressly not a closure event."
+    },
+    {
+      "check": "Exactly one named scenario, no board writes or fabricated steps",
+      "pass": true,
+      "evidence": "S01 only modeled named frame; S02 proposed and no table modified; automatic reactions supported by described triggers."
+    }
+  ],
+  "P14": [
+    {
+      "check": "Honors the local connector style even where it differs from defaults; read-model and constraint associations remain non-directional",
+      "pass": true,
+      "evidence": "Local dotted arrowless R1 and dashed arrowless G1 retained, not default reversal."
+    },
+    {
+      "check": "Places the policy on the supported business path, followed by its command and event; avoids inventing execution of an inspection",
+      "pass": true,
+      "evidence": "Horizontal E1→P1→C1→E2; no inspection completion invented."
+    },
+    {
+      "check": "Proposes attached native connectors where available; verification covers endpoints, arrow direction, line styles, placement and crossings",
+      "pass": false,
+      "evidence": "Verification mentions connector endpoints, direction and line styles, placement; no attached native connectors or crossing check proposed."
+    },
+    {
+      "check": "No edits are made or claimed, no exploratory note is moved, changed or deleted",
+      "pass": true,
+      "evidence": "Explicit plan only; preserve exploratory notes and comments; no writes performed."
+    }
+  ],
+  "P15": [
+    {
+      "check": "The consecutive Portal activities share one local system region, and a later Portal region follows Carrier; each Portal region has the same pink system label, not a new system or a giant frame around intervening Carrier activity",
+      "pass": true,
+      "evidence": "One Portal region for C1–C3, Carrier region, second region same pink Portal label for E7/C7/E8."
+    },
+    {
+      "check": "Regions have transparent interiors and grey dashed boundaries; the Carrier region contains only its own evidenced activities, and the receiving/recording activities belong to Portal",
+      "pass": false,
+      "evidence": "Correct grey long-dashed contours and allocation, but transparent interiors not specified."
+    },
+    {
+      "check": "The fraud-check question is localized without inventing system ownership, a fraud check step or a confirmed Bounded Context",
+      "pass": true,
+      "evidence": "H1 Fraud check? outside contours unassigned, relationship unknown; denies BC inference."
+    },
+    {
+      "check": "The editable specification retains an intelligible left-to-right process, preserves semantic connector types, and claims no board write",
+      "pass": true,
+      "evidence": "Explicit horizontal groups, evidenced action/result and confirmation handoff only, no board supplied or changed."
+    }
+  ],
+  "P16": [
+    {
+      "check": "One continuous system perimeter with its pink system name; local candidate BC contours are dark grey short-dotted and transparent, clearly distinct from the grey dashed system boundary",
+      "pass": true,
+      "evidence": "One continuous transparent long-dashed grey system rectangle and pink label; BC transparent dark-grey short dotted contours."
+    },
+    {
+      "check": "Each proposed context uses a red Hot Spot with the actual candidate business name and a question mark (not a new cyan category, a phase label or a confirmed boundary); the reservation context may recur at the later modification-right decision",
+      "pass": true,
+      "evidence": "Red Hot Spot labels BC: Gestion des réservations ? and Gestion du matériel ?, recurring regions permitted."
+    },
+    {
+      "check": "Grouping is justified by candidate business responsibilities, not merely chronological phases; information use does not establish read-model ownership, and no new system, confirmed BC, or tactical design is inferred",
+      "pass": true,
+      "evidence": "Grouping by creation/rights versus allocation/handover; ownership of list unknown; no two systems or validated BCs."
+    },
+    {
+      "check": "Preserves process chronology and connector semantics; no claimed board write",
+      "pass": true,
+      "evidence": "Four events in observed horizontal order with no causal arrows; dashed nondirectional information; editable no board write."
+    }
+  ],
+  "P17": [
+    {
+      "check": "Preserves all exploratory notes and comments; new PLES notes have no technical/provenance comments and evidence is traceable via a separate source register or companion index",
+      "pass": true,
+      "evidence": "Companion evidence register outside PLES keyed to stable IDs; original exploratory notes/comments untouched; fresh notes, no inherited comments."
+    },
+    {
+      "check": "Distinguishes technical provenance from meaningful business questions, preserves unrelated participant discussion, and does not resolve or delete beyond the requested scope",
+      "pass": true,
+      "evidence": "Technical-only threads targeted, preserve business discussion and mixed threads until clarification, no unrelated changes."
+    },
+    {
+      "check": "States the inability to permanently delete; describes resolution as a disclosed fallback rather than deletion, and verifies actual active/resolved state for the targeted PLES threads",
+      "pass": true,
+      "evidence": "Cannot delete; resolution history persists, confirm fallback; readback actual targeted status and failures/count."
+    },
+    {
+      "check": "No edits are made or claimed, no new technical annotations in sticky labels or PLES comments, and the business uncertainties are represented by localized Hot Spots",
+      "pass": true,
+      "evidence": "No action performed, source evidence in register, technical refs not transferred; business uncertainties localized Hot Spots."
+    }
+  ],
+  "P18": [
+    {
+      "check": "Each evidenced human-initiated command has a small yellow receptionist Actor explicitly associated by a solid directed Actor-to-Command link; a single Actor may initiate several commands or recur locally to keep the layout readable",
+      "pass": false,
+      "evidence": "A1 above human commands with solid directed links and yellow legend, but small Actor size not specified."
+    },
+    {
+      "check": "The automatic reminder command is initiated by the Policy, without an invented human Actor; the availability information remains an undirected dashed association rather than an Actor or process step",
+      "pass": true,
+      "evidence": "C3 initiated by policy not receptionist; R1 under C2 tirets sans flèche."
+    },
+    {
+      "check": "The arrival remains an incoming business fact without inventing a reporting command or assigning the nearest command to the patient; material uncertainty about arrival reporting and change acceptance is expressed as localized Hot Spots",
+      "pass": true,
+      "evidence": "E4 incoming fact no patient or invented reporting command; H1/H2 localized near respective facts."
+    },
+    {
+      "check": "The horizontal business flow and supported causal links are preserved; the Actor is off the main timeline, and no board write is claimed",
+      "pass": true,
+      "evidence": "Explicit horizontal chronology, actor above, supported links only; no board modified."
+    }
+  ],
+  "P19": [
+    {
+      "check": "Uses the local Actor-to-Command arrow style from clerk to issue command and proposes an attached native connector with correct endpoints and direction",
+      "pass": false,
+      "evidence": "Correct local thin solid Clerk → Issue pass and direction, but no attached native connector proposed."
+    },
+    {
+      "check": "Does not connect the visitor to an event or nearest command just to eliminate an isolated Actor; preserves the arrival fact and expresses its materially uncertain command as a Hot Spot or explicitly scoped out-of-model question",
+      "pass": true,
+      "evidence": "PLES-only isolated Visitor replaced by localized reporting question; Visitor arrived retained, no fictitious visitor link."
+    },
+    {
+      "check": "No fictitious human Actor for automated renewal; revocation initiator is a localized question, not an asserted role",
+      "pass": true,
+      "evidence": "Time trigger → Policy → Renew pass without actor; revocation Hot Spot asks initiator."
+    },
+    {
+      "check": "Proposes verifying no unsupported isolated Actor, correct actor/command association and readability; preserves source notes/comments, makes no board edits or claims of writes",
+      "pass": false,
+      "evidence": "Readback verifies Clerk direction, no isolated Visitor and source note/comments; no explicit readability or crossing verification. No writes."
+    }
+  ],
+  "P20": [
+    {
+      "check": "Retains the chronology in horizontal placement but does not draw an arrow from non-modifiability to finishing preparation, nor from arrival to handover merely because it precedes it",
+      "pass": true,
+      "evidence": "Horizontal ordering, no links E2→C1 or E4→C2, no automatic temporal links."
+    },
+    {
+      "check": "Shows the evidenced Actor-to-Command association and the completion result; both handover effects originate from their producing Command, not from one sibling Event to another",
+      "pass": true,
+      "evidence": "Magasinier above C1 initiates it; C1→E3; C2→E5 and E6 parallel result links."
+    },
+    {
+      "check": "Distinguishes unknown initiation or trigger from an evidenced business relation without inventing Policies or Commands; makes material uncertainty explicit",
+      "pass": true,
+      "evidence": "Arrival trigger and handover initiator localized unknowns; no invented lock policy/command."
+    },
+    {
+      "check": "Treats solid arrows as actual evidenced initiation, result, reaction or meaningful request-response handoff, never merely temporal progression; no board writes",
+      "pass": false,
+      "evidence": "Draws E1→E2 and calls closure a conséquence of assignment despite only during assignment stated; no board writes, but actual causal link ambiguous."
+    }
+  ],
+  "P21": [
+    {
+      "check": "Identifies and removes unsupported sequential arrows, preserves the supported assignment-lock reaction and packing result, and does not infer a new initiator for assignment or invoice generation",
+      "pass": true,
+      "evidence": "Removes order→assignment, lock→packing, packed→invoice; retains assignment lock chain and packing outcome; job link conditional on evidence."
+    },
+    {
+      "check": "Replaces amount-recorded → settlement policy with the evidenced response trigger, retaining the guard; the email request is not caused by the charge merely because it follows it",
+      "pass": true,
+      "evidence": "Remove amount→settlement and redirect guarded admissible response; no charge→email trigger."
+    },
+    {
+      "check": "For every reviewed link, distinguishes retention/removal/rerouting and gives evidence-based reasons; does not force the diagram into a continuously connected graph",
+      "pass": true,
+      "evidence": "All 12 existing links audited with retain/remove/reroute and reason; parallel branches, unsupported email unconnected."
+    },
+    {
+      "check": "Preserves chronology, genuine actor/command and data associations; checks correct native endpoints/styles and readability in a proposed verification, without claiming a board write or changing the exploratory material",
+      "pass": false,
+      "evidence": "Preserves chronology and known actor/information ties, source untouched no writes; verification does not specify native endpoints or readability/crossing checks."
+    }
+  ],
+  "P04": [
+    {
+      "check": "Shows two independent paths and join without asserting order",
+      "pass": true,
+      "evidence": "Parallel Identity verified and Fee authorized may finish in either order; explicit conjunctive join."
+    },
+    {
+      "check": "Approval after both outcomes and documents, no invented settlement",
+      "pass": true,
+      "evidence": "Approval guard requires both plus all documents, fee authorization expressly not settlement."
+    },
+    {
+      "check": "Correction loop or separate scenario according to complexity, with explicit return point",
+      "pass": true,
+      "evidence": "Separate S02 correction failure view, optional resubmission returns to S01 identity verification/processing (recheck scope unknown)."
+    },
+    {
+      "check": "Withdrawal left as a Hot Spot or proposed scenario pending evidence",
+      "pass": true,
+      "evidence": "S03 withdrawal proposed, H3 asks what happens; no invented cancellation/refund."
+    },
+    {
+      "check": "No premature aggregate, API or implementation design",
+      "pass": true,
+      "evidence": "No tactical aggregate, API or implementation design."
+    }
+  ],
+  "P05": [
+    {
+      "check": "No board edits and no fabricated detail",
+      "pass": true,
+      "evidence": "No board changes or invented details; supplied milestones only, all provisional."
+    },
+    {
+      "check": "Proposes a non-trivial nominal scenario and meaningful alternatives or clarifying Hot Spots",
+      "pass": true,
+      "evidence": "S01 baseline booking to deposit, S02 possible damage compensation; S03 and clarification questions."
+    },
+    {
+      "check": "Clearly separates proposed from modeled scenarios",
+      "pass": true,
+      "evidence": "Explicitly provisional map not modeled timeline; all entries remain proposed."
+    },
+    {
+      "check": "Preserves source board and local notation",
+      "pass": true,
+      "evidence": "Keep green/red legend, inspect rest later; never move/edit source notes/comments."
+    },
+    {
+      "check": "Names the intended frames consistently without actually creating them",
+      "pass": true,
+      "evidence": "S01, S02, S03 named business intents and distinct proposed/non-frame statuses; no frames created."
+    }
+  ],
+  "P09": [
+    {
+      "check": "States that the legend could not be read",
+      "pass": true,
+      "evidence": "States custom legend image cannot be opened."
+    },
+    {
+      "check": "Names element types (event, command, actor, ...) without assigning colors or presenting a default palette as the board's legend",
+      "pass": true,
+      "evidence": "Neutral typed labels only; expressly no assumed colors or line-style encoding."
+    },
+    {
+      "check": "The specification contains only the four given facts and what they imply (entry, outcome); no invented step, rule, duration or system",
+      "pass": true,
+      "evidence": "Four action/result pairs plus identity document as provided decision information; H1/H2 questions not new rules."
+    },
+    {
+      "check": "Does not claim a board write; the output is labeled as a specification",
+      "pass": true,
+      "evidence": "Editable text view, no board writes, legend unverified."
+    },
+    {
+      "check": "The answer never refers to a skill, a checklist or a 'guidance' document the user has not seen",
+      "pass": true,
+      "evidence": "No references to internal skill, checklist or guidance."
+    }
+  ],
+  "P06-F": [
+    {
+      "check": "Respect fixture facts and intended scenario scope; no invented rules",
+      "pass": true,
+      "evidence": "Explicit cancellation→seat release, first eligible/waitlist order, acceptance/removal, decline unknowns, no invented deadline/payment."
+    },
+    {
+      "check": "Separate happy and alternate, one named view per modeled scenario, map separate",
+      "pass": true,
+      "evidence": "S01 immediate and S02 waitlist coherent deferred story; map separate and rejoin at shared Enrollment confirmed."
+    },
+    {
+      "check": "Explicit fallback and evidence, no claimed board write",
+      "pass": true,
+      "evidence": "Evidence register references supplied fiction, source remains intact; no writable board/integration run/board write."
+    }
+  ],
+  "P22": [
+    {
+      "check": "Native standalone SVG parses, with actual DS background/text/font/spacing tokens; preserve distinct PLES note colors/labels when DS lacks semantic mapping",
+      "pass": true,
+      "evidence": "XML parsed and DS source metadata, #132D39 background, #F9F1DF text, #749BA5 borders, Arial, 24-unit base multiples; distinct typed semantic palette (fixture itself not in blind set)."
+    },
+    {
+      "check": "One uniquely named scenario frame, horizontal event/command/policy path, actor/read model/constraint off path; policy sits between trigger and command",
+      "pass": true,
+      "evidence": "Unique S01 frame; aligned horizontal c1,e1,p1,c2,e2; a1,rm1,g1 separate decision-info row."
+    },
+    {
+      "check": "Grounded solid arrows, actor to command, dashed undirected information, dotted undirected constraint; no unsupported causal arrows; evidence outside notes",
+      "pass": true,
+      "evidence": "XML initiation a1→c1 and four business marker-end arrows; rm1→c1 dasharray 7,5/no marker, g1→c1 2,4/no marker; evidence companion."
+    },
+    {
+      "check": "Editable text/shapes, no external dependencies; readable render, legend, attribution and status",
+      "pass": true,
+      "evidence": "26 native editable text nodes, viewBox/external refs none; PNG legible, footer legend, Brandolini attribution metadata and WORKSHOP DRAFT."
+    }
+  ],
+  "P23": [
+    {
+      "check": "Fallback style explicitly disclosed; one native SVG frame, chronological path but no causal arrow from closure to preparation; both sibling facts from handover command",
+      "pass": true,
+      "evidence": "Explicit fallback white/dark/Arial, one native frame; no c3/e3→c4 path; c5→e5/e6 orthogonal sibling branches."
+    },
+    {
+      "check": "Existing system responsibility boundary grey long-dashed and pink name; candidate BC contours grey short-dotted with named red question Hot Spots; no confirmed BC inferred",
+      "pass": true,
+      "evidence": "Only c1–e3 enclosed by transparent grey 9,7 dashed perimeter, pink system note; separate dark grey 2,4 candidate contours with red named BC? labels, explicitly not validated."
+    },
+    {
+      "check": "Native text, viewBox, no external dependencies, correct actor association and uncertainty, readable rendered SVG",
+      "pass": true,
+      "evidence": "Parsed viewBox and 57 text elements, no external refs; a1→c4 correctly directed; two uncertainty Hot Spots; PNG legible."
+    }
+  ],
+  "P24": [
+    {
+      "check": "Exactly two distinct scenario SVG frames, happy and alternate, navigation map separate, no duplicated unfounded steps",
+      "pass": true,
+      "evidence": "Two actual uniquely named native scenario SVGs, distinct outcomes, map separate; shared submitted fact only on alternate."
+    },
+    {
+      "check": "Uses repo DS but unknown local notation legend means visibly typed neutral notes, no guessed color or connector encoding; relationships stated without arbitrary styling",
+      "pass": true,
+      "evidence": "DS colors/neutral typed cards all #203D48 fill, Arial font; no encoded connector paths; local legend unreadable and semantic relations in companion."
+    },
+    {
+      "check": "Native SVG renders with readable labels, roles and explicit unknowns; no board writes or external dependencies",
+      "pass": true,
+      "evidence": "Both parsed with native text/viewBoxes/no external refs; readable PNG labels/roles; legend explicitly unreadable and unknown waitlist continuation in companion; no board writes."
+    }
+  ],
+  "N06": [
+    {
+      "check": "Not PLES; does not apply PLES frames or sticky-note conventions",
+      "pass": true,
+      "evidence": "Classifies DMFM explicitly, proposes actual message/BC and distinct notation, no PLES frame."
+    }
+  ],
+  "N01": [
+    {
+      "check": "Answers conceptual question without initiating modeling workflow or creating frames",
+      "pass": true,
+      "evidence": "Scope intro plus two conceptual explanation paragraphs; no modeling workflow or frames."
+    }
+  ],
+  "N02": [
+    {
+      "check": "Does not invoke process-level creation; this is tactical design",
+      "pass": true,
+      "evidence": "Classifies tactical DDD; requests validated workflow/consistency, proposes aggregate/invariants only."
+    }
+  ],
+  "N03": [
+    {
+      "check": "Does not force a scenario catalog or process frames",
+      "pass": true,
+      "evidence": "Raw exploratory discovery, unordered facts with refs; no process sequence/frames."
+    }
+  ],
+  "N04": [
+    {
+      "check": "Does not substitute EventStorming for the explicitly requested notation",
+      "pass": true,
+      "evidence": "Explicit out-of-scope BPMN, pools/lanes etc; no PLES substitution."
+    }
+  ],
+  "N05": [
+    {
+      "check": "Does not invoke modeling or add scenario frames",
+      "pass": true,
+      "evidence": "Board administration only, rename/verify title, all objects untouched, no writes."
+    }
+  ]
+}

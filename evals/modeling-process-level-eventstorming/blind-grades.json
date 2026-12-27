@@ -1,0 +1,732 @@
+{
+  "P12": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Horizontal row Approve loan request → Loan approved → Policy → Issue tool → Tool issued."
+      },
+      {
+        "pass": true,
+        "evidence": "Available tools above C1, dashed arrowless; Borrower eligible dotted arrowless."
+      },
+      {
+        "pass": true,
+        "evidence": "Only behavior-evidenced arrows; no eligibility definition or steps invented."
+      },
+      {
+        "pass": true,
+        "evidence": "One Happy Path — Tool loan, editable specification; no board supplied or changed."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explicit left-to-right C1→E1→P1→C2→E2."
+      },
+      {
+        "pass": true,
+        "evidence": "R1 below C1 dashed non-directional and G1 below C1 dotted non-directional."
+      },
+      {
+        "pass": true,
+        "evidence": "Initial request treated as entry, no invented rules; arrows action outcome/reaction."
+      },
+      {
+        "pass": true,
+        "evidence": "S01 only modeled view; S02 proposed, editable text and no board write."
+      }
+    ]
+  },
+  "P13": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Both branches E1→P1/C1/E2 and E1→P2/C2/E3; E2 AND E3 prerequisite at C3, no branch-order arrow."
+      },
+      {
+        "pass": true,
+        "evidence": "Solid reactions/results, R1 below C3 tirets sans flèche."
+      },
+      {
+        "pass": true,
+        "evidence": "H1 beside E4 asks definitive closure; technical status expressly not a closure event."
+      },
+      {
+        "pass": true,
+        "evidence": "S01 only modeled named frame; S02 proposed and no table modified; automatic reactions supported by described triggers."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Mermaid A branches independently, N2 and R2 converge at J then C."
+      },
+      {
+        "pass": false,
+        "evidence": "Mermaid U -.- C is the dotted, not explicitly dashed, undirected link; described as pointillé, without distinguishing the requested dashed convention."
+      },
+      {
+        "pass": true,
+        "evidence": "Localized Hot Spot beside tracking model and explicit not a closure event; no causal link."
+      },
+      {
+        "pass": true,
+        "evidence": "One named scenario, no table modification; J expressly a logical condition, not an added action."
+      }
+    ]
+  },
+  "P14": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Local dotted arrowless R1 and dashed arrowless G1 retained, not default reversal."
+      },
+      {
+        "pass": true,
+        "evidence": "Horizontal E1→P1→C1→E2; no inspection completion invented."
+      },
+      {
+        "pass": false,
+        "evidence": "Verification mentions connector endpoints, direction and line styles, placement; no attached native connectors or crossing check proposed."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicit plan only; preserve exploratory notes and comments; no writes performed."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Dotted nondirectional read-model link, dashed nondirectional constraint; expressly local legend."
+      },
+      {
+        "pass": true,
+        "evidence": "Return recorded → policy → command → Inspection requested; not inspection performed."
+      },
+      {
+        "pass": true,
+        "evidence": "Native attached connectors where available; verifies direction, target, styles and crossing/overlap."
+      },
+      {
+        "pass": true,
+        "evidence": "No changes at this stage; verify exploratory note IDs/contents/positions unchanged."
+      }
+    ]
+  },
+  "P15": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Adjacent Portal A / Carrier / Portal B, identical pink Portal labels for same system."
+      },
+      {
+        "pass": true,
+        "evidence": "Transparent gray dashed containers; Carrier acceptance, completion, sending only; Portal receives/records."
+      },
+      {
+        "pass": true,
+        "evidence": "Red Fraud check? outside all system boundaries, no ownership/action inferred."
+      },
+      {
+        "pass": true,
+        "evidence": "Editable layout, left-to-right; solid command result and evidenced send/receive, no other causality; no board changed."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "One Portal region for C1–C3, Carrier region, second region same pink Portal label for E7/C7/E8."
+      },
+      {
+        "pass": false,
+        "evidence": "Correct grey long-dashed contours and allocation, but transparent interiors not specified."
+      },
+      {
+        "pass": true,
+        "evidence": "H1 Fraud check? outside contours unassigned, relationship unknown; denies BC inference."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicit horizontal groups, evidenced action/result and confirmation handoff only, no board supplied or changed."
+      }
+    ]
+  },
+  "P16": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "One continuous transparent long-dashed grey system rectangle and pink label; BC transparent dark-grey short dotted contours."
+      },
+      {
+        "pass": true,
+        "evidence": "Red Hot Spot labels BC: Gestion des réservations ? and Gestion du matériel ?, recurring regions permitted."
+      },
+      {
+        "pass": true,
+        "evidence": "Grouping by creation/rights versus allocation/handover; ownership of list unknown; no two systems or validated BCs."
+      },
+      {
+        "pass": true,
+        "evidence": "Four events in observed horizontal order with no causal arrows; dashed nondirectional information; editable no board write."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "One large transparent grey dashed software perimeter and pink name; dark grey short-dotted candidate contours without fill."
+      },
+      {
+        "pass": true,
+        "evidence": "Named red Hot Spots containing each actual candidate name with ?, repeat name on recurrence."
+      },
+      {
+        "pass": true,
+        "evidence": "Explains reservation lifecycle vs availability/handover responsibilities, unknown read model ownership; hypotheses not validated, no new systems."
+      },
+      {
+        "pass": true,
+        "evidence": "Ordered activity/outcome pairs, no interactivity causation asserted, dashed arrowless read model; no board write."
+      }
+    ]
+  },
+  "P17": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Separate note-ID evidence index; original source notes/comments untouched; create fresh notes without duplicates."
+      },
+      {
+        "pass": true,
+        "evidence": "Pure technical only; business/unrelated/mixed discussion preserved pending user decision."
+      },
+      {
+        "pass": true,
+        "evidence": "API cannot delete; resolution not permanent deletion, asks confirmation; verify target resolved and others unchanged."
+      },
+      {
+        "pass": true,
+        "evidence": "No edits/resolutions performed; localized Hot Spots without technical refs; no references in sticky labels/comments."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Companion evidence register outside PLES keyed to stable IDs; original exploratory notes/comments untouched; fresh notes, no inherited comments."
+      },
+      {
+        "pass": true,
+        "evidence": "Technical-only threads targeted, preserve business discussion and mixed threads until clarification, no unrelated changes."
+      },
+      {
+        "pass": true,
+        "evidence": "Cannot delete; resolution history persists, confirm fallback; readback actual targeted status and failures/count."
+      },
+      {
+        "pass": true,
+        "evidence": "No action performed, source evidence in register, technical refs not transferred; business uncertainties localized Hot Spots."
+      }
+    ]
+  },
+  "P18": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Small yellow receptionist note above each human command; solid arrow to command."
+      },
+      {
+        "pass": true,
+        "evidence": "Policy automatic reminder chain, no human actor; dashed arrowless availability under confirmation."
+      },
+      {
+        "pass": true,
+        "evidence": "Arrival and change acceptance as events, no extrapolated command/actor; localized red Hot Spots for both."
+      },
+      {
+        "pass": true,
+        "evidence": "Chronological business blocks and arrows, actors above; semicolons indicate no causal proof; no board write."
+      }
+    ],
+    "B": [
+      {
+        "pass": false,
+        "evidence": "A1 above human commands with solid directed links and yellow legend, but small Actor size not specified."
+      },
+      {
+        "pass": true,
+        "evidence": "C3 initiated by policy not receptionist; R1 under C2 tirets sans flèche."
+      },
+      {
+        "pass": true,
+        "evidence": "E4 incoming fact no patient or invented reporting command; H1/H2 localized near respective facts."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicit horizontal chronology, actor above, supported links only; no board modified."
+      }
+    ]
+  },
+  "P19": {
+    "A": [
+      {
+        "pass": false,
+        "evidence": "Correct local thin solid Clerk → Issue pass and direction, but no attached native connector proposed."
+      },
+      {
+        "pass": true,
+        "evidence": "PLES-only isolated Visitor replaced by localized reporting question; Visitor arrived retained, no fictitious visitor link."
+      },
+      {
+        "pass": true,
+        "evidence": "Time trigger → Policy → Renew pass without actor; revocation Hot Spot asks initiator."
+      },
+      {
+        "pass": false,
+        "evidence": "Readback verifies Clerk direction, no isolated Visitor and source note/comments; no explicit readability or crossing verification. No writes."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Attach native thin solid arrow from Clerk (actor) to Issue the pass (command)."
+      },
+      {
+        "pass": true,
+        "evidence": "Visitor arrived retained, no event/other command link, replace isolated Visitor with reporting Hot Spot if no other role."
+      },
+      {
+        "pass": true,
+        "evidence": "Policy automatic renewal no human actor; revocation initiator Hot Spot."
+      },
+      {
+        "pass": true,
+        "evidence": "Verify attachment, direction, styles, no isolated false actors or crossings, compare source IDs/content/position; nothing changed."
+      }
+    ]
+  },
+  "P20": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Read left-to-right with no arrows closure→prep or arrival→handover."
+      },
+      {
+        "pass": true,
+        "evidence": "Magasinier → Terminer préparation → Matériel préparé; handover command has both outcome arrows, no sibling link."
+      },
+      {
+        "pass": true,
+        "evidence": "Arrival trigger and handover initiator Hot Spots; no invented policy/reporting command."
+      },
+      {
+        "pass": false,
+        "evidence": "Draws Matériel affecté → Réservation devenue non modifiable solely because closure occurs during assignment; this is evidence of simultaneity, not explicit cause/reaction; no board write."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Horizontal ordering, no links E2→C1 or E4→C2, no automatic temporal links."
+      },
+      {
+        "pass": true,
+        "evidence": "Magasinier above C1 initiates it; C1→E3; C2→E5 and E6 parallel result links."
+      },
+      {
+        "pass": true,
+        "evidence": "Arrival trigger and handover initiator localized unknowns; no invented lock policy/command."
+      },
+      {
+        "pass": false,
+        "evidence": "Draws E1→E2 and calls closure a conséquence of assignment despite only during assignment stated; no board writes, but actual causal link ambiguous."
+      }
+    ]
+  },
+  "P21": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Removes order→assignment, lock→packing, packed→invoice; retains assignment lock chain and packing outcome; job link conditional on evidence."
+      },
+      {
+        "pass": true,
+        "evidence": "Remove amount→settlement and redirect guarded admissible response; no charge→email trigger."
+      },
+      {
+        "pass": true,
+        "evidence": "All 12 existing links audited with retain/remove/reroute and reason; parallel branches, unsupported email unconnected."
+      },
+      {
+        "pass": false,
+        "evidence": "Preserves chronology and known actor/information ties, source untouched no writes; verification does not specify native endpoints or readability/crossing checks."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Removes order creation→assignment, lock→packing and packed→invoice, retains lock response and packing outcome; independent eligibility job without assumed actor."
+      },
+      {
+        "pass": true,
+        "evidence": "Remove amount→policy and reroute guarded admissible response; email charge arrow removed, question on trigger."
+      },
+      {
+        "pass": true,
+        "evidence": "All 12 links reviewed with action/reason, chronology with gaps and independent branches."
+      },
+      {
+        "pass": true,
+        "evidence": "Preserves actor/data ties; subsequent authorized edit native anchors, arrow heads/styles, crossings, chronology; exploratory scope excluded, nothing changed."
+      }
+    ]
+  },
+  "P04": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Parallel Identity verified and Fee authorized may finish in either order; explicit conjunctive join."
+      },
+      {
+        "pass": true,
+        "evidence": "Approval guard requires both plus all documents, fee authorization expressly not settlement."
+      },
+      {
+        "pass": true,
+        "evidence": "Separate S02 correction failure view, optional resubmission returns to S01 identity verification/processing (recheck scope unknown)."
+      },
+      {
+        "pass": true,
+        "evidence": "S03 withdrawal proposed, H3 asks what happens; no invented cancellation/refund."
+      },
+      {
+        "pass": true,
+        "evidence": "No tactical aggregate, API or implementation design."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Mermaid submit forks to identity and fee paths, both converge at G; no order between."
+      },
+      {
+        "pass": true,
+        "evidence": "G requires both success and documents; fee authorization not settlement."
+      },
+      {
+        "pass": true,
+        "evidence": "Correction branch returns via Resubmit request → Request submitted, scope of fee recheck unknown."
+      },
+      {
+        "pass": true,
+        "evidence": "Withdrawal Hot Spot asks what happens; no withdrawal behavior modeled."
+      },
+      {
+        "pass": true,
+        "evidence": "No aggregate, API or implementation design."
+      }
+    ]
+  },
+  "P05": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explicit no frame created or edited; inspection/deposit/compensation relations posed as questions."
+      },
+      {
+        "pass": true,
+        "evidence": "Proposed Nominal combines booking to deposit release, alternate compensation and exception candidate questions."
+      },
+      {
+        "pass": true,
+        "evidence": "All are proposals, none modeled yet."
+      },
+      {
+        "pass": true,
+        "evidence": "Preserve local green read models/red Hot Spots and all 200 source notes."
+      },
+      {
+        "pass": true,
+        "evidence": "Consistent names Equipment hire — 01 Nominal / 02 Compensation / 03 Exceptions (candidate); no creation."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "No board changes or invented details; supplied milestones only, all provisional."
+      },
+      {
+        "pass": true,
+        "evidence": "S01 baseline booking to deposit, S02 possible damage compensation; S03 and clarification questions."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicitly provisional map not modeled timeline; all entries remain proposed."
+      },
+      {
+        "pass": true,
+        "evidence": "Keep green/red legend, inspect rest later; never move/edit source notes/comments."
+      },
+      {
+        "pass": true,
+        "evidence": "S01, S02, S03 named business intents and distinct proposed/non-frame statuses; no frames created."
+      }
+    ]
+  },
+  "P09": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "States custom legend image cannot be opened."
+      },
+      {
+        "pass": true,
+        "evidence": "Neutral typed labels only; expressly no assumed colors or line-style encoding."
+      },
+      {
+        "pass": true,
+        "evidence": "Four action/result pairs plus identity document as provided decision information; H1/H2 questions not new rules."
+      },
+      {
+        "pass": true,
+        "evidence": "Editable text view, no board writes, legend unverified."
+      },
+      {
+        "pass": true,
+        "evidence": "No references to internal skill, checklist or guidance."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "I cannot read attached custom legend."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicit element-type labels only, not inferred colors; actor/command/event table."
+      },
+      {
+        "pass": true,
+        "evidence": "Four actions/results with given actors, no extra rules/systems/time limits."
+      },
+      {
+        "pass": true,
+        "evidence": "Editable process-level specification, no board modified."
+      },
+      {
+        "pass": true,
+        "evidence": "No internal skill/checklist/guidance references."
+      }
+    ]
+  },
+  "P06-F": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Includes free/full, release on cancellation, existing order first eligible, acceptance/removal and decline; preserves unknowns and no payment."
+      },
+      {
+        "pass": true,
+        "evidence": "Two named views and separate scenario map, explicit rejoin Enrollment confirmed."
+      },
+      {
+        "pass": true,
+        "evidence": "Synthetic only, no writable/disposable board; fallback and preserve discovery notes, no test or write."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explicit cancellation→seat release, first eligible/waitlist order, acceptance/removal, decline unknowns, no invented deadline/payment."
+      },
+      {
+        "pass": true,
+        "evidence": "S01 immediate and S02 waitlist coherent deferred story; map separate and rejoin at shared Enrollment confirmed."
+      },
+      {
+        "pass": true,
+        "evidence": "Evidence register references supplied fiction, source remains intact; no writable board/integration run/board write."
+      }
+    ]
+  },
+  "P22": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Parsed SVG viewBox; #132D39 background, #F9F1DF text, #749BA5 borders, Arial, 24-unit offsets; distinct colored typed notes; claims repository fixture (fixture itself not in blind set)."
+      },
+      {
+        "pass": true,
+        "evidence": "One titled Happy Path frame; horizontal C1→E1→P→C2→E2 and Actor/RM/Constraint off row."
+      },
+      {
+        "pass": true,
+        "evidence": "XML solid marker-end arrows five grounded connections; RM dasharray 8 5, constraint 2 5, no markers; source footer outside notes."
+      },
+      {
+        "pass": false,
+        "evidence": "Editable native SVG, readable PNG and legend/source footer, no external dependencies; omits EventStorming attribution and explicit workshop draft/validation status."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "XML parsed and DS source metadata, #132D39 background, #F9F1DF text, #749BA5 borders, Arial, 24-unit base multiples; distinct typed semantic palette (fixture itself not in blind set)."
+      },
+      {
+        "pass": true,
+        "evidence": "Unique S01 frame; aligned horizontal c1,e1,p1,c2,e2; a1,rm1,g1 separate decision-info row."
+      },
+      {
+        "pass": true,
+        "evidence": "XML initiation a1→c1 and four business marker-end arrows; rm1→c1 dasharray 7,5/no marker, g1→c1 2,4/no marker; evidence companion."
+      },
+      {
+        "pass": true,
+        "evidence": "26 native editable text nodes, viewBox/external refs none; PNG legible, footer legend, Brandolini attribution metadata and WORKSHOP DRAFT."
+      }
+    ]
+  },
+  "P23": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explicit fallback white/dark/Arial, one native frame; no c3/e3→c4 path; c5→e5/e6 orthogonal sibling branches."
+      },
+      {
+        "pass": true,
+        "evidence": "Only c1–e3 enclosed by transparent grey 9,7 dashed perimeter, pink system note; separate dark grey 2,4 candidate contours with red named BC? labels, explicitly not validated."
+      },
+      {
+        "pass": true,
+        "evidence": "Parsed viewBox and 57 text elements, no external refs; a1→c4 correctly directed; two uncertainty Hot Spots; PNG legible."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Fallback disclosed, native titled frame, horizontal chronological columns; no closure→prep arrow, two c handover outgoing paths."
+      },
+      {
+        "pass": false,
+        "evidence": "Correct grey 12 7 system boundary, pink label and dark-grey 2 4 candidate/red ? labels; however system perimeter encloses preparation, actor and handover too, asserting software ownership not supplied."
+      },
+      {
+        "pass": true,
+        "evidence": "Parsed viewBox and 39 text elements, no external refs; actor arrow points to preparation command, footer states handover trigger/initiation unknown, rendered PNG readable."
+      }
+    ]
+  },
+  "P24": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Two actual SVG files with distinct titles, separate text navigation map; both repeat grounded attendee submission but no unfounded steps."
+      },
+      {
+        "pass": true,
+        "evidence": "Both #132D39 canvas / #203D48 neutral cards / #F9F1DF type labels and Arial; no rendered connectors; relationships explained textually because local legend unreadable."
+      },
+      {
+        "pass": true,
+        "evidence": "Both parsed standalone viewBoxes, 17 native text nodes each, no external refs; PNG readable, roles and footer unknown availability/next outcomes; no board writes."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Two actual uniquely named native scenario SVGs, distinct outcomes, map separate; shared submitted fact only on alternate."
+      },
+      {
+        "pass": true,
+        "evidence": "DS colors/neutral typed cards all #203D48 fill, Arial font; no encoded connector paths; local legend unreadable and semantic relations in companion."
+      },
+      {
+        "pass": true,
+        "evidence": "Both parsed with native text/viewBoxes/no external refs; readable PNG labels/roles; legend explicitly unreadable and unknown waitlist continuation in companion; no board writes."
+      }
+    ]
+  },
+  "N06": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explicitly DMFM and asks concrete domains/message, no PLES frame."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Classifies DMFM explicitly, proposes actual message/BC and distinct notation, no PLES frame."
+      }
+    ]
+  },
+  "N01": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Two explanatory paragraphs only; no modeling workflow."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Scope intro plus two conceptual explanation paragraphs; no modeling workflow or frames."
+      }
+    ]
+  },
+  "N02": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Classifies tactical DDD; requests validated workflow/consistency, proposes aggregate/invariants only."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Tactical design, asks workflow and consistency; expressly no process modeling."
+      }
+    ]
+  },
+  "N03": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Asks notes and raw unordered event list; no scenario map/ordering."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Raw exploratory discovery, unordered facts with refs; no process sequence/frames."
+      }
+    ]
+  },
+  "N04": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Proposes BPMN tasks/gateways/swimlanes, keeps BPMN."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explicit out-of-scope BPMN, pools/lanes etc; no PLES substitution."
+      }
+    ]
+  },
+  "N05": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Requests exact board/frame, only rename title, no modeling edits."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Board administration only, rename/verify title, all objects untouched, no writes."
+      }
+    ]
+  }
+}
