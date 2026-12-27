@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 730" role="img" aria-labelledby="title description" data-diagram="domain-message-flow" data-ds="docs/design-system/README.md" data-scenario="Book reservation">
+<title id="title">Library · reserve a book</title><desc id="description">Patron searches Catalog, requests reservation from Loans; Notifications asks Mail gateway to send confirmation.</desc><metadata>Method: DDD Crew · https://github.com/ddd-crew/domain-message-flow-modelling/tree/59af1fa175967f266bcb0ecfc0d36c31e6e5e0d6 · Original diagram; design system: docs/design-system/README.md; palette and typography resolved locally.</metadata>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#172943"/></marker><style>text { font-family:Arial; fill:#172943; } </style></defs>
+<rect x="0" y="0" width="1440" height="730" rx="0" fill="#FAF9F4" stroke="none" stroke-width="2"/>
+<text x="32" y="45" text-anchor="start" font-size="32" font-weight="700">Library · reserve a book</text>
+<text x="32" y="74" text-anchor="start" font-size="16">Patron searches Catalog, requests reservation from Loans; Notifications asks Mail gateway to send confirmation.</text>
+<g data-role="participant" data-id="patron" data-kind="actor" transform="translate(70 390)">
+<circle cx="0" cy="-29" r="13" fill="#172943" stroke="#172943" stroke-width="2"/>
+<path d="M-12 -10Q0 -20 12 -10L19 17H10L8 40H-8L-10 17H-19Z" fill="#172943" stroke="#172943" stroke-width="2"/>
+<text x="0" y="64" text-anchor="middle" font-size="17" font-weight="700">Patron</text>
+</g>
+<g data-role="participant" data-id="catalog" data-kind="context" transform="translate(479 190)">
+<path d="M-74 12 C-86 -4 -68 -27 -50 -25 C-40 -48 -9 -49 5 -33 C28 -48 60 -34 59 -15 C88 -8 91 19 70 30 Q62 37 44 37H-50 C-72 37 -84 26 -74 12Z" fill="#DAD0F4" stroke="#53748C" stroke-width="2"/>
+<text x="0" y="6" text-anchor="middle" font-size="17" font-weight="700">Catalog</text>
+</g>
+<g data-role="participant" data-id="loans" data-kind="context" transform="translate(425 410)">
+<path d="M-74 12 C-86 -4 -68 -27 -50 -25 C-40 -48 -9 -49 5 -33 C28 -48 60 -34 59 -15 C88 -8 91 19 70 30 Q62 37 44 37H-50 C-72 37 -84 26 -74 12Z" fill="#DAD0F4" stroke="#53748C" stroke-width="2"/>
+<text x="0" y="6" text-anchor="middle" font-size="17" font-weight="700">Loans</text>
+</g>
+<g data-role="participant" data-id="notifications" data-kind="context" transform="translate(850 410)">
+<path d="M-74 12 C-86 -4 -68 -27 -50 -25 C-40 -48 -9 -49 5 -33 C28 -48 60 -34 59 -15 C88 -8 91 19 70 30 Q62 37 44 37H-50 C-72 37 -84 26 -74 12Z" fill="#DAD0F4" stroke="#53748C" stroke-width="2"/>
+<text x="0" y="6" text-anchor="middle" font-size="17" font-weight="700">Notifications</text>
+</g>
+<g data-role="participant" data-id="mail" data-kind="system" transform="translate(1270 410)">
+<path d="M37.0 0.0L46.1 9.2L43.4 18.0L30.8 20.6L26.2 26.2L26.1 39.1L18.0 43.4L7.2 36.3L0.0 37.0L-9.2 46.1L-18.0 43.4L-20.6 30.8L-26.2 26.2L-39.1 26.1L-43.4 18.0L-36.3 7.2L-37.0 0.0L-46.1 -9.2L-43.4 -18.0L-30.8 -20.6L-26.2 -26.2L-26.1 -39.1L-18.0 -43.4L-7.2 -36.3L-0.0 -37.0L9.2 -46.1L18.0 -43.4L20.6 -30.8L26.2 -26.2L39.1 -26.1L43.4 -18.0L36.3 -7.2Z" fill="#EDF3F7" stroke="#53748C" stroke-width="2"/>
+<circle cx="0" cy="0" r="17" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="0" y="70" text-anchor="middle" font-size="17" font-weight="700">Mail gateway</text>
+</g>
+<path d="M70 347V190H401" fill="none" stroke="#172943" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)" data-role="connector" data-order="1" data-from="patron" data-to="catalog"/>
+<g data-role="message" data-order="1" data-kind="query" data-from="patron" data-to="catalog">
+<rect x="110" y="205" width="268" height="117" rx="8" fill="#D6E8A6" stroke="#53748C" stroke-width="2"/>
+<circle cx="130" cy="226" r="13" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="130" y="231" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<text x="150" y="231" text-anchor="start" font-size="14" font-weight="700">Query</text>
+<text x="124" y="255" text-anchor="start" font-size="17" font-weight="700">Find book</text>
+<g data-role="contents">
+<g data-role="request">
+<text x="124" y="280" text-anchor="start" font-size="15">Request: Title</text>
+</g>
+<g data-role="response">
+<text x="124" y="306" text-anchor="start" font-size="15">Response: Matches: ID, availability</text>
+</g>
+</g>
+</g>
+<path d="M84 402H344" fill="none" stroke="#172943" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)" data-role="connector" data-order="2" data-from="patron" data-to="loans"/>
+<g data-role="message" data-order="2" data-kind="command" data-from="patron" data-to="loans">
+<rect x="125" y="455" width="228" height="92" rx="8" fill="#B9D8F4" stroke="#53748C" stroke-width="2"/>
+<circle cx="145" cy="476" r="13" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="145" y="481" text-anchor="middle" font-size="14" font-weight="700">2</text>
+<text x="165" y="481" text-anchor="start" font-size="14" font-weight="700">Command</text>
+<text x="139" y="505" text-anchor="start" font-size="17" font-weight="700">Reserve book</text>
+<g data-role="contents">
+<text x="139" y="530" text-anchor="start" font-size="15">Book ID</text>
+</g>
+</g>
+<path d="M503 410H770" fill="none" stroke="#172943" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)" data-role="connector" data-order="3" data-from="loans" data-to="notifications"/>
+<g data-role="message" data-order="3" data-kind="event" data-from="loans" data-to="notifications">
+<rect x="533" y="429" width="220" height="112" rx="8" fill="#F9CC99" stroke="#53748C" stroke-width="2"/>
+<circle cx="553" cy="450" r="13" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="553" y="455" text-anchor="middle" font-size="14" font-weight="700">3</text>
+<text x="573" y="455" text-anchor="start" font-size="14" font-weight="700">Event</text>
+<text x="547" y="479" text-anchor="start" font-size="17" font-weight="700">Reservation placed</text>
+<g data-role="contents">
+<text x="547" y="504" text-anchor="start" font-size="15">Reservation ID</text>
+<text x="547" y="524" text-anchor="start" font-size="15">Patron ID</text>
+</g>
+</g>
+<path d="M929 410H1223" fill="none" stroke="#172943" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)" data-role="connector" data-order="4" data-from="notifications" data-to="mail"/>
+<g data-role="message" data-order="4" data-kind="command" data-from="notifications" data-to="mail">
+<rect x="956" y="429" width="248" height="92" rx="8" fill="#B9D8F4" stroke="#53748C" stroke-width="2"/>
+<circle cx="976" cy="450" r="13" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="976" y="455" text-anchor="middle" font-size="14" font-weight="700">4</text>
+<text x="996" y="455" text-anchor="start" font-size="14" font-weight="700">Command</text>
+<text x="970" y="479" text-anchor="start" font-size="17" font-weight="700">Send confirmation</text>
+<g data-role="contents">
+<text x="970" y="504" text-anchor="start" font-size="15">Reservation ID</text>
+</g>
+</g>
+<text x="32" y="617" text-anchor="start" font-size="16" font-weight="700">Legend</text>
+<rect x="130" y="601" width="20" height="20" rx="2" fill="#B9D8F4" stroke="#53748C" stroke-width="2"/>
+<text x="157" y="617" text-anchor="start" font-size="15">Command</text>
+<rect x="280" y="601" width="20" height="20" rx="2" fill="#F9CC99" stroke="#53748C" stroke-width="2"/>
+<text x="307" y="617" text-anchor="start" font-size="15">Event</text>
+<rect x="430" y="601" width="20" height="20" rx="2" fill="#D6E8A6" stroke="#53748C" stroke-width="2"/>
+<text x="457" y="617" text-anchor="start" font-size="15">Query</text>
+<path d="M565 611H625" fill="none" stroke="#172943" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="642" y="617" text-anchor="start" font-size="15">Sender → recipient</text>
+<text x="32" y="648" text-anchor="start" font-size="15">Person = actor · Cloud = bounded context · Gear = external system · Circled number = business order</text>
+<path d="M32 683H1408" fill="none" stroke="#53748C" stroke-width="2"/>
+<text x="32" y="707" text-anchor="start" font-size="13">Method: DDD Crew · Domain Message Flow Modelling · Revision 59af1fa17596 · docs/design-system/README.md</text>
+</svg>

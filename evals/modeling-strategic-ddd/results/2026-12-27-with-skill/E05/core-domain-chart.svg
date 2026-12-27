@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" role="img" aria-labelledby="title description" data-diagram="core-domain-chart" data-ds="fallback">
+<title id="title">Core Domain Chart</title><desc id="description">Perspective: domains supplied by stakeholders · no assessments available.</desc><metadata>Method: DDD Crew · https://github.com/ddd-crew/core-domain-charts/tree/753e0a83a148d91d0f01b24dc3a2f7004aa58bd9 · Original diagram; design system: fallback; palette and typography resolved locally.</metadata>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#182438"/></marker><style>text { font-family:system-ui, sans-serif; fill:#182438; } </style></defs>
+<rect x="0" y="0" width="1100" height="660" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="32" y="45" text-anchor="start" font-size="32" font-weight="700">Core Domain Chart</text>
+<text x="32" y="74" text-anchor="start" font-size="16">Perspective: domains supplied by stakeholders · no assessments available.</text>
+<g data-role="zone" data-kind="generic">
+<rect x="100" y="135" width="130" height="350" rx="0" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+<text x="165" y="165" text-anchor="middle" font-size="18" font-weight="700">Generic</text>
+</g>
+<g data-role="zone" data-kind="supporting">
+<path d="M230 135H410V335H715V485H230Z" fill="#DDE8F5" stroke="#334155" stroke-width="2"/>
+<text x="320" y="460" text-anchor="middle" font-size="18" font-weight="700">Supporting</text>
+</g>
+<g data-role="zone" data-kind="core">
+<path d="M410 135H715V335H410Z" fill="#D9E8C3" stroke="#334155" stroke-width="2"/>
+<text x="562" y="165" text-anchor="middle" font-size="18" font-weight="700">Core</text>
+</g>
+<g data-role="axis" data-axis="complexity">
+<path d="M100 485V115" fill="none" stroke="#182438" stroke-width="2" marker-end="url(#arrow)"/>
+<g transform="translate(40 310) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-size="19" font-weight="700">Model Complexity</text>
+</g>
+<text x="55" y="142" text-anchor="start" font-size="13">High</text>
+<text x="58" y="481" text-anchor="start" font-size="13">Low</text>
+</g>
+<g data-role="axis" data-axis="differentiation">
+<path d="M100 485H735" fill="none" stroke="#182438" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="417" y="530" text-anchor="middle" font-size="19" font-weight="700">Business Differentiation</text>
+<text x="100" y="505" text-anchor="start" font-size="13">Low</text>
+<text x="715" y="505" text-anchor="start" font-size="13">High</text>
+</g>
+<rect x="768" y="135" width="300" height="350" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+<text x="788" y="167" text-anchor="start" font-size="20" font-weight="700">Pending assessment</text>
+<g data-role="unassessed">
+<rect x="790" y="190" width="254" height="92" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="803" y="215" text-anchor="start" font-size="17" font-weight="700">Search</text>
+<text x="803" y="240" text-anchor="start" font-size="15">Complexity: Unknown</text>
+<text x="803" y="262" text-anchor="start" font-size="15">Differentiation: Unknown</text>
+</g>
+<g data-role="unassessed">
+<rect x="790" y="298" width="254" height="92" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="803" y="323" text-anchor="start" font-size="17" font-weight="700">Catalog</text>
+<text x="803" y="348" text-anchor="start" font-size="15">Complexity: Unknown</text>
+<text x="803" y="370" text-anchor="start" font-size="15">Differentiation: Unknown</text>
+</g>
+<text x="788" y="445" text-anchor="start" font-size="15" font-weight="700">No positions assigned.</text>
+<text x="100" y="565" text-anchor="start" font-size="15">Legend: colored areas = qualitative zones. Positions and classifications are not established.</text>
+<path d="M32 613H1068" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="32" y="637" text-anchor="start" font-size="13">Method: DDD Crew · Core Domain Charts · Revision 753e0a83a148 · fallback</text>
+</svg>

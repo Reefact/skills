@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 650" role="img" aria-labelledby="title description" data-diagram="domain-message-flow" data-ds="fallback" data-scenario="Admit notice">
+<title id="title">A · Admit notice</title><desc id="description">Editor requests admission; Archive reports the admitted notice.</desc><metadata>Method: DDD Crew · https://github.com/ddd-crew/domain-message-flow-modelling/tree/59af1fa175967f266bcb0ecfc0d36c31e6e5e0d6 · Original diagram; design system: fallback; palette and typography resolved locally.</metadata>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#182438"/></marker><style>text { font-family:system-ui, sans-serif; fill:#182438; } </style></defs>
+<rect x="0" y="0" width="850" height="650" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="32" y="45" text-anchor="start" font-size="32" font-weight="700">A · Admit notice</text>
+<text x="32" y="74" text-anchor="start" font-size="16">Editor requests admission; Archive reports the admitted notice.</text>
+<g data-role="participant" data-id="editor" data-kind="actor" transform="translate(110 320)">
+<circle cx="0" cy="-29" r="13" fill="#182438" stroke="#182438" stroke-width="2"/>
+<path d="M-12 -10Q0 -20 12 -10L19 17H10L8 40H-8L-10 17H-19Z" fill="#182438" stroke="#182438" stroke-width="2"/>
+<text x="0" y="64" text-anchor="middle" font-size="17" font-weight="700">Editor</text>
+</g>
+<g data-role="participant" data-id="archive" data-kind="context" transform="translate(735 320)">
+<path d="M-74 12 C-86 -4 -68 -27 -50 -25 C-40 -48 -9 -49 5 -33 C28 -48 60 -34 59 -15 C88 -8 91 19 70 30 Q62 37 44 37H-50 C-72 37 -84 26 -74 12Z" fill="#E4D6F8" stroke="#334155" stroke-width="2"/>
+<text x="0" y="6" text-anchor="middle" font-size="17" font-weight="700">Archive</text>
+</g>
+<path d="M120 306H663" fill="none" stroke="#182438" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)" data-role="connector" data-order="1" data-from="editor" data-to="archive"/>
+<g data-role="message" data-order="1" data-kind="command" data-from="editor" data-to="archive">
+<rect x="264" y="190" width="322" height="92" rx="8" fill="#CFE8FF" stroke="#334155" stroke-width="2"/>
+<circle cx="284" cy="211" r="13" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="284" y="216" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<text x="304" y="216" text-anchor="start" font-size="14" font-weight="700">Command</text>
+<text x="278" y="240" text-anchor="start" font-size="17" font-weight="700">Admit notice</text>
+<g data-role="contents">
+<text x="278" y="265" text-anchor="start" font-size="15">Source URL, title</text>
+</g>
+</g>
+<path d="M660 336H129" fill="none" stroke="#182438" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)" data-role="connector" data-order="2" data-from="archive" data-to="editor"/>
+<g data-role="message" data-order="2" data-kind="event" data-from="archive" data-to="editor">
+<rect x="264" y="357" width="322" height="92" rx="8" fill="#FFE0A6" stroke="#334155" stroke-width="2"/>
+<circle cx="284" cy="378" r="13" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="284" y="383" text-anchor="middle" font-size="14" font-weight="700">2</text>
+<text x="304" y="383" text-anchor="start" font-size="14" font-weight="700">Event</text>
+<text x="278" y="407" text-anchor="start" font-size="17" font-weight="700">Notice admitted</text>
+<g data-role="contents">
+<text x="278" y="432" text-anchor="start" font-size="15">Notice ID</text>
+</g>
+</g>
+<text x="32" y="522" text-anchor="start" font-size="16" font-weight="700">Legend</text>
+<rect x="130" y="506" width="20" height="20" rx="2" fill="#CFE8FF" stroke="#334155" stroke-width="2"/>
+<text x="157" y="522" text-anchor="start" font-size="15">Command</text>
+<rect x="280" y="506" width="20" height="20" rx="2" fill="#FFE0A6" stroke="#334155" stroke-width="2"/>
+<text x="307" y="522" text-anchor="start" font-size="15">Event</text>
+<rect x="430" y="506" width="20" height="20" rx="2" fill="#DDF1AA" stroke="#334155" stroke-width="2"/>
+<text x="457" y="522" text-anchor="start" font-size="15">Query</text>
+<path d="M565 516H625" fill="none" stroke="#182438" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="642" y="522" text-anchor="start" font-size="15">Sender → recipient</text>
+<text x="32" y="553" text-anchor="start" font-size="15">Person = actor · Cloud = bounded context · Gear = external system · Circled number = business order</text>
+<path d="M32 603H818" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="32" y="627" text-anchor="start" font-size="13">Method: DDD Crew · Domain Message Flow Modelling · Revision 59af1fa17596 · fallback</text>
+</svg>

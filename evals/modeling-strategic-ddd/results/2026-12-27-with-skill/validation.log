@@ -1,0 +1,6 @@
+E01/library.svg: PASS (structural checks only)
+E02/admit.svg: PASS (structural checks only)
+E02/investigate.svg: PASS (structural checks only)
+E03/context-map.svg: PASS (structural checks only)
+E04/returns-canvas.svg: PASS (structural checks only)
+E05/core-domain-chart.svg: PASS (structural checks only)

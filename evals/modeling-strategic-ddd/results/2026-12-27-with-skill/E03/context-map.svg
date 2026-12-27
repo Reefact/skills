@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" role="img" aria-labelledby="title description" data-diagram="context-map" data-ds="docs/design-system/README.md">
+<title id="title">Context map · Billing model</title><desc id="description">Perspective: strategic model influence and independently evolving contexts.</desc><metadata>Method: DDD Crew · https://github.com/ddd-crew/context-mapping/tree/6362f2793fd57e8d6e0dc78ed1dbf797ce5aa6c8 · Original diagram; design system: docs/design-system/README.md; palette and typography resolved locally.</metadata>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4 0 8Z" fill="#172943"/></marker><style>text { font-family:Arial; fill:#172943; } </style></defs>
+<rect x="0" y="0" width="1100" height="820" rx="0" fill="#FAF9F4" stroke="none" stroke-width="2"/>
+<text x="32" y="45" text-anchor="start" font-size="32" font-weight="700">Context map · Billing model</text>
+<text x="32" y="74" text-anchor="start" font-size="16">Perspective: strategic model influence and independently evolving contexts.</text>
+<g data-role="context">
+<circle cx="220" cy="270" r="108" fill="#DAD0F4" stroke="#53748C" stroke-width="2"/>
+<text x="220" y="275" text-anchor="middle" font-size="23" font-weight="700">Billing</text>
+</g>
+<g data-role="context">
+<circle cx="850" cy="270" r="108" fill="#DAD0F4" stroke="#53748C" stroke-width="2"/>
+<text x="850" y="275" text-anchor="middle" font-size="23" font-weight="700">Invoicing</text>
+</g>
+<g data-role="context">
+<circle cx="220" cy="560" r="108" fill="#DAD0F4" stroke="#53748C" stroke-width="2"/>
+<text x="220" y="565" text-anchor="middle" font-size="23" font-weight="700">Analytics</text>
+</g>
+<g data-role="relationship" data-from="Billing" data-to="Invoicing" data-kind="upstream-downstream">
+<path d="M328 270H742" fill="none" stroke="#274C77" stroke-width="2"/>
+<circle cx="351" cy="270" r="18" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="351" y="276" text-anchor="middle" font-size="16" font-weight="700">U</text>
+<circle cx="719" cy="270" r="18" fill="#FAF9F4" stroke="#53748C" stroke-width="2"/>
+<text x="719" y="276" text-anchor="middle" font-size="16" font-weight="700">D</text>
+<rect x="670" y="220" width="71" height="35" rx="8" fill="#EDF3F7" stroke="#53748C" stroke-width="2"/>
+<text x="705" y="243" text-anchor="middle" font-size="16" font-weight="700">ACL</text>
+<text x="535" y="211" text-anchor="middle" font-size="17" font-weight="700">Model translation</text>
+<text x="535" y="304" text-anchor="middle" font-size="15">Planning agreement not supplied</text>
+</g>
+<g data-role="relationship" data-from="Billing" data-to="Analytics" data-kind="free">
+<path d="M220 378V452" fill="none" stroke="#274C77" stroke-width="2" stroke-dasharray="2 7"/>
+<text x="241" y="423" text-anchor="start" font-size="16" font-weight="700">Free · independent</text>
+</g>
+<text x="425" y="500" text-anchor="start" font-size="18" font-weight="700">Legend</text>
+<text x="425" y="530" text-anchor="start" font-size="16">U = upstream (controls model)</text>
+<text x="425" y="558" text-anchor="start" font-size="16">D = downstream (consumes model)</text>
+<text x="425" y="586" text-anchor="start" font-size="16">ACL = Anticorruption Layer</text>
+<text x="425" y="614" text-anchor="start" font-size="16">Solid = upstream/downstream relationship</text>
+<text x="425" y="642" text-anchor="start" font-size="16">Dotted Free = stated independence</text>
+<path d="M32 773H1068" fill="none" stroke="#53748C" stroke-width="2"/>
+<text x="32" y="797" text-anchor="start" font-size="13">Method: DDD Crew · Context Mapping · Revision 6362f2793fd5 · docs/design-system/README.md</text>
+</svg>
