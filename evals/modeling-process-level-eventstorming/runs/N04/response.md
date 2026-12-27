@@ -1,0 +1,1 @@
+Please provide the process specification. I'll create a BPMN diagram with relevant start/end events, tasks, gateways, message or sequence flows and participant swimlanes, keeping the notation BPMN throughout.

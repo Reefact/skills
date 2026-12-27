@@ -1,0 +1,1 @@
+Not Process Level EventStorming. This is a DDD Domain Message Flow Modelling request. Need the concrete domains, sender/receiver, message, and repository design tokens for a faithful SVG. Use communication-flow notation, not an EventStorming frame.

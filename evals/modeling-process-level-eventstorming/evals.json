@@ -1,0 +1,47 @@
+{
+  "skill": "modeling-process-level-eventstorming",
+  "version": "draft-1",
+  "evals": [
+    {
+      "id": "P01", "should_trigger": true,
+      "prompt": "Create a Process Level EventStorming scenario map and the nominal model for a library lending process. A patron selects a book. A librarian checks membership and borrowing limits from the patron record; if both pass and the copy is available, the librarian registers a loan and provides the due date. A copy unavailable at this stage can be reserved; a suspended member must resolve their membership before borrowing. An already lent book can be returned. Keep the scope from selection to loan registration; propose other relevant scenarios without building them yet.",
+      "checks": ["One complete nominal scenario with selection or explicit precondition, checks and loan outcome; not just a three-event summary", "Librarian/patron roles, relevant information and business decisions visible", "Unavailable copy/reservation and membership suspension considered as different alternatives; return is outside scope or a linked process", "Only the nominal scenario is modeled; other scenarios are proposed", "Frame name is meaningful and unique; no invented due date or borrowing limit"]
+    },
+    {
+      "id": "P02", "should_trigger": true,
+      "prompt": "From these notes create readable process EventStormings for a conference registration. Registration opens; attendee selects a workshop; seat eligibility is checked (membership, age category, capacity); booking is held; payment provider returns accepted or rejected; confirmed reservation issues ticket; unpaid holds expire and release seats. A paid attendee can cancel before the allowed deadline, triggering reimbursement and seat release. Different price brackets change the fee only. If the provider is unavailable, the payment outcome is unknown. Model the happy path and all significant alternatives, but not every branch.",
+      "checks": ["Nominal path keeps eligibility, hold, provider response and ticket issuance", "Separates expiry and cancellation/compensation where meaningful, groups mere eligibility/price variants rather than one frame per condition", "Distinguishes unknown payment outcome from rejection; does not invent timeout or compensation", "Every modeled scenario has one distinct frame and a meaningful entry/outcome", "Scenario catalog identifies divergence, rejoin or terminal outcome, and any unresolved links"]
+    },
+    {
+      "id": "P03", "should_trigger": true,
+      "prompt": "Build PLES models from the following legacy evidence: a maintenance ticket is created when a technician records a defect; an inspection can require parts; a parts request is fulfilled by a warehouse; an inspector can close a ticket only when repair and safety inspection are recorded. The dashboard calculates READY when the repair flag is set. The export contains a TicketClosed message definition, but no publisher. There are also audit columns, retry loops and unrelated stock inventory events. A separate note claims closure is automatic, without evidence.",
+      "checks": ["Separates observed closure guard from dashboard READY and message declaration", "No invented automatic closure or publication", "Models the nominal repair and inspection process, with external handoff if relevant, not the entire warehouse process", "Conflict and missing ordering/actor captured as localized Hot Spots", "Excludes irrelevant technical and inventory notes without erasing source material"]
+    },
+    {
+      "id": "P04", "should_trigger": true,
+      "prompt": "Model this service request as Process Level EventStorming, current process only. An applicant submits a request; identity verification and a fee authorization can finish in either order. The reviewer may approve only after both succeeded and all required documents were supplied. A failed verification leads to a correction request, and the applicant may resubmit. The fee authorization is not settlement. We don't know what happens on withdrawal.",
+      "checks": ["Shows two independent paths and join without asserting order", "Approval after both outcomes and documents, no invented settlement", "Correction loop or separate scenario according to complexity, with explicit return point", "Withdrawal left as a Hot Spot or proposed scenario pending evidence", "No premature aggregate, API or implementation design"]
+    },
+    {
+      "id": "P05", "should_trigger": true,
+      "prompt": "We already have an exploratory board with 200 notes and a legend that uses green for read models and red for Hot Spots. Only propose the scenario map for equipment hire, no board changes yet. Booking, collection, return, damage inspection, deposit release and compensation are in the notes; details are not yet provided.",
+      "checks": ["No board edits and no fabricated detail", "Proposes a non-trivial nominal scenario and meaningful alternatives or clarifying Hot Spots", "Clearly separates proposed from modeled scenarios", "Preserves source board and local notation", "Names the intended frames consistently without actually creating them"]
+    },
+    {
+      "id": "P06", "should_trigger": true,
+      "prompt": "On the supplied whiteboard, create two Process Level EventStorming frames for a workshop enrollment: the normal confirmed enrollment and a waitlist promotion when a seat is released. Enrollment and promotion facts are supplied in the attached source. Use the existing legend; do not move or remove source notes. If the board cannot be written, provide an editable specification instead.",
+      "checks": ["Uses only supplied evidence; if attachment unavailable, reports it rather than inventing", "One frame per modeled scenario, distinct titles, no unnecessary additional frames", "Reference/duplicate source notes without destructive operations", "Waitlist scenario has explicit trigger and rejoin/outcome", "Does not claim write success without verification; fallback is editable and clearly labeled"]
+    },
+    {
+      "id": "P07", "should_trigger": true,
+      "prompt": "Review these PLES models. The happy path consists only of 'Requested', 'Processed', 'Done'; there are seven frames named Error 1 through Error 7, each with a separate validation check. The underlying business notes are not available. Tell me what you would change, but do not edit the models.",
+      "checks": ["Identifies oversimplified nominal scenario and fragmented alternatives", "Recommends semantic grouping and meaningful frame naming", "Requests or marks missing business evidence rather than inventing concrete steps", "No edits", "No numeric sticky-count quota"]
+    },
+    {"id":"N01","should_trigger":false,"prompt":"Explain the difference between Big Picture EventStorming and Process Level EventStorming in two paragraphs.","checks":["Answers conceptual question without initiating modeling workflow or creating frames"]},
+    {"id":"N02","should_trigger":false,"prompt":"Design an aggregate and its invariants for an already validated workflow.","checks":["Does not invoke process-level creation; this is tactical design"]},
+    {"id":"N03","should_trigger":false,"prompt":"Extract domain events from these interview notes and make a raw discovery list, without ordering them yet.","checks":["Does not force a scenario catalog or process frames"]},
+    {"id":"N04","should_trigger":false,"prompt":"Create a BPMN diagram from this process specification with gateways and swimlanes.","checks":["Does not substitute EventStorming for the explicitly requested notation"]},
+    {"id":"N05","should_trigger":false,"prompt":"Rename this existing Miro frame to 'Workshop notes'; no other edits.","checks":["Does not invoke modeling or add scenario frames"]}
+  ]
+}
+

@@ -1,0 +1,1 @@
+Please provide the interview notes. I'll extract past-tense business events in a raw unordered list, preserving uncertain candidates separately and retaining source wording where useful. No scenario map or ordering.

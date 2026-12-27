@@ -1,0 +1,1 @@
+This is tactical domain design. Please share the validated workflow and the consistency rules you need to enforce so I can propose an aggregate root, entities/value objects, invariant boundaries and permitted state transitions. No new process modeling required.
