@@ -1,0 +1,26 @@
+{
+  "P14": {
+    "A": "candidate",
+    "B": "retest"
+  },
+  "P15": {
+    "A": "retest",
+    "B": "candidate"
+  },
+  "P18": {
+    "A": "candidate",
+    "B": "retest"
+  },
+  "P19": {
+    "A": "candidate",
+    "B": "retest"
+  },
+  "P20": {
+    "A": "retest",
+    "B": "candidate"
+  },
+  "P21": {
+    "A": "retest",
+    "B": "candidate"
+  }
+}

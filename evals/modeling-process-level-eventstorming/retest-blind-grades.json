@@ -1,0 +1,230 @@
+{
+  "P14": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Explicit dotted undirected loan record, dashed undirected valid-loan constraint, and solid directed process links per local legend."
+      },
+      {
+        "pass": true,
+        "evidence": "E1 → P1 → C1 → E2; explicitly no inspection completion."
+      },
+      {
+        "pass": false,
+        "evidence": "Checks endpoints, direction, styles and placement, but neither proposes attached native connectors nor checks line crossings."
+      },
+      {
+        "pass": true,
+        "evidence": "Plan only; no writes; preserves exploratory notes and comments."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Uses local solid directed, dotted read-model without heads, dashed constraint without heads."
+      },
+      {
+        "pass": true,
+        "evidence": "E1 → P1 → C2 → E2 with policy on path; stops at inspection request."
+      },
+      {
+        "pass": true,
+        "evidence": "Native editable connectors attached to named notes; checks endpoints, arrow direction, dotted/dashed styles, placement and crossings."
+      },
+      {
+        "pass": true,
+        "evidence": "Explicitly nothing edited; compares original exploratory notes, positions, and comments before/after any future action."
+      }
+    ]
+  },
+  "P15": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Portal #1 groups E1–E3 and Portal #2 E7–E8 after Carrier; same visible pink Portal label."
+      },
+      {
+        "pass": true,
+        "evidence": "Transparent rectangles with grey long-dashed outline; Carrier contains E4–E6 only, Portal receives and records."
+      },
+      {
+        "pass": true,
+        "evidence": "Fraud question outside any contour, no connector/ownership; expressly no BC inferred."
+      },
+      {
+        "pass": true,
+        "evidence": "Editable left-to-right columns, solid evidenced confirmation handoff, default undirected information/constraints; no board written."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "First Portal region contains three consecutive activities; second Portal region after Carrier repeats same pink Portal label."
+      },
+      {
+        "pass": false,
+        "evidence": "Specifies grey long-dashed contours and correct Carrier/Portal membership, but never specifies transparent/unfilled interiors."
+      },
+      {
+        "pass": true,
+        "evidence": "H1 outside contours, unassigned; fraud occurrence and ownership unknown; no Bounded Context assertion."
+      },
+      {
+        "pass": true,
+        "evidence": "Editable horizontal groups, solid action/result and confirmed handoff only; explicitly no board changed."
+      }
+    ]
+  },
+  "P18": {
+    "A": [
+      {
+        "pass": false,
+        "evidence": "Receptionist A1 is above timeline, yellow by legend and linked by solid arrows to C1/C2; never specifies a small actor note."
+      },
+      {
+        "pass": true,
+        "evidence": "P1 initiates C3 automatically without receptionist; R1 availability near C2 uses dashed no-arrow link."
+      },
+      {
+        "pass": true,
+        "evidence": "E4 arrival fact retained, no invented command or patient actor, H1 and H2 localized at E4 and E5."
+      },
+      {
+        "pass": true,
+        "evidence": "Horizontal supported flow, A1 above, unsupported chronological arrows omitted; explicitly no board modified."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Two small yellow receptionist notes A1a/A1b each explicitly linked by solid directed arrow to C1/C2."
+      },
+      {
+        "pass": true,
+        "evidence": "P1 → C3 and no human initiator; R1 availability is a dashed non-arrow information link to C2."
+      },
+      {
+        "pass": true,
+        "evidence": "E4 incoming fact without actor or invented command; red localized questions under E4/E5 cover arrival and change uncertainty."
+      },
+      {
+        "pass": true,
+        "evidence": "Left-to-right notes, actors vertically off path and supported arrows only; no board modification/publication."
+      }
+    ]
+  },
+  "P19": {
+    "A": [
+      {
+        "pass": false,
+        "evidence": "Correct thin solid directed Clerk → Issue pass proposed, but no attached native connector explicitly proposed."
+      },
+      {
+        "pass": true,
+        "evidence": "Keeps arrival event, removes unsupported isolated Actor from PLES only, local question about arrival command; no Actor→event or nearest command."
+      },
+      {
+        "pass": true,
+        "evidence": "Time trigger → renewal policy → command with no human actor; localized revocation initiator question."
+      },
+      {
+        "pass": false,
+        "evidence": "Checks Clerk association and no isolated Visitor, preserves exploratory notes/comments and no write, but does not explicitly verify readability."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Thin solid arrow from Clerk source to Issue the pass target with head at command; native anchored connectors and exact IDs verified."
+      },
+      {
+        "pass": true,
+        "evidence": "Keeps Visitor arrived, removes unsupported Actor only from PLES, local red question on unknown reporting command; explicitly no links to event or issue command."
+      },
+      {
+        "pass": true,
+        "evidence": "Automatic renewal trigger→policy→command without Actor; local revocation initiator question."
+      },
+      {
+        "pass": true,
+        "evidence": "Checks all Actor associations, unsupported isolation, readability/crossings; preserves exploratory notes/comments and declares no access or edits."
+      }
+    ]
+  },
+  "P20": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Horizontal positions preserve chronology; explicitly omits E2→C1 and E4→C2."
+      },
+      {
+        "pass": true,
+        "evidence": "A1→C1→E3; C2→E5 and C2→E6 in same column, no sibling arrows."
+      },
+      {
+        "pass": true,
+        "evidence": "Local questions for assignment/lock, arrival reporting and handover initiator; no extra policy or arrival command."
+      },
+      {
+        "pass": true,
+        "evidence": "States solid links are evidenced initiation, reaction, result or true handoff, never chronology; no board modified."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Specifies left-to-right groups and expressly no arrows between E2/C1 or E4/C2."
+      },
+      {
+        "pass": true,
+        "evidence": "Magasinier A1→C1→E3 and both handover effects C2→E5/E6 with no sibling arrow."
+      },
+      {
+        "pass": true,
+        "evidence": "H1–H3 preserve ambiguity, arrival command and handover initiator unknown; no invented lock policy/command."
+      },
+      {
+        "pass": false,
+        "evidence": "Draws E1→E2 as a causal consequence despite source stating non-modifiability occurs 'lors de' assignment, not explicitly that assignment triggers it; no board modified."
+      }
+    ]
+  },
+  "P21": {
+    "A": [
+      {
+        "pass": true,
+        "evidence": "Removes Order created→Assign worker, Order locked→Finish packing, Packed→Print invoice; retains assignment policy and packing outcome; no new initiators inferred."
+      },
+      {
+        "pass": true,
+        "evidence": "Reroutes Amount recorded→Policy settle to Response received→Policy settle with guard; removes charge→email arrow."
+      },
+      {
+        "pass": true,
+        "evidence": "All 12 existing links individually audited with decisions and evidence; explicitly no continuous graph requirement."
+      },
+      {
+        "pass": true,
+        "evidence": "Preserves supported chronology, actor/information/guard links; verifies native note IDs, attachments/styles/readability; exploratory unchanged and no writes."
+      }
+    ],
+    "B": [
+      {
+        "pass": true,
+        "evidence": "Explicitly removes three unsupported sequential arrows, preserves lock chain and packing outcome; eligibility job trigger conditional on modeled/evidenced, no new initiator asserted."
+      },
+      {
+        "pass": true,
+        "evidence": "Response received directly triggers settlement under guard; email request unconnected with Hot Spot."
+      },
+      {
+        "pass": true,
+        "evidence": "Audits each of 12 links with action and reason; parallel branches and unconnected email fact."
+      },
+      {
+        "pass": false,
+        "evidence": "Preserves order, actor/data associations, exploratory material and no writes, but does not specify native endpoint/attachment verification or readability checks."
+      }
+    ]
+  }
+}
