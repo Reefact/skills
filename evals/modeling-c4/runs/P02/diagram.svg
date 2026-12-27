@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1050" width="1560" height="1050" role="img" data-diagram="c4-container" data-scope="Bibliothèque" data-ds="fallback" xml:lang="fr">
+<title >Diagramme de conteneurs — Bibliothèque</title>
+<desc >Application React, API ASP.NET Core, worker .NET, base PostgreSQL et file analyse RabbitMQ dans Bibliothèque; bibliothécaire et service d’identité à l’extérieur.</desc>
+<metadata >Method: Simon Brown, C4 Model, https://c4model.com/ (CC BY 4.0). DS: fallback. Local neutral fallback white canvas and blue accent; no project DS. Architecture fournie. File logique rattachée au système d’après le périmètre décrit; localisation et instances non déduites. Protocoles non spécifiés signalés. Les modules Catalogue et Droits restent dans l’API.</metadata>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#175D93"/></marker><marker id="realize" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L15 8 L1 15 Z" fill="#FFFFFF" stroke="#175D93" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1560" height="1050" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g font-family="Arial, sans-serif" fill="#182B3A">
+<text x="48" y="55" font-size="32" font-weight="700" fill="#182B3A" text-anchor="start">Diagramme de conteneurs — Bibliothèque</text>
+<text x="48" y="87" font-size="17" font-weight="400" fill="#4C5F70" text-anchor="start">C2  ·  Architecture logique décrite  ·  Vue indépendante du déploiement</text>
+<path d="M48 112 H1512" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<g data-role="boundary" data-id="bibliotheque" data-kind="system" data-name="Bibliothèque" data-focal="true">
+<rect x="324" y="144" width="888" height="731" rx="12" fill="#FFFFFF" stroke="#175D93" stroke-width="2" stroke-dasharray="12 6"/>
+<text x="348" y="175" font-size="18" font-weight="700" fill="#175D93" text-anchor="start">Bibliothèque  [Système logiciel]</text>
+</g>
+<g data-role="element" data-id="bibliothecaire" data-kind="person" data-name="Bibliothécaire" data-description="Consulte l’interface">
+<rect x="48" y="240" width="240" height="145" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="72" y="270" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">PERSONNE</text>
+<text x="72" y="300" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">Bibliothécaire</text>
+<text x="72" y="325" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Consulte l’interface.</text>
+</g>
+<g data-role="element" data-id="react" data-kind="container" data-name="Interface Web" data-description="Interface de consultation dans le navigateur" data-technology="React · navigateur" data-parent="bibliotheque">
+<rect x="360" y="240" width="250" height="156" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="384" y="270" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">CONTENEUR · APP</text>
+<text x="384" y="300" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">Interface Web</text>
+<text x="384" y="325" font-size="16" font-weight="400" fill="#4C5F70" text-anchor="start">React · navigateur</text>
+<text x="384" y="352" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Interface de consultation</text>
+</g>
+<g data-role="element" data-id="api" data-kind="container" data-name="API" data-description="Exécute Catalogue et Droits dans le même processus; accède aux données et publie des jobs" data-technology="ASP.NET Core" data-parent="bibliotheque">
+<rect x="822" y="240" width="318" height="156" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="846" y="270" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">CONTENEUR · APP</text>
+<text x="846" y="300" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">API</text>
+<text x="846" y="325" font-size="16" font-weight="400" fill="#4C5F70" text-anchor="start">ASP.NET Core</text>
+<text x="846" y="352" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Modules Catalogue et Droits</text>
+<text x="846" y="375" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">dans le même processus.</text>
+</g>
+<g data-role="element" data-id="identite" data-kind="system" data-name="Service d’identité" data-description="Vérifie l’identité">
+<rect x="1272" y="240" width="240" height="145" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1296" y="270" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">SYSTÈME EXTERNE</text>
+<text x="1296" y="300" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">Service d’identité</text>
+<text x="1296" y="325" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Vérifie l’identité.</text>
+</g>
+<g data-role="element" data-id="analyse" data-kind="container" data-name="File « analyse »" data-description="Stocke les jobs à consommer" data-technology="RabbitMQ" data-parent="bibliotheque">
+<rect x="822" y="480" width="318" height="136" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="846" y="510" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">CONTENEUR · FILE</text>
+<text x="846" y="540" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">File « analyse »</text>
+<text x="846" y="565" font-size="16" font-weight="400" fill="#4C5F70" text-anchor="start">RabbitMQ</text>
+<text x="846" y="592" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Conserve les jobs.</text>
+</g>
+<g data-role="element" data-id="worker" data-kind="container" data-name="Worker" data-description="Consomme les jobs; lit et écrit les données" data-technology=".NET · processus distinct" data-parent="bibliotheque">
+<rect x="822" y="712" width="318" height="132" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="846" y="742" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">CONTENEUR · APP</text>
+<text x="846" y="772" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">Worker</text>
+<text x="846" y="797" font-size="16" font-weight="400" fill="#4C5F70" text-anchor="start">.NET · processus distinct</text>
+<text x="846" y="824" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Traitement des jobs.</text>
+</g>
+<g data-role="element" data-id="postgres" data-kind="container" data-name="Base PostgreSQL" data-description="Stocke les données de Bibliothèque" data-technology="PostgreSQL" data-parent="bibliotheque">
+<rect x="360" y="712" width="250" height="132" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="384" y="742" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="start">CONTENEUR · DONNÉES</text>
+<text x="384" y="772" font-size="23" font-weight="700" fill="#182B3A" text-anchor="start">Base PostgreSQL</text>
+<text x="384" y="797" font-size="16" font-weight="400" fill="#4C5F70" text-anchor="start">PostgreSQL</text>
+<text x="384" y="824" font-size="17" font-weight="400" fill="#182B3A" text-anchor="start">Persistance des données.</text>
+</g>
+<g data-role="relationship" data-id="consulter" data-from="bibliothecaire" data-to="react" data-label="Consulte l’interface">
+<path d="M288 320 H360" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="289" y="290" width="70" height="23" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="324" y="306" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">Consulte</text>
+</g>
+<g data-role="relationship" data-id="appeler" data-from="react" data-to="api" data-label="Appelle l’API" data-technology="JSON/HTTPS">
+<path d="M610 305 H822" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="716" y="270" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">Appelle l’API</text>
+<text x="716" y="290" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">JSON/HTTPS</text>
+</g>
+<g data-role="relationship" data-id="verifier" data-from="api" data-to="identite" data-label="Vérifie l’identité" data-technology="inconnu">
+<path d="M1140 320 H1272" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1167" y="240" width="78" height="79" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="1206" y="258" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">Vérifie</text>
+<text x="1206" y="278" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">l’identité</text>
+<text x="1206" y="298" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">Protocole</text>
+<text x="1206" y="318" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">inconnu</text>
+</g>
+<g data-role="relationship" data-id="api-db" data-from="api" data-to="postgres" data-label="Lit et écrit les données" data-technology="SQL PostgreSQL">
+<path d="M822 370 H678 V744 H610" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="665" y="545" font-size="16" font-weight="400" fill="#182B3A" text-anchor="end">Lit / écrit</text>
+<text x="665" y="565" font-size="16" font-weight="400" fill="#182B3A" text-anchor="end">SQL PostgreSQL</text>
+</g>
+<g data-role="relationship" data-id="publier" data-from="api" data-to="analyse" data-label="Publie des jobs" data-technology="inconnu">
+<path d="M980 396 V480" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="997" y="428" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Publie des jobs</text>
+<text x="997" y="448" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Protocole inconnu</text>
+</g>
+<g data-role="relationship" data-id="consommer" data-from="worker" data-to="analyse" data-label="Consomme les jobs" data-technology="AMQP">
+<path d="M980 712 V616" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="997" y="656" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Consomme les jobs</text>
+<text x="997" y="676" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">AMQP</text>
+</g>
+<g data-role="relationship" data-id="worker-db" data-from="worker" data-to="postgres" data-label="Lit et écrit les données" data-technology="SQL PostgreSQL">
+<path d="M822 795 H610" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="716" y="758" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">Lit / écrit</text>
+<text x="716" y="778" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">SQL PostgreSQL</text>
+</g>
+<path d="M48 907 H1512" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="938" font-size="18" font-weight="700" fill="#182B3A" text-anchor="start">Légende</text>
+<rect x="48" y="957" width="23" height="20" rx="4" fill="#FFFFFF" stroke="#175D93" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="90" y="973" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Périmètre du système</text>
+<rect x="383" y="957" width="23" height="20" rx="4" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="425" y="973" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Élément typé (app, données, file, personne)</text>
+<rect x="880" y="957" width="23" height="20" rx="4" fill="#F3F6F9" stroke="#647B8B" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="922" y="973" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Système externe</text>
+<path d="M1149 967 H1181" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1191" y="973" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Interaction dirigée</text>
+<text x="48" y="1025" font-size="14" font-weight="400" fill="#4C5F70" text-anchor="start">Méthode : Simon Brown · C4 Model · https://c4model.com/ · CC BY 4.0  |  Design : palette neutre de secours (aucun DS)</text>
+</g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 775" width="1280" height="775" role="img" data-diagram="c4-code" data-scope="Eligibility" data-ds="fallback" xml:lang="en">
+<title >Code diagram — Eligibility</title>
+<desc >Class and two interfaces in the Eligibility code-level view showing realization of IEligibility and dependency on IRightsReader through constructor and method call. No unprovided members or types.</desc>
+<metadata >Method: Simon Brown, C4 Model, https://c4model.com/ (CC BY 4.0). DS: fallback. Local neutral fallback white canvas and blue accent; no project DS. Simplified source facts supplied. No inferred return types, parameter types for recordId, accessibility, fields, ownership, store or external implementations. Constructor parameter name not supplied.</metadata>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#175D93"/></marker><marker id="realize" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L15 8 L1 15 Z" fill="#FFFFFF" stroke="#175D93" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1280" height="775" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g font-family="Arial, sans-serif" fill="#182B3A">
+<text x="48" y="55" font-size="32" font-weight="700" fill="#182B3A" text-anchor="start">Code diagram — Eligibility</text>
+<text x="48" y="87" font-size="17" font-weight="400" fill="#4C5F70" text-anchor="start">C4  ·  C#  ·  Selective source-level view</text>
+<path d="M48 112 H1232" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<defs><marker id="dependency-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#175D93" stroke-width="1.8"/></marker></defs>
+<g data-role="element" data-id="ieligibility" data-kind="code-element" data-name="IEligibility" data-description="Declares CanRead(recordId)">
+<rect x="96" y="160" width="396" height="136" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="294.0" y="191" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="middle">«interface»</text>
+<text x="294.0" y="222" font-size="24" font-weight="700" fill="#182B3A" text-anchor="middle">IEligibility</text>
+<path d="M96 242 H492" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120" y="271" font-size="18" font-weight="400" fill="#182B3A" text-anchor="start">CanRead(recordId)</text>
+</g>
+<g data-role="element" data-id="eligibility-service" data-kind="code-element" data-name="EligibilityService" data-description="Implements IEligibility; constructor receives IRightsReader; CanRead calls HasPermission(recordId)">
+<rect x="96" y="448" width="396" height="160" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="294.0" y="479" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="middle">Class</text>
+<text x="294.0" y="510" font-size="24" font-weight="700" fill="#182B3A" text-anchor="middle">EligibilityService</text>
+<path d="M96 530 H492" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120" y="559" font-size="18" font-weight="400" fill="#182B3A" text-anchor="start">EligibilityService(IRightsReader)</text>
+<text x="120" y="586" font-size="18" font-weight="400" fill="#182B3A" text-anchor="start">CanRead(recordId)</text>
+</g>
+<g data-role="element" data-id="irights-reader" data-kind="code-element" data-name="IRightsReader" data-description="Declares HasPermission(recordId)">
+<rect x="836" y="448" width="348" height="160" rx="8" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="1010.0" y="479" font-size="15" font-weight="700" fill="#4C5F70" text-anchor="middle">«interface»</text>
+<text x="1010.0" y="510" font-size="24" font-weight="700" fill="#182B3A" text-anchor="middle">IRightsReader</text>
+<path d="M836 530 H1184" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="860" y="559" font-size="18" font-weight="400" fill="#182B3A" text-anchor="start">HasPermission(recordId)</text>
+</g>
+<g data-role="relationship" data-id="implements" data-from="eligibility-service" data-to="ieligibility" data-label="Implements IEligibility">
+<path d="M294 448 V296" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#realize)" stroke-dasharray="8 6"/>
+<text x="313" y="365" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Implements</text>
+</g>
+<g data-role="relationship" data-id="uses-reader" data-from="eligibility-service" data-to="irights-reader" data-label="Receives IRightsReader in constructor and calls HasPermission(recordId) from CanRead">
+<path d="M492 545 H836" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dependency-arrow)" stroke-dasharray="8 6"/>
+<text x="664" y="464" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">Constructor takes IRightsReader;</text>
+<text x="664" y="484" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">CanRead calls</text>
+<text x="664" y="504" font-size="16" font-weight="400" fill="#182B3A" text-anchor="middle">HasPermission(recordId)</text>
+</g>
+<text x="640" y="178" font-size="17" font-weight="700" fill="#175D93" text-anchor="start">Source details intentionally limited</text>
+<text x="640" y="205" font-size="17" font-weight="400" fill="#4C5F70" text-anchor="start">Signatures shown as supplied.</text>
+<text x="640" y="228" font-size="17" font-weight="400" fill="#4C5F70" text-anchor="start">No return types, access modifiers or</text>
+<text x="640" y="251" font-size="17" font-weight="400" fill="#4C5F70" text-anchor="start">recordId parameter types were provided.</text>
+<path d="M48 644 H1232" fill="none" stroke="#647B8B" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="675" font-size="18" font-weight="700" fill="#182B3A" text-anchor="start">Legend</text>
+<path d="M48 706 H88" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#realize)" stroke-dasharray="7 5"/>
+<text x="102" y="712" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Realization: class implements interface</text>
+<path d="M494 706 H534" fill="none" stroke="#175D93" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dependency-arrow)" stroke-dasharray="7 5"/>
+<text x="548" y="712" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Dependency: source uses target</text>
+<rect x="931" y="696" width="23" height="20" rx="4" fill="#F3F6F9" stroke="#647B8B" stroke-width="2"/>
+<text x="967" y="712" font-size="16" font-weight="400" fill="#182B3A" text-anchor="start">Code element (typed)</text>
+<text x="48" y="750" font-size="14" font-weight="400" fill="#4C5F70" text-anchor="start">Method: Simon Brown · C4 Model · https://c4model.com/ · CC BY 4.0  |  Design: local neutral fallback (no project DS)</text>
+</g>
+</svg>

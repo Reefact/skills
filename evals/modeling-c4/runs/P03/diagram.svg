@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1530 825" width="1530" height="825" role="img" data-diagram="c4-component" data-scope="Archive API" data-ds="docs/design-system/tokens.json" xml:lang="en">
+<title >Component diagram — Archive API</title>
+<desc >Four components inside Archive API, plus Web UI and Postgres as supporting containers. Catalog endpoint calls Catalog service; Catalog service saves via Catalog repository; repository writes Postgres. Rights endpoint has no evidenced interaction and Web UI has no evidenced component endpoint.</desc>
+<metadata >Method: Simon Brown, C4 Model, https://c4model.com/ (CC BY 4.0). DS: docs/design-system/tokens.json. Supplied values for colors, font, 24-unit spacing and radius 8. Parent C2 Web UI → Archive API (JSON/HTTPS) is known, but endpoint is not specified; no guessed component interaction. Worker, librarian and future graph service omitted.</metadata>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#ECC17D"/></marker><marker id="realize" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L15 8 L1 15 Z" fill="#152D35" stroke="#ECC17D" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1530" height="825" rx="0" fill="#152D35" stroke="none" stroke-width="2"/>
+<g font-family="Arial, sans-serif" fill="#FFF5DF">
+<text x="48" y="55" font-size="32" font-weight="700" fill="#FFF5DF" text-anchor="start">Component diagram — Archive API</text>
+<text x="48" y="87" font-size="17" font-weight="400" fill="#BED3CE" text-anchor="start">C3  ·  Described architecture  ·  One API execution space</text>
+<path d="M48 112 H1482" fill="none" stroke="#779C99" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<g data-role="boundary" data-id="archive-api" data-kind="container" data-name="Archive API" data-focal="true">
+<rect x="360" y="144" width="780" height="509" rx="12" fill="#152D35" stroke="#ECC17D" stroke-width="2" stroke-dasharray="12 6"/>
+<text x="384" y="175" font-size="18" font-weight="700" fill="#ECC17D" text-anchor="start">Archive API  [Container]</text>
+</g>
+<g data-role="element" data-id="web-ui" data-kind="container" data-name="Web UI" data-description="Browser interface calling the Archive API at container level" data-technology="React">
+<rect x="48" y="216" width="264" height="156" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="72" y="246" font-size="15" font-weight="700" fill="#BED3CE" text-anchor="start">SUPPORTING CONTAINER</text>
+<text x="72" y="276" font-size="23" font-weight="700" fill="#FFF5DF" text-anchor="start">Web UI</text>
+<text x="72" y="301" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">React</text>
+<text x="72" y="328" font-size="17" font-weight="400" fill="#FFF5DF" text-anchor="start">Browser interface</text>
+</g>
+<g data-role="element" data-id="catalog-endpoint" data-kind="component" data-name="Catalog endpoint" data-description="Accepts records" data-technology="ASP.NET Core" data-parent="archive-api">
+<rect x="408" y="216" width="264" height="160" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="432" y="246" font-size="15" font-weight="700" fill="#BED3CE" text-anchor="start">COMPONENT</text>
+<text x="432" y="276" font-size="23" font-weight="700" fill="#FFF5DF" text-anchor="start">Catalog endpoint</text>
+<text x="432" y="301" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">ASP.NET Core</text>
+<text x="432" y="328" font-size="17" font-weight="400" fill="#FFF5DF" text-anchor="start">Accepts records.</text>
+</g>
+<g data-role="element" data-id="catalog-service" data-kind="component" data-name="Catalog service" data-description="Saves records via Catalog repository" data-technology=".NET" data-parent="archive-api">
+<rect x="792" y="216" width="288" height="160" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="816" y="246" font-size="15" font-weight="700" fill="#BED3CE" text-anchor="start">COMPONENT</text>
+<text x="816" y="276" font-size="23" font-weight="700" fill="#FFF5DF" text-anchor="start">Catalog service</text>
+<text x="816" y="301" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">.NET</text>
+<text x="816" y="328" font-size="17" font-weight="400" fill="#FFF5DF" text-anchor="start">Saves records via repository.</text>
+</g>
+<g data-role="element" data-id="rights-endpoint" data-kind="component" data-name="Rights endpoint" data-description="Authorizes consultation" data-technology=".NET" data-parent="archive-api">
+<rect x="408" y="448" width="264" height="156" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="432" y="478" font-size="15" font-weight="700" fill="#BED3CE" text-anchor="start">COMPONENT</text>
+<text x="432" y="508" font-size="23" font-weight="700" fill="#FFF5DF" text-anchor="start">Rights endpoint</text>
+<text x="432" y="533" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">.NET</text>
+<text x="432" y="560" font-size="17" font-weight="400" fill="#FFF5DF" text-anchor="start">Authorizes consultation.</text>
+</g>
+<g data-role="element" data-id="catalog-repository" data-kind="component" data-name="Catalog repository" data-description="Writes records to Postgres" data-technology=".NET / Marten" data-parent="archive-api">
+<rect x="792" y="448" width="288" height="156" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="816" y="478" font-size="15" font-weight="700" fill="#BED3CE" text-anchor="start">COMPONENT</text>
+<text x="816" y="508" font-size="23" font-weight="700" fill="#FFF5DF" text-anchor="start">Catalog repository</text>
+<text x="816" y="533" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">.NET / Marten</text>
+<text x="816" y="560" font-size="17" font-weight="400" fill="#FFF5DF" text-anchor="start">Writes catalog records.</text>
+</g>
+<g data-role="element" data-id="postgres" data-kind="container" data-name="Postgres" data-description="Stores catalog records" data-technology="Postgres">
+<rect x="1242" y="448" width="240" height="156" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1266" y="478" font-size="15" font-weight="700" fill="#BED3CE" text-anchor="start">SUPPORTING CONTAINER</text>
+<text x="1266" y="508" font-size="23" font-weight="700" fill="#FFF5DF" text-anchor="start">Postgres</text>
+<text x="1266" y="533" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">Postgres</text>
+<text x="1266" y="560" font-size="17" font-weight="400" fill="#FFF5DF" text-anchor="start">Stores catalog records.</text>
+</g>
+<g data-role="relationship" data-id="endpoint-calls-service" data-from="catalog-endpoint" data-to="catalog-service" data-label="Calls Catalog service for accepted records">
+<path d="M672 300 H792" fill="none" stroke="#ECC17D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="732" y="251" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="middle">Calls service</text>
+<text x="732" y="271" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="middle">for accepted</text>
+<text x="732" y="291" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="middle">records</text>
+</g>
+<g data-role="relationship" data-id="service-saves-repo" data-from="catalog-service" data-to="catalog-repository" data-label="Saves records via repository">
+<path d="M936 376 V448" fill="none" stroke="#ECC17D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="953" y="410" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="start">Saves records</text>
+<text x="953" y="430" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="start">via repository</text>
+</g>
+<g data-role="relationship" data-id="repository-writes-postgres" data-from="catalog-repository" data-to="postgres" data-label="Writes catalog records" data-technology="SQL">
+<path d="M1080 525 H1242" fill="none" stroke="#ECC17D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1097" y="472" width="128" height="38" rx="0" fill="#152D35" stroke="none" stroke-width="0"/>
+<text x="1161" y="488" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="middle">Writes records</text>
+<text x="1161" y="508" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="middle">SQL</text>
+</g>
+<text x="48" y="416" font-size="17" font-weight="700" fill="#ECC17D" text-anchor="start">Known at parent C2 only</text>
+<text x="48" y="442" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">Web UI calls Archive API</text>
+<text x="48" y="464" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">over JSON/HTTPS.</text>
+<text x="48" y="486" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">Target component unknown;</text>
+<text x="48" y="508" font-size="16" font-weight="400" fill="#BED3CE" text-anchor="start">no C3 arrow is inferred.</text>
+<path d="M48 687 H1482" fill="none" stroke="#779C99" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="718" font-size="18" font-weight="700" fill="#FFF5DF" text-anchor="start">Legend</text>
+<rect x="48" y="737" width="23" height="20" rx="4" fill="#152D35" stroke="#ECC17D" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="90" y="753" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="start">Focal container boundary</text>
+<rect x="398" y="737" width="23" height="20" rx="4" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+<text x="440" y="753" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="start">Component</text>
+<rect x="626" y="737" width="23" height="20" rx="4" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="668" y="753" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="start">Supporting container</text>
+<path d="M948 747 H980" fill="none" stroke="#ECC17D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="990" y="753" font-size="16" font-weight="400" fill="#FFF5DF" text-anchor="start">Directed interaction</text>
+<text x="48" y="800" font-size="14" font-weight="400" fill="#BED3CE" text-anchor="start">Method: Simon Brown · C4 Model · https://c4model.com/ · CC BY 4.0  |  DS: docs/design-system/tokens.json</text>
+</g>
+</svg>
