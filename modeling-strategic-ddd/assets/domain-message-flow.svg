@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" role="img" aria-labelledby="title description" data-diagram="domain-message-flow" data-scenario="Illustrative request and reply" data-ds="fallback">
+  <title id="title">Library — request and reply</title>
+  <desc id="description">An example of the combined DMFM variant: a reader queries a catalog, asks for a hold, and the catalog reports the hold to a notification service.</desc>
+  <metadata>Method: DDD Crew, https://github.com/ddd-crew/domain-message-flow-modelling/tree/59af1fa175967f266bcb0ecfc0d36c31e6e5e0d6. Original illustrative adaptation; fallback design system.</metadata>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#334155"/></marker>
+    <style>
+      text {font-family: system-ui, sans-serif; fill:#182438; font-size:17px}
+      .heading{font-size:30px;font-weight:700}
+      .label{font-weight:700;text-anchor:middle}
+      .connector{fill:none;stroke:#334155;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#arrow)}
+      .card{stroke:#334155;stroke-width:1.6}
+      .command{fill:#CFE8FF}.event{fill:#FFE0A6}.query{fill:#DDF1AA}
+      .small{font-size:14px}.number{font-weight:700;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1240" height="720" fill="#FFFFFF"/>
+  <text x="32" y="46" class="heading">Library — request and reply</text>
+  <text x="32" y="76">One illustrative scenario · combined message notes</text>
+  <g data-role="participant" data-id="reader" data-kind="actor">
+    <circle cx="105" cy="275" r="20" fill="#334155"/>
+    <path d="M82 302 Q105 284 128 302 L135 346H120L117 385H94L90 346H75Z" fill="#334155"/>
+    <text x="105" y="410" class="label">Reader</text>
+  </g>
+  <g data-role="participant" data-id="catalog" data-kind="context">
+    <path d="M530 328 C510 300 536 269 569 273 C575 235 627 225 651 258 C685 244 720 270 713 299 C758 326 737 371 698 375 L559 375 C522 375 505 345 530 328Z" fill="#E4D6F8" stroke="#334155" stroke-width="2.5"/>
+    <text x="626" y="326" class="label">Catalog</text>
+  </g>
+  <g data-role="participant" data-id="mail" data-kind="system">
+    <path d="M1110 280l12-5 5-15h20l5 15 12 5 14-7 14 14-7 14 5 12 15 5v20l-15 5-5 12 7 14-14 14-14-7-12 5-5 15h-20l-5-15-12-5-14 7-14-14 7-14-5-12-15-5v-20l15-5 5-12-7-14 14-14Z" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+    <circle cx="1137" cy="328" r="21" fill="white" stroke="#334155" stroke-width="2"/>
+    <text x="1137" y="425" class="label">Mail service</text>
+  </g>
+  <path data-role="connector" data-order="1" data-from="reader" data-to="catalog" class="connector" d="M127 294 L532 294"/>
+  <g data-role="message" data-order="1" data-kind="query" data-from="reader" data-to="catalog">
+    <rect x="200" y="115" width="270" height="162" rx="8" class="card query"/>
+    <circle cx="222" cy="140" r="14" fill="white" stroke="#334155"/><text x="222" y="146" class="number">1</text>
+    <text x="246" y="146" font-weight="700">Query · Find book</text>
+    <g data-role="contents">
+      <g data-role="request"><text x="216" y="182" font-weight="700">Request</text><text x="216" y="205">Title</text></g>
+      <g data-role="response"><text x="216" y="237" font-weight="700">Response</text><text x="216" y="259">Book ID, availability</text></g>
+    </g>
+  </g>
+  <path data-role="connector" data-order="2" data-from="reader" data-to="catalog" class="connector" d="M135 348 L523 348"/>
+  <g data-role="message" data-order="2" data-kind="command" data-from="reader" data-to="catalog">
+    <rect x="200" y="365" width="270" height="101" rx="8" class="card command"/>
+    <circle cx="222" cy="390" r="14" fill="white" stroke="#334155"/><text x="222" y="396" class="number">2</text>
+    <text x="246" y="396" font-weight="700">Command · Place hold</text>
+    <g data-role="contents"><text x="216" y="431">Book ID, reader ID</text></g>
+  </g>
+  <path data-role="connector" data-order="3" data-from="catalog" data-to="mail" class="connector" d="M736 328 L1068 328"/>
+  <g data-role="message" data-order="3" data-kind="event" data-from="catalog" data-to="mail">
+    <rect x="765" y="208" width="273" height="104" rx="8" class="card event"/>
+    <circle cx="787" cy="234" r="14" fill="white" stroke="#334155"/><text x="787" y="240" class="number">3</text>
+    <text x="811" y="240" font-weight="700">Event · Hold placed</text>
+    <g data-role="contents"><text x="781" y="275">Hold ID, reader ID</text></g>
+  </g>
+  <g transform="translate(32 540)">
+    <text font-weight="700" y="0">Legend</text>
+    <rect y="18" width="22" height="22" class="card command"/><text x="34" y="35">Command</text>
+    <rect x="170" y="18" width="22" height="22" class="card event"/><text x="204" y="35">Event</text>
+    <rect x="320" y="18" width="22" height="22" class="card query"/><text x="354" y="35">Query</text>
+    <path d="M480 29H540" class="connector"/><text x="554" y="35">Message direction</text>
+    <text y="75" class="small">Person = actor · cloud = bounded context · gear = external system</text>
+  </g>
+  <text x="32" y="692" class="small">Method: DDD Crew · Domain Message Flow Modelling · original example · fallback styling</text>
+</svg>

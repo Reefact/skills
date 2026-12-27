@@ -1,0 +1,9 @@
+# Core Domain Chart
+
+Reference: DDD Crew [Core Domain Charts](https://github.com/ddd-crew/core-domain-charts/tree/753e0a83a148d91d0f01b24dc3a2f7004aa58bd9), resources/core-domain-chart-template.jpg.
+
+Use the reference axes: **horizontal Business Differentiation** low to high left-to-right; **vertical Model Complexity** low to high bottom-to-top. Draw the three reference classification areas: Generic narrow full-height left band; Supporting middle band and lower-right region; Core upper-right region. Zones are qualitative discussion guides, not mathematically calibrated thresholds. Preserve this topology; use project DS fills and visible zone names. Distinguish essential domain complexity, accidental technical complexity and operational complexity; differentiation is business advantage relative to competition, current and possible future value.
+
+Plot named discs for known current relative positions. If future positions are actually supplied, visibly distinguish them (e.g. neutral discs with dashed arrows showing proposed movement). Show legend and state assessment basis; optional variants for big bets, platform, sourcing or Team Topologies only with evidence. Do not invent numerical scores, rank, category or trajectory. If assessments are absent, list those domains in a visible pending-assessment panel outside the plot, without placing points. Mark provisional assessments as such. Use one model perspective consistently (subdomains, bounded contexts or capabilities); do not conflate them. Keep chart legible.
+
+Metadata: data-role="axis" with data-axis="differentiation|complexity"; data-role="zone" with data-kind="generic|supporting|core"; data-role="point" only for actually assessed items; data-role="unassessed" for pending items outside plot. Review orientation, zone topology, honest relative placement and evidence.
