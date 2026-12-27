@@ -1,6 +1,6 @@
 ---
 name: modeling-strategic-ddd
-description: Create or review native SVG strategic domain models following DDD Crew reference notation and the consuming repository's design system. Use for Domain Message Flow Modelling (DMFM), Context Maps, Bounded Context Canvases, and Core Domain Charts, including their French and US/UK spelling variants. Do not use for generic flowcharts, UML sequences, C4, BPMN, EventStorming, tactical DDD code, or unrelated SVGs.
+description: Creates or reviews native SVG strategic domain models following DDD Crew reference notation and the consuming repository's design system. Use for Domain Message Flow Modelling (DMFM), Context Maps, Bounded Context Canvases, and Core Domain Charts, including their French and US/UK spelling variants. Do not use for generic flowcharts, UML sequences, C4, BPMN, EventStorming, tactical DDD code, or unrelated SVGs.
 ---
 
 # Strategic DDD modeling
