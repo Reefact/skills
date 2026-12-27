@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 690" role="img" aria-labelledby="title description" data-diagram="process-level-eventstorming" data-scenario="EventStorming | Process | Equipment loan | HP — Issue available tool" data-ds="fallback" data-legend="default">
+  <title id="title">Equipment loan — happy path</title>
+  <desc id="description">An illustrative process-level EventStorming frame. A clerk approves a loan if eligible, then the approval triggers an automated issue policy. Information and eligibility are separate links.</desc>
+  <metadata>Method: Alberto Brandolini, EventStorming, https://www.eventstorming.com/book/. Illustrative original scenario, local connector convention, fallback design system; workshop draft.</metadata>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#334155"/></marker><style>text {font-family:Arial,sans-serif;fill:#182438;font-size:17px}.title{font-size:30px;font-weight:bold}.type{font-size:13px;font-weight:bold}.connector{fill:none;stroke:#334155;stroke-width:2.5}</style></defs>
+  <rect width="1340" height="690" fill="#fff"/>
+  <rect x="24" y="24" width="1292" height="606" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <text x="44" y="67" class="title">Equipment loan — issue available tool</text>
+  <text x="44" y="97">EventStorming | Process | Equipment loan | HP · Workshop draft · Fallback styling</text>
+  <path data-role="connector" data-kind="initiation" data-from="clerk" data-to="approve" d="M134 212V298" class="connector" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-kind="information" data-from="available" data-to="approve" d="M310 210V256H200V298" class="connector" stroke-dasharray="8 5"/>
+  <path data-role="connector" data-kind="constraint" data-from="eligible" data-to="approve" d="M136 480V400" class="connector" stroke-dasharray="2 5"/>
+  <path data-role="connector" data-kind="business" data-from="approve" data-to="approved" d="M238 349H285" class="connector" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-kind="business" data-from="approved" data-to="issue-policy" d="M482 349H529" class="connector" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-kind="business" data-from="issue-policy" data-to="issue" d="M726 349H773" class="connector" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-kind="business" data-from="issue" data-to="issued" d="M970 349H1017" class="connector" marker-end="url(#arrow)"/>
+  <g data-role="note" data-id="clerk" data-kind="actor"><rect x="49" y="140" width="170" height="72" fill="#FFF0A3" stroke="#334155"/><text x="61" y="161" class="type">ACTOR</text><text x="61" y="190">Clerk</text></g>
+  <g data-role="note" data-id="available" data-kind="read-model"><rect x="252" y="140" width="195" height="70" fill="#DDF1AA" stroke="#334155"/><text x="264" y="161" class="type">READ MODEL</text><text x="264" y="190">Available tools list</text></g>
+  <g data-role="note" data-id="eligible" data-kind="constraint"><rect x="49" y="480" width="195" height="70" fill="#F1F5F9" stroke="#334155"/><text x="61" y="501" class="type">CONSTRAINT</text><text x="61" y="530">Borrower eligible</text></g>
+  <g data-role="note" data-id="approve" data-kind="command"><rect x="44" y="298" width="194" height="102" fill="#CFE8FF" stroke="#334155"/><text x="56" y="322" class="type">COMMAND</text><text x="56" y="352">Approve loan</text></g>
+  <g data-role="note" data-id="approved" data-kind="event"><rect x="288" y="298" width="194" height="102" fill="#FFE0A6" stroke="#334155"/><text x="300" y="322" class="type">EVENT</text><text x="300" y="352">Loan approved</text></g>
+  <g data-role="note" data-id="issue-policy" data-kind="policy"><rect x="532" y="298" width="194" height="102" fill="#E4D6F8" stroke="#334155"/><text x="544" y="322" class="type">POLICY</text><text x="544" y="352">When approved,</text><text x="544" y="374">request issue</text></g>
+  <g data-role="note" data-id="issue" data-kind="command"><rect x="776" y="298" width="194" height="102" fill="#CFE8FF" stroke="#334155"/><text x="788" y="322" class="type">COMMAND</text><text x="788" y="352">Issue tool</text></g>
+  <g data-role="note" data-id="issued" data-kind="event"><rect x="1020" y="298" width="194" height="102" fill="#FFE0A6" stroke="#334155"/><text x="1032" y="322" class="type">EVENT</text><text x="1032" y="352">Tool issued</text></g>
+  <g data-role="note" data-id="eligibility-question" data-kind="hot-spot"><rect x="276" y="480" width="240" height="70" fill="#FFC4C4" stroke="#334155"/><text x="288" y="501" class="type">HOT SPOT</text><text x="288" y="530">Eligibility criteria?</text></g>
+  <text x="44" y="588" font-weight="bold">Legend</text>
+  <path d="M130 583H175" class="connector" marker-end="url(#arrow)"/><text x="188" y="588">Evidence-backed relationship</text>
+  <path d="M495 583H540" class="connector" stroke-dasharray="8 5"/><text x="553" y="588">Information</text>
+  <path d="M710 583H755" class="connector" stroke-dasharray="2 5"/><text x="768" y="588">Constraint</text>
+  <text x="44" y="609" font-size="14">Left to right = supported chronology. An arrow does not denote mere succession.</text>
+  <text x="44" y="665" font-size="14">Method: Alberto Brandolini / EventStorming · Local PLES conventions · illustrative, not business validated.</text>
+</svg>

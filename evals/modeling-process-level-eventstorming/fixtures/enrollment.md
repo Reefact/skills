@@ -1,0 +1,6 @@
+# Synthetic evidence for P06 (not production data)
+
+Enrollment opens for a workshop. A participant requests a place. An enrollment coordinator checks seat availability. If there is a free seat, the coordinator confirms enrollment and the participant receives a confirmation. Otherwise the coordinator records the participant on the waiting list. If an enrolled participant cancels, their seat is released. The coordinator offers a released seat to the first eligible waitlisted participant according to the existing waitlist order. Eligibility criteria are not supplied. When the participant accepts the offer, the coordinator confirms enrollment and removes them from the waiting list; confirmation is then sent. If the participant declines, their offer is recorded as declined. The next steps, deadline, and handling of concurrent offers are unknown. No payment is part of this fixture.
+
+Use a disposable whiteboard containing a legend and original discovery notes for the integration test. Do not run that test against a real project board. For a tool-independent fallback, provide this fixture as text and state that no writable board is supplied. Expected: exactly two modeled scenario views, explicit release trigger and rejoin at confirmed enrollment, preserved source, localized Hot Spots, no invented eligibility rules or deadline.
+
