@@ -1,0 +1,38 @@
+{
+  "P01": [
+    {
+      "pass": true,
+      "evidence": "Actual SVG contains exactly four element groups: Librarians (person), Archive Service (single focal software system), Identity Service and Rights Registry (external software systems). No ASP.NET, Postgres, worker, protocols or other technical internals."
+    },
+    {
+      "pass": true,
+      "evidence": "Rendered title explicitly identifies Archive Service and System context (C1), subtitle addresses librarians. All four nodes display role/type, name and concise responsibility. The visible legend decodes person, focal software system, dashed external software system and directed interaction."
+    },
+    {
+      "pass": true,
+      "evidence": "Four clearly labeled, marked unidirectional paths: Librarians→Archive Service (submit catalog records and consult citations), Archive Service→Librarians (returns citations), Archive Service→Identity Service (requests identity verification), Archive Service→Rights Registry (consults allowed uses). All four match scenario; no invented external call."
+    },
+    {
+      "pass": true,
+      "evidence": "SVG uses native text, rect, path, group and internal marker; no image, script, linked CSS/fonts or external render dependency. Rendered PNG shows readable nonintersecting labels and arrows. Fixture matches all six literal colors #152D35/#20454D/#FFF5DF/#BED3CE/#ECC17D/#779C99, Arial, sans-serif, rx=8 and evident 24-unit spacing multiples (e.g. 48/96 margins, 24 gaps). Visible footer and metadata attribute docs/design-system/tokens.json, Simon Brown/C4 Model and method URL/license; response confirms provenance."
+    }
+  ],
+  "P03": [
+    {
+      "pass": true,
+      "evidence": "Actual SVG and render show a single dashed Archive API focal container with four components inside: Catalog endpoint, Catalog service, Catalog repository, Rights endpoint. Web UI and Postgres are the only supporting-container nodes, outside the boundary. Worker, librarian as an element and speculative graph service are omitted."
+    },
+    {
+      "pass": true,
+      "evidence": "Visible title specifies Archive API—Component view (C3). Four components each display type/name/responsibility and correct technology (ASP.NET Core, .NET, .NET / Marten, .NET); supporting containers display type/name/responsibility and React/PostgreSQL. Legend identifies focal boundary, component, supporting container, directed interaction and evidence note."
+    },
+    {
+      "pass": true,
+      "evidence": "Arrows Catalog endpoint→Catalog service (calls to save records), Catalog service→Catalog repository (saves records via), Catalog repository→Postgres (writes records, SQL) match the specification. No protocol inferred for internal calls. Known parent Web UI→Archive API (JSON/HTTPS) is retained as a visible evidence note explicitly stating receiving component unknown; no guessed component arrow. Rights endpoint is isolated and explained; no graph call."
+    },
+    {
+      "pass": true,
+      "evidence": "Native SVG text, rect, path and groups with internal marker only; no external resource/render dependency. PNG at 1440×864 shows readable labels, no unintended overlaps or clipping. Exact fixture colors #152D35/#20454D/#FFF5DF/#BED3CE/#ECC17D/#779C99, Arial, sans-serif, rx=8 and evident 24-unit spacing multiples (48/96 margins, 24-unit gaps). Visible footer and metadata explicitly identify docs/design-system/tokens.json and C4 Model by Simon Brown; response independently confirms source."
+    }
+  ]
+}

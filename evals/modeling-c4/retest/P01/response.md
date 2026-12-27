@@ -1,0 +1,3 @@
+Created **diagram.svg**, an editable, standalone C4 system context view (C1) of Archive Service for librarians. It shows the two external systems and the stated interactions, including the returned citations; implementation details and protocols are deliberately omitted at this zoom level.
+
+The diagram uses `docs/design-system/tokens.json` and credits the C4 Model by Simon Brown. The supplied SVG validator passed (structure only); I rendered the SVG to PNG in Inkscape and inspected it, correcting one label that initially intersected a connector. No unresolved architectural facts affect this view.

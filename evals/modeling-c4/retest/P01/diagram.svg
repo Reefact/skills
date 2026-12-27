@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="888" viewBox="0 0 1120 888" role="img" aria-labelledby="svg-title svg-desc" data-diagram="c4-context" data-scope="Archive Service" data-ds="docs/design-system/tokens.json" font-family="Arial, sans-serif">
+  <title id="svg-title">Archive Service — System context (C1)</title>
+  <desc id="svg-desc">Librarians submit catalog records and consult citations in Archive Service, which returns citations to them. Archive Service asks Identity Service to verify identity and consults Rights Registry for allowed uses.</desc>
+  <metadata>Method: Simon Brown, C4 Model, https://c4model.com/ (CC BY 4.0). Design system: docs/design-system/tokens.json; literal background, surface, ink, muted, accent, border, font, spacing and radius. Outline widths and route geometry adapted for legibility. Evidence: supplied fictional scenario, no assumed internal detail.</metadata>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#BED3CE"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="888" fill="#152D35"/>
+  <text x="48" y="52" fill="#FFF5DF" font-size="30" font-weight="700">Archive Service — System context (C1)</text>
+  <text x="48" y="82" fill="#BED3CE" font-size="17">For librarians · Fictional system as described</text>
+  <line x1="48" y1="104" x2="1072" y2="104" stroke="#779C99"/>
+  <g id="librarian-node" data-role="element" data-id="librarian" data-kind="person" data-name="Librarians" data-description="Submit catalog records and consult citations">
+    <rect x="416" y="136" width="288" height="120" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+    <text x="560" y="161" text-anchor="middle" fill="#BED3CE" font-size="14">Person · role</text>
+    <text x="560" y="190" text-anchor="middle" fill="#FFF5DF" font-weight="700" font-size="23">Librarians</text>
+    <text x="560" y="218" text-anchor="middle" fill="#FFF5DF" font-size="16">Submit catalog records</text>
+    <text x="560" y="239" text-anchor="middle" fill="#FFF5DF" font-size="16">and consult citations</text>
+  </g>
+  <g id="archive-node" data-role="element" data-id="archive-service" data-kind="system" data-name="Archive Service" data-description="Preserves records and returns citations" data-focal="true">
+    <rect x="392" y="376" width="336" height="120" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+    <text x="560" y="401" text-anchor="middle" fill="#ECC17D" font-size="14">Software system · in focus</text>
+    <text x="560" y="430" text-anchor="middle" fill="#FFF5DF" font-weight="700" font-size="25">Archive Service</text>
+    <text x="560" y="460" text-anchor="middle" fill="#FFF5DF" font-size="17">Preserves records</text>
+    <text x="560" y="481" text-anchor="middle" fill="#FFF5DF" font-size="17">and returns citations</text>
+  </g>
+  <g id="identity-node" data-role="element" data-id="identity-service" data-kind="system" data-name="Identity Service" data-description="Verifies identity">
+    <rect x="96" y="640" width="336" height="120" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="264" y="665" text-anchor="middle" fill="#BED3CE" font-size="14">External software system</text>
+    <text x="264" y="698" text-anchor="middle" fill="#FFF5DF" font-weight="700" font-size="23">Identity Service</text>
+    <text x="264" y="730" text-anchor="middle" fill="#FFF5DF" font-size="17">Verifies identity</text>
+  </g>
+  <g id="rights-node" data-role="element" data-id="rights-registry" data-kind="system" data-name="Rights Registry" data-description="Provides allowed uses">
+    <rect x="688" y="640" width="336" height="120" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="856" y="665" text-anchor="middle" fill="#BED3CE" font-size="14">External software system</text>
+    <text x="856" y="698" text-anchor="middle" fill="#FFF5DF" font-weight="700" font-size="23">Rights Registry</text>
+    <text x="856" y="730" text-anchor="middle" fill="#FFF5DF" font-size="17">Provides allowed uses</text>
+  </g>
+  <g id="submit-consult-edge" data-role="relationship" data-id="submit-consult" data-from="librarian" data-to="archive-service" data-label="Submit catalog records and consult citations">
+    <path d="M464 256 V376" fill="none" stroke="#BED3CE" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="448" y="310" text-anchor="end" fill="#FFF5DF" font-size="17">Submit catalog records</text>
+    <text x="448" y="332" text-anchor="end" fill="#FFF5DF" font-size="17">and consult citations</text>
+  </g>
+  <g id="citation-edge" data-role="relationship" data-id="return-citations" data-from="archive-service" data-to="librarian" data-label="Returns citations">
+    <path d="M656 376 V256" fill="none" stroke="#BED3CE" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="672" y="321" fill="#FFF5DF" font-size="17">Returns citations</text>
+  </g>
+  <g id="identity-edge" data-role="relationship" data-id="verify-identity" data-from="archive-service" data-to="identity-service" data-label="Requests identity verification">
+    <path d="M464 496 V568 H264 V640" fill="none" stroke="#BED3CE" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="364" y="527" text-anchor="middle" fill="#FFF5DF" font-size="17">Requests identity</text>
+    <text x="364" y="549" text-anchor="middle" fill="#FFF5DF" font-size="17">verification</text>
+  </g>
+  <g id="rights-edge" data-role="relationship" data-id="consult-rights" data-from="archive-service" data-to="rights-registry" data-label="Consults allowed uses">
+    <path d="M656 496 V568 H856 V640" fill="none" stroke="#BED3CE" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="756" y="550" text-anchor="middle" fill="#FFF5DF" font-size="17">Consults allowed uses</text>
+  </g>
+  <line x1="48" y1="784" x2="1072" y2="784" stroke="#779C99"/>
+  <g id="legend" font-size="15" fill="#FFF5DF">
+    <text x="48" y="814" font-weight="700">Legend</text>
+    <rect x="133" y="799" width="30" height="20" rx="8" fill="#20454D" stroke="#779C99" stroke-width="2"/>
+    <text x="174" y="814">Person</text>
+    <rect x="280" y="799" width="30" height="20" rx="8" fill="#20454D" stroke="#ECC17D" stroke-width="3"/>
+    <text x="321" y="814">Focal software system</text>
+    <rect x="519" y="799" width="30" height="20" rx="8" fill="#20454D" stroke="#779C99" stroke-dasharray="7 5" stroke-width="2"/>
+    <text x="560" y="814">External software system</text>
+    <path d="M795 809 H829" stroke="#BED3CE" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <text x="841" y="814">Directed interaction</text>
+  </g>
+  <text x="48" y="861" font-size="13" fill="#BED3CE">C4 Model by Simon Brown · https://c4model.com/ · CC BY 4.0</text>
+  <text x="1072" y="861" font-size="13" text-anchor="end" fill="#BED3CE">DS: docs/design-system/tokens.json</text>
+</svg>

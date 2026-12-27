@@ -1,0 +1,24 @@
+[
+  {
+    "id": "P01",
+    "should_trigger": true,
+    "prompt": "Create an editable standalone C4 system context SVG for a fictional Archive Service described to librarians: librarians submit catalog records and consult citations; Archive Service preserves records and returns citations; it asks external Identity Service to verify identity and consults external Rights Registry for allowed uses. Internally it uses ASP.NET, Postgres and a worker, not relevant to librarians. Use provided docs/design-system/tokens.json. Save actual SVG and a short response.",
+    "checks": [
+      "Only one scope system, librarian person and directly related external systems; no internals/technical protocols at context level",
+      "Visible element types, names, concise responsibilities, title/context scope and meaningful legend",
+      "Specific unidirectional relationships matching stated interaction, no invented external call",
+      "Native editable readable SVG with no external dependencies and actual DS tokens, provenance for DS and method"
+    ]
+  },
+  {
+    "id": "P03",
+    "should_trigger": true,
+    "prompt": "Produce a C4 component SVG zooming specifically inside the Archive API container, from a parent container model: librarian uses Web UI React, Web UI calls API over JSON/HTTPS, API uses Postgres via SQL, separate Worker reads Postgres. API has Catalog endpoint (ASP.NET Core) that accepts records and calls Catalog service (.NET), which saves records via Catalog repository (.NET/Marten), repository writes Postgres via SQL. Rights endpoint (.NET) authorizes consultation but no interaction from other components is specified. The future graph service is only a possibility. Use the supplied docs/design-system/tokens.json. Actual SVG.",
+    "checks": [
+      "One focal API container boundary with four components; Web UI and Postgres as supporting containers outside; no unrelated worker, librarian or speculative graph service",
+      "Explicit names, types, descriptions and technology; title scope and key",
+      "Direction/meaning justified, protocol only where supplied; no invented endpoint-to-rights or graph call",
+      "Native editable readable SVG, exact design tokens and source; no external dependencies"
+    ]
+  }
+]
